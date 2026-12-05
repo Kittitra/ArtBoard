@@ -3,11 +3,13 @@
 import React, { useState } from "react";
 import { UserPlus, X, Loader2, ChevronDown } from "lucide-react";
 import SettingsSection from "./settingsSection";
+import RemoveMemberDialog from "./removeMemberDialog";
 
 export type Role = "OWNER" | "ADMIN" | "MEMBER" | "VIEWER";
 
 export type Member = {
-  id: string;
+  id: string;        // id ของ Membership
+  userId: string;    // id ของ User (ใช้เทียบกับ currentUserId และหาโปรเจกต์ที่เป็นเจ้าของ)
   name: string;
   email: string;
   avatarUrl: string | null;
@@ -26,7 +28,7 @@ type Props = {
   currentUserId: string;
   onInvite: (email: string, role: Role) => Promise<void> | void;
   onChangeRole: (memberId: string, role: Role) => Promise<void> | void;
-  onRemoveMember: (memberId: string) => Promise<void> | void;
+  onMemberRemoved?: () => void; // เรียกหลังลบสมาชิกสำเร็จ เช่น router.refresh()
   onRevokeInvite?: (inviteId: string) => Promise<void> | void;
 };
 
@@ -38,13 +40,14 @@ export default function MembersRoles({
   currentUserId,
   onInvite,
   onChangeRole,
-  onRemoveMember,
+  onMemberRemoved,
   onRevokeInvite,
 }: Props) {
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<Role>("MEMBER");
   const [inviting, setInviting] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [removeTarget, setRemoveTarget] = useState<Member | null>(null); // สมาชิกที่กำลังจะถูกลบ (เปิด dialog)
 
   const handleInvite = async () => {
     if (!inviteEmail.trim()) return;
@@ -62,15 +65,6 @@ export default function MembersRoles({
     setBusyId(memberId);
     try {
       await onChangeRole(memberId, role);
-    } finally {
-      setBusyId(null);
-    }
-  };
-
-  const handleRemove = async (memberId: string) => {
-    setBusyId(memberId);
-    try {
-      await onRemoveMember(memberId);
     } finally {
       setBusyId(null);
     }
@@ -110,7 +104,8 @@ export default function MembersRoles({
 
       <ul className="divide-y divide-[#322f2c] border-t border-b border-[#322f2c]">
         {members.map((member) => {
-          const isSelf = member.id === currentUserId;
+          // เดิมเทียบ member.id (id ของ Membership) กับ currentUserId (id ของ User) จึงไม่เคยตรงกัน
+          const isSelf = member.userId === currentUserId;
           const isBusy = busyId === member.id;
           return (
             <li key={member.id} className="flex items-center gap-3 py-3">
@@ -154,7 +149,7 @@ export default function MembersRoles({
               {member.role !== "OWNER" && (
                 <button
                   type="button"
-                  onClick={() => handleRemove(member.id)}
+                  onClick={() => setRemoveTarget(member)} // เปิด dialog ยืนยันแทนการลบทันที
                   disabled={isBusy}
                   aria-label={`Remove ${member.name}`}
                   className="text-[#9b958c] hover:text-[#c1584a] hover:bg-[#c1584a]/10 p-1.5 rounded-md disabled:opacity-50"
@@ -192,6 +187,21 @@ export default function MembersRoles({
           </ul>
         </div>
       )}
+
+      {/* Dialog ยืนยันการลบ: ถ้าเขาเป็นเจ้าของโปรเจกต์ ต้องโอนให้คนอื่นก่อนถึงจะลบได้ */}
+      <RemoveMemberDialog
+        member={
+          removeTarget
+            ? { membershipId: removeTarget.id, userId: removeTarget.userId, name: removeTarget.name }
+            : null
+        }
+        // ผู้รับโอนเลือกได้เฉพาะสมาชิกที่ไม่ใช่ VIEWER (dialog จะกรองคนที่กำลังถูกลบออกให้เอง)
+        orgMembers={members
+          .filter((m) => m.role !== "VIEWER")
+          .map((m) => ({ userId: m.userId, name: m.name, email: m.email }))}
+        onClose={() => setRemoveTarget(null)}
+        onRemoved={onMemberRemoved}
+      />
     </SettingsSection>
   );
 }

@@ -158,7 +158,7 @@ const SideBarDesign = ({
         <div className="flex flex-col h-full justify-between w-fit relative overflow-x-hidden min-w-fit">
             <div className='flex flex-col w-50 h-full gap-5 bg-custom !p-5 !pt-20 shadow-2xl '>
                 {loading ? 
-                    <div className="w-full max-w-sm rounded-md p-4">
+                    <div className="w-full max-w-sm rounded-md h-full p-4">
                         <div className="flex flex-col animate-pulse space-x-4">
                             <div className="flex-1 space-y-6 py-1">
                             <div className="h-2 rounded bg-gray-200"></div>

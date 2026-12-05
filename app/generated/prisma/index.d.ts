@@ -79,6 +79,21 @@ export type UserJobPosition = $Result.DefaultSelection<Prisma.$UserJobPositionPa
  */
 export type Asset = $Result.DefaultSelection<Prisma.$AssetPayload>
 /**
+ * Model Task
+ * 
+ */
+export type Task = $Result.DefaultSelection<Prisma.$TaskPayload>
+/**
+ * Model TaskDependency
+ * 
+ */
+export type TaskDependency = $Result.DefaultSelection<Prisma.$TaskDependencyPayload>
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
+/**
  * Model Script
  * 
  */
@@ -217,6 +232,42 @@ export const AssetType: {
 export type AssetType = (typeof AssetType)[keyof typeof AssetType]
 
 
+export const TaskStatus: {
+  TODO: 'TODO',
+  IN_PROGRESS: 'IN_PROGRESS',
+  IN_REVIEW: 'IN_REVIEW',
+  DONE: 'DONE'
+};
+
+export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus]
+
+
+export const TaskPriority: {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+};
+
+export type TaskPriority = (typeof TaskPriority)[keyof typeof TaskPriority]
+
+
+export const TaskKind: {
+  TASK: 'TASK',
+  MILESTONE: 'MILESTONE'
+};
+
+export type TaskKind = (typeof TaskKind)[keyof typeof TaskKind]
+
+
+export const NotificationType: {
+  TASK_ASSIGNED: 'TASK_ASSIGNED',
+  ORG_INVITE: 'ORG_INVITE'
+};
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
 export const ScriptStatus: {
   DRAFT: 'DRAFT',
   IN_REVIEW: 'IN_REVIEW',
@@ -263,6 +314,22 @@ export const ProjectRole: typeof $Enums.ProjectRole
 export type AssetType = $Enums.AssetType
 
 export const AssetType: typeof $Enums.AssetType
+
+export type TaskStatus = $Enums.TaskStatus
+
+export const TaskStatus: typeof $Enums.TaskStatus
+
+export type TaskPriority = $Enums.TaskPriority
+
+export const TaskPriority: typeof $Enums.TaskPriority
+
+export type TaskKind = $Enums.TaskKind
+
+export const TaskKind: typeof $Enums.TaskKind
+
+export type NotificationType = $Enums.NotificationType
+
+export const NotificationType: typeof $Enums.NotificationType
 
 export type ScriptStatus = $Enums.ScriptStatus
 
@@ -522,6 +589,36 @@ export class PrismaClient<
     * ```
     */
   get asset(): Prisma.AssetDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.task`: Exposes CRUD operations for the **Task** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Tasks
+    * const tasks = await prisma.task.findMany()
+    * ```
+    */
+  get task(): Prisma.TaskDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.taskDependency`: Exposes CRUD operations for the **TaskDependency** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TaskDependencies
+    * const taskDependencies = await prisma.taskDependency.findMany()
+    * ```
+    */
+  get taskDependency(): Prisma.TaskDependencyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Notifications
+    * const notifications = await prisma.notification.findMany()
+    * ```
+    */
+  get notification(): Prisma.NotificationDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.script`: Exposes CRUD operations for the **Script** model.
@@ -1169,6 +1266,9 @@ export namespace Prisma {
     JobPosition: 'JobPosition',
     UserJobPosition: 'UserJobPosition',
     Asset: 'Asset',
+    Task: 'Task',
+    TaskDependency: 'TaskDependency',
+    Notification: 'Notification',
     Script: 'Script',
     Scene: 'Scene',
     DesignCategory: 'DesignCategory',
@@ -1204,7 +1304,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "account" | "session" | "verificationToken" | "authenticator" | "organization" | "membership" | "invite" | "project" | "userProject" | "jobPosition" | "userJobPosition" | "asset" | "script" | "scene" | "designCategory" | "designSubClass" | "designSubClassVersion" | "animationState" | "animation" | "animationVersion" | "footageState" | "footage" | "footageVersion" | "editedState" | "edited" | "editedVersion" | "soundFolder" | "sound" | "soundVersion" | "storyboard" | "shot" | "frame"
+      modelProps: "user" | "account" | "session" | "verificationToken" | "authenticator" | "organization" | "membership" | "invite" | "project" | "userProject" | "jobPosition" | "userJobPosition" | "asset" | "task" | "taskDependency" | "notification" | "script" | "scene" | "designCategory" | "designSubClass" | "designSubClassVersion" | "animationState" | "animation" | "animationVersion" | "footageState" | "footage" | "footageVersion" | "editedState" | "edited" | "editedVersion" | "soundFolder" | "sound" | "soundVersion" | "storyboard" | "shot" | "frame"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2167,6 +2267,228 @@ export namespace Prisma {
           count: {
             args: Prisma.AssetCountArgs<ExtArgs>
             result: $Utils.Optional<AssetCountAggregateOutputType> | number
+          }
+        }
+      }
+      Task: {
+        payload: Prisma.$TaskPayload<ExtArgs>
+        fields: Prisma.TaskFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TaskFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TaskFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          findFirst: {
+            args: Prisma.TaskFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TaskFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          findMany: {
+            args: Prisma.TaskFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>[]
+          }
+          create: {
+            args: Prisma.TaskCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          createMany: {
+            args: Prisma.TaskCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TaskCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>[]
+          }
+          delete: {
+            args: Prisma.TaskDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          update: {
+            args: Prisma.TaskUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          deleteMany: {
+            args: Prisma.TaskDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TaskUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TaskUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>[]
+          }
+          upsert: {
+            args: Prisma.TaskUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          aggregate: {
+            args: Prisma.TaskAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTask>
+          }
+          groupBy: {
+            args: Prisma.TaskGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TaskGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TaskCountArgs<ExtArgs>
+            result: $Utils.Optional<TaskCountAggregateOutputType> | number
+          }
+        }
+      }
+      TaskDependency: {
+        payload: Prisma.$TaskDependencyPayload<ExtArgs>
+        fields: Prisma.TaskDependencyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TaskDependencyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TaskDependencyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>
+          }
+          findFirst: {
+            args: Prisma.TaskDependencyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TaskDependencyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>
+          }
+          findMany: {
+            args: Prisma.TaskDependencyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>[]
+          }
+          create: {
+            args: Prisma.TaskDependencyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>
+          }
+          createMany: {
+            args: Prisma.TaskDependencyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TaskDependencyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>[]
+          }
+          delete: {
+            args: Prisma.TaskDependencyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>
+          }
+          update: {
+            args: Prisma.TaskDependencyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>
+          }
+          deleteMany: {
+            args: Prisma.TaskDependencyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TaskDependencyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TaskDependencyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>[]
+          }
+          upsert: {
+            args: Prisma.TaskDependencyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDependencyPayload>
+          }
+          aggregate: {
+            args: Prisma.TaskDependencyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTaskDependency>
+          }
+          groupBy: {
+            args: Prisma.TaskDependencyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TaskDependencyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TaskDependencyCountArgs<ExtArgs>
+            result: $Utils.Optional<TaskDependencyCountAggregateOutputType> | number
+          }
+        }
+      }
+      Notification: {
+        payload: Prisma.$NotificationPayload<ExtArgs>
+        fields: Prisma.NotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.NotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findMany: {
+            args: Prisma.NotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          create: {
+            args: Prisma.NotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          createMany: {
+            args: Prisma.NotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          delete: {
+            args: Prisma.NotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          update: {
+            args: Prisma.NotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          upsert: {
+            args: Prisma.NotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.NotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNotification>
+          }
+          groupBy: {
+            args: Prisma.NotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NotificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<NotificationCountAggregateOutputType> | number
           }
         }
       }
@@ -3771,6 +4093,9 @@ export namespace Prisma {
     jobPosition?: JobPositionOmit
     userJobPosition?: UserJobPositionOmit
     asset?: AssetOmit
+    task?: TaskOmit
+    taskDependency?: TaskDependencyOmit
+    notification?: NotificationOmit
     script?: ScriptOmit
     scene?: SceneOmit
     designCategory?: DesignCategoryOmit
@@ -3879,6 +4204,10 @@ export namespace Prisma {
     userJobPosition: number
     createdAssets: number
     assignedAssets: number
+    assignedTasks: number
+    createdTasks: number
+    notifications: number
+    sentNotifications: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3890,6 +4219,10 @@ export namespace Prisma {
     userJobPosition?: boolean | UserCountOutputTypeCountUserJobPositionArgs
     createdAssets?: boolean | UserCountOutputTypeCountCreatedAssetsArgs
     assignedAssets?: boolean | UserCountOutputTypeCountAssignedAssetsArgs
+    assignedTasks?: boolean | UserCountOutputTypeCountAssignedTasksArgs
+    createdTasks?: boolean | UserCountOutputTypeCountCreatedTasksArgs
+    notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+    sentNotifications?: boolean | UserCountOutputTypeCountSentNotificationsArgs
   }
 
   // Custom InputTypes
@@ -3959,6 +4292,34 @@ export namespace Prisma {
     where?: AssetWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAssignedTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCreatedTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSentNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+  }
+
 
   /**
    * Count Type OrganizationCountOutputType
@@ -4020,6 +4381,7 @@ export namespace Prisma {
     animationState: number
     footageState: number
     editedState: number
+    tasks: number
   }
 
   export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4029,6 +4391,7 @@ export namespace Prisma {
     animationState?: boolean | ProjectCountOutputTypeCountAnimationStateArgs
     footageState?: boolean | ProjectCountOutputTypeCountFootageStateArgs
     editedState?: boolean | ProjectCountOutputTypeCountEditedStateArgs
+    tasks?: boolean | ProjectCountOutputTypeCountTasksArgs
   }
 
   // Custom InputTypes
@@ -4084,6 +4447,13 @@ export namespace Prisma {
     where?: EditedStateWhereInput
   }
 
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+  }
+
 
   /**
    * Count Type JobPositionCountOutputType
@@ -4091,10 +4461,12 @@ export namespace Prisma {
 
   export type JobPositionCountOutputType = {
     members: number
+    userproject: number
   }
 
   export type JobPositionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     members?: boolean | JobPositionCountOutputTypeCountMembersArgs
+    userproject?: boolean | JobPositionCountOutputTypeCountUserprojectArgs
   }
 
   // Custom InputTypes
@@ -4113,6 +4485,93 @@ export namespace Prisma {
    */
   export type JobPositionCountOutputTypeCountMembersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UserJobPositionWhereInput
+  }
+
+  /**
+   * JobPositionCountOutputType without action
+   */
+  export type JobPositionCountOutputTypeCountUserprojectArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserProjectWhereInput
+  }
+
+
+  /**
+   * Count Type AssetCountOutputType
+   */
+
+  export type AssetCountOutputType = {
+    tasks: number
+  }
+
+  export type AssetCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tasks?: boolean | AssetCountOutputTypeCountTasksArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AssetCountOutputType without action
+   */
+  export type AssetCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssetCountOutputType
+     */
+    select?: AssetCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AssetCountOutputType without action
+   */
+  export type AssetCountOutputTypeCountTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+  }
+
+
+  /**
+   * Count Type TaskCountOutputType
+   */
+
+  export type TaskCountOutputType = {
+    children: number
+    dependsOn: number
+    blocks: number
+  }
+
+  export type TaskCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | TaskCountOutputTypeCountChildrenArgs
+    dependsOn?: boolean | TaskCountOutputTypeCountDependsOnArgs
+    blocks?: boolean | TaskCountOutputTypeCountBlocksArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TaskCountOutputType without action
+   */
+  export type TaskCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskCountOutputType
+     */
+    select?: TaskCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TaskCountOutputType without action
+   */
+  export type TaskCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+  }
+
+  /**
+   * TaskCountOutputType without action
+   */
+  export type TaskCountOutputTypeCountDependsOnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskDependencyWhereInput
+  }
+
+  /**
+   * TaskCountOutputType without action
+   */
+  export type TaskCountOutputTypeCountBlocksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskDependencyWhereInput
   }
 
 
@@ -4737,6 +5196,10 @@ export namespace Prisma {
     userJobPosition?: boolean | User$userJobPositionArgs<ExtArgs>
     createdAssets?: boolean | User$createdAssetsArgs<ExtArgs>
     assignedAssets?: boolean | User$assignedAssetsArgs<ExtArgs>
+    assignedTasks?: boolean | User$assignedTasksArgs<ExtArgs>
+    createdTasks?: boolean | User$createdTasksArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
+    sentNotifications?: boolean | User$sentNotificationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -4783,6 +5246,10 @@ export namespace Prisma {
     userJobPosition?: boolean | User$userJobPositionArgs<ExtArgs>
     createdAssets?: boolean | User$createdAssetsArgs<ExtArgs>
     assignedAssets?: boolean | User$assignedAssetsArgs<ExtArgs>
+    assignedTasks?: boolean | User$assignedTasksArgs<ExtArgs>
+    createdTasks?: boolean | User$createdTasksArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
+    sentNotifications?: boolean | User$sentNotificationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -4799,6 +5266,10 @@ export namespace Prisma {
       userJobPosition: Prisma.$UserJobPositionPayload<ExtArgs>[]
       createdAssets: Prisma.$AssetPayload<ExtArgs>[]
       assignedAssets: Prisma.$AssetPayload<ExtArgs>[]
+      assignedTasks: Prisma.$TaskPayload<ExtArgs>[]
+      createdTasks: Prisma.$TaskPayload<ExtArgs>[]
+      notifications: Prisma.$NotificationPayload<ExtArgs>[]
+      sentNotifications: Prisma.$NotificationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5211,6 +5682,10 @@ export namespace Prisma {
     userJobPosition<T extends User$userJobPositionArgs<ExtArgs> = {}>(args?: Subset<T, User$userJobPositionArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserJobPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     createdAssets<T extends User$createdAssetsArgs<ExtArgs> = {}>(args?: Subset<T, User$createdAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assignedAssets<T extends User$assignedAssetsArgs<ExtArgs> = {}>(args?: Subset<T, User$assignedAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    assignedTasks<T extends User$assignedTasksArgs<ExtArgs> = {}>(args?: Subset<T, User$assignedTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    createdTasks<T extends User$createdTasksArgs<ExtArgs> = {}>(args?: Subset<T, User$createdTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sentNotifications<T extends User$sentNotificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$sentNotificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5825,6 +6300,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AssetScalarFieldEnum | AssetScalarFieldEnum[]
+  }
+
+  /**
+   * User.assignedTasks
+   */
+  export type User$assignedTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    cursor?: TaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * User.createdTasks
+   */
+  export type User$createdTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    cursor?: TaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * User.notifications
+   */
+  export type User$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.sentNotifications
+   */
+  export type User$sentNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
   }
 
   /**
@@ -13443,8 +14014,18 @@ export namespace Prisma {
 
   export type AggregateProject = {
     _count: ProjectCountAggregateOutputType | null
+    _avg: ProjectAvgAggregateOutputType | null
+    _sum: ProjectSumAggregateOutputType | null
     _min: ProjectMinAggregateOutputType | null
     _max: ProjectMaxAggregateOutputType | null
+  }
+
+  export type ProjectAvgAggregateOutputType = {
+    progress: number | null
+  }
+
+  export type ProjectSumAggregateOutputType = {
+    progress: number | null
   }
 
   export type ProjectMinAggregateOutputType = {
@@ -13453,6 +14034,7 @@ export namespace Prisma {
     name: string | null
     description: string | null
     ownerId: string | null
+    progress: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13463,6 +14045,7 @@ export namespace Prisma {
     name: string | null
     description: string | null
     ownerId: string | null
+    progress: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13473,11 +14056,20 @@ export namespace Prisma {
     name: number
     description: number
     ownerId: number
+    progress: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
+
+  export type ProjectAvgAggregateInputType = {
+    progress?: true
+  }
+
+  export type ProjectSumAggregateInputType = {
+    progress?: true
+  }
 
   export type ProjectMinAggregateInputType = {
     id?: true
@@ -13485,6 +14077,7 @@ export namespace Prisma {
     name?: true
     description?: true
     ownerId?: true
+    progress?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13495,6 +14088,7 @@ export namespace Prisma {
     name?: true
     description?: true
     ownerId?: true
+    progress?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13505,6 +14099,7 @@ export namespace Prisma {
     name?: true
     description?: true
     ownerId?: true
+    progress?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -13548,6 +14143,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: ProjectAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProjectSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: ProjectMinAggregateInputType
@@ -13578,6 +14185,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: ProjectCountAggregateInputType | true
+    _avg?: ProjectAvgAggregateInputType
+    _sum?: ProjectSumAggregateInputType
     _min?: ProjectMinAggregateInputType
     _max?: ProjectMaxAggregateInputType
   }
@@ -13588,9 +14197,12 @@ export namespace Prisma {
     name: string
     description: string | null
     ownerId: string
+    progress: number
     createdAt: Date
     updatedAt: Date
     _count: ProjectCountAggregateOutputType | null
+    _avg: ProjectAvgAggregateOutputType | null
+    _sum: ProjectSumAggregateOutputType | null
     _min: ProjectMinAggregateOutputType | null
     _max: ProjectMaxAggregateOutputType | null
   }
@@ -13615,6 +14227,7 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     ownerId?: boolean
+    progress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -13624,6 +14237,7 @@ export namespace Prisma {
     animationState?: boolean | Project$animationStateArgs<ExtArgs>
     footageState?: boolean | Project$footageStateArgs<ExtArgs>
     editedState?: boolean | Project$editedStateArgs<ExtArgs>
+    tasks?: boolean | Project$tasksArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
@@ -13633,6 +14247,7 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     ownerId?: boolean
+    progress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -13644,6 +14259,7 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     ownerId?: boolean
+    progress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -13655,11 +14271,12 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     ownerId?: boolean
+    progress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "ownerId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "ownerId" | "progress" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
   export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
     members?: boolean | Project$membersArgs<ExtArgs>
@@ -13668,6 +14285,7 @@ export namespace Prisma {
     animationState?: boolean | Project$animationStateArgs<ExtArgs>
     footageState?: boolean | Project$footageStateArgs<ExtArgs>
     editedState?: boolean | Project$editedStateArgs<ExtArgs>
+    tasks?: boolean | Project$tasksArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13687,6 +14305,7 @@ export namespace Prisma {
       animationState: Prisma.$AnimationStatePayload<ExtArgs>[]
       footageState: Prisma.$FootageStatePayload<ExtArgs>[]
       editedState: Prisma.$EditedStatePayload<ExtArgs>[]
+      tasks: Prisma.$TaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13694,6 +14313,7 @@ export namespace Prisma {
       name: string
       description: string | null
       ownerId: string
+      progress: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["project"]>
@@ -14097,6 +14717,7 @@ export namespace Prisma {
     animationState<T extends Project$animationStateArgs<ExtArgs> = {}>(args?: Subset<T, Project$animationStateArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnimationStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     footageState<T extends Project$footageStateArgs<ExtArgs> = {}>(args?: Subset<T, Project$footageStateArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FootageStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     editedState<T extends Project$editedStateArgs<ExtArgs> = {}>(args?: Subset<T, Project$editedStateArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditedStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tasks<T extends Project$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Project$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14131,6 +14752,7 @@ export namespace Prisma {
     readonly name: FieldRef<"Project", 'String'>
     readonly description: FieldRef<"Project", 'String'>
     readonly ownerId: FieldRef<"Project", 'String'>
+    readonly progress: FieldRef<"Project", 'Int'>
     readonly createdAt: FieldRef<"Project", 'DateTime'>
     readonly updatedAt: FieldRef<"Project", 'DateTime'>
   }
@@ -14673,6 +15295,30 @@ export namespace Prisma {
   }
 
   /**
+   * Project.tasks
+   */
+  export type Project$tasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    cursor?: TaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
    * Project without action
    */
   export type ProjectDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14704,6 +15350,7 @@ export namespace Prisma {
   export type UserProjectMinAggregateOutputType = {
     userId: string | null
     projectId: string | null
+    jobPositionId: string | null
     role: $Enums.ProjectRole | null
     joinedAt: Date | null
   }
@@ -14711,6 +15358,7 @@ export namespace Prisma {
   export type UserProjectMaxAggregateOutputType = {
     userId: string | null
     projectId: string | null
+    jobPositionId: string | null
     role: $Enums.ProjectRole | null
     joinedAt: Date | null
   }
@@ -14718,6 +15366,7 @@ export namespace Prisma {
   export type UserProjectCountAggregateOutputType = {
     userId: number
     projectId: number
+    jobPositionId: number
     role: number
     joinedAt: number
     _all: number
@@ -14727,6 +15376,7 @@ export namespace Prisma {
   export type UserProjectMinAggregateInputType = {
     userId?: true
     projectId?: true
+    jobPositionId?: true
     role?: true
     joinedAt?: true
   }
@@ -14734,6 +15384,7 @@ export namespace Prisma {
   export type UserProjectMaxAggregateInputType = {
     userId?: true
     projectId?: true
+    jobPositionId?: true
     role?: true
     joinedAt?: true
   }
@@ -14741,6 +15392,7 @@ export namespace Prisma {
   export type UserProjectCountAggregateInputType = {
     userId?: true
     projectId?: true
+    jobPositionId?: true
     role?: true
     joinedAt?: true
     _all?: true
@@ -14821,6 +15473,7 @@ export namespace Prisma {
   export type UserProjectGroupByOutputType = {
     userId: string
     projectId: string
+    jobPositionId: string | null
     role: $Enums.ProjectRole
     joinedAt: Date
     _count: UserProjectCountAggregateOutputType | null
@@ -14845,8 +15498,10 @@ export namespace Prisma {
   export type UserProjectSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     userId?: boolean
     projectId?: boolean
+    jobPositionId?: boolean
     role?: boolean
     joinedAt?: boolean
+    jobPosition?: boolean | UserProject$jobPositionArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userProject"]>
@@ -14854,8 +15509,10 @@ export namespace Prisma {
   export type UserProjectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     userId?: boolean
     projectId?: boolean
+    jobPositionId?: boolean
     role?: boolean
     joinedAt?: boolean
+    jobPosition?: boolean | UserProject$jobPositionArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userProject"]>
@@ -14863,8 +15520,10 @@ export namespace Prisma {
   export type UserProjectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     userId?: boolean
     projectId?: boolean
+    jobPositionId?: boolean
     role?: boolean
     joinedAt?: boolean
+    jobPosition?: boolean | UserProject$jobPositionArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userProject"]>
@@ -14872,20 +15531,24 @@ export namespace Prisma {
   export type UserProjectSelectScalar = {
     userId?: boolean
     projectId?: boolean
+    jobPositionId?: boolean
     role?: boolean
     joinedAt?: boolean
   }
 
-  export type UserProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "projectId" | "role" | "joinedAt", ExtArgs["result"]["userProject"]>
+  export type UserProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "projectId" | "jobPositionId" | "role" | "joinedAt", ExtArgs["result"]["userProject"]>
   export type UserProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jobPosition?: boolean | UserProject$jobPositionArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }
   export type UserProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jobPosition?: boolean | UserProject$jobPositionArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }
   export type UserProjectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jobPosition?: boolean | UserProject$jobPositionArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }
@@ -14893,12 +15556,14 @@ export namespace Prisma {
   export type $UserProjectPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "UserProject"
     objects: {
+      jobPosition: Prisma.$JobPositionPayload<ExtArgs> | null
       user: Prisma.$UserPayload<ExtArgs>
       project: Prisma.$ProjectPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       userId: string
       projectId: string
+      jobPositionId: string | null
       role: $Enums.ProjectRole
       joinedAt: Date
     }, ExtArgs["result"]["userProject"]>
@@ -15295,6 +15960,7 @@ export namespace Prisma {
    */
   export interface Prisma__UserProjectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    jobPosition<T extends UserProject$jobPositionArgs<ExtArgs> = {}>(args?: Subset<T, UserProject$jobPositionArgs<ExtArgs>>): Prisma__JobPositionClient<$Result.GetResult<Prisma.$JobPositionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
@@ -15328,6 +15994,7 @@ export namespace Prisma {
   interface UserProjectFieldRefs {
     readonly userId: FieldRef<"UserProject", 'String'>
     readonly projectId: FieldRef<"UserProject", 'String'>
+    readonly jobPositionId: FieldRef<"UserProject", 'String'>
     readonly role: FieldRef<"UserProject", 'ProjectRole'>
     readonly joinedAt: FieldRef<"UserProject", 'DateTime'>
   }
@@ -15726,6 +16393,25 @@ export namespace Prisma {
   }
 
   /**
+   * UserProject.jobPosition
+   */
+  export type UserProject$jobPositionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPosition
+     */
+    select?: JobPositionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPosition
+     */
+    omit?: JobPositionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionInclude<ExtArgs> | null
+    where?: JobPositionWhereInput
+  }
+
+  /**
    * UserProject without action
    */
   export type UserProjectDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -15885,6 +16571,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     members?: boolean | JobPosition$membersArgs<ExtArgs>
+    userproject?: boolean | JobPosition$userprojectArgs<ExtArgs>
     _count?: boolean | JobPositionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["jobPosition"]>
 
@@ -15906,6 +16593,7 @@ export namespace Prisma {
   export type JobPositionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name", ExtArgs["result"]["jobPosition"]>
   export type JobPositionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     members?: boolean | JobPosition$membersArgs<ExtArgs>
+    userproject?: boolean | JobPosition$userprojectArgs<ExtArgs>
     _count?: boolean | JobPositionCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type JobPositionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -15915,6 +16603,7 @@ export namespace Prisma {
     name: "JobPosition"
     objects: {
       members: Prisma.$UserJobPositionPayload<ExtArgs>[]
+      userproject: Prisma.$UserProjectPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -16314,6 +17003,7 @@ export namespace Prisma {
   export interface Prisma__JobPositionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     members<T extends JobPosition$membersArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserJobPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    userproject<T extends JobPosition$userprojectArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$userprojectArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -16754,6 +17444,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: UserJobPositionScalarFieldEnum | UserJobPositionScalarFieldEnum[]
+  }
+
+  /**
+   * JobPosition.userproject
+   */
+  export type JobPosition$userprojectArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserProject
+     */
+    select?: UserProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserProject
+     */
+    omit?: UserProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserProjectInclude<ExtArgs> | null
+    where?: UserProjectWhereInput
+    orderBy?: UserProjectOrderByWithRelationInput | UserProjectOrderByWithRelationInput[]
+    cursor?: UserProjectWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserProjectScalarFieldEnum | UserProjectScalarFieldEnum[]
   }
 
   /**
@@ -17820,6 +18534,8 @@ export namespace Prisma {
     type: $Enums.AssetType | null
     title: string | null
     status: string | null
+    startDate: Date | null
+    endDate: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -17832,6 +18548,8 @@ export namespace Prisma {
     type: $Enums.AssetType | null
     title: string | null
     status: string | null
+    startDate: Date | null
+    endDate: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -17844,6 +18562,8 @@ export namespace Prisma {
     type: number
     title: number
     status: number
+    startDate: number
+    endDate: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -17858,6 +18578,8 @@ export namespace Prisma {
     type?: true
     title?: true
     status?: true
+    startDate?: true
+    endDate?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -17870,6 +18592,8 @@ export namespace Prisma {
     type?: true
     title?: true
     status?: true
+    startDate?: true
+    endDate?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -17882,6 +18606,8 @@ export namespace Prisma {
     type?: true
     title?: true
     status?: true
+    startDate?: true
+    endDate?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -17967,6 +18693,8 @@ export namespace Prisma {
     type: $Enums.AssetType
     title: string | null
     status: string | null
+    startDate: Date | null
+    endDate: Date | null
     createdAt: Date
     updatedAt: Date
     _count: AssetCountAggregateOutputType | null
@@ -17996,15 +18724,22 @@ export namespace Prisma {
     type?: boolean
     title?: boolean
     status?: boolean
+    startDate?: boolean
+    endDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     assignedTo?: boolean | Asset$assignedToArgs<ExtArgs>
     script?: boolean | Asset$scriptArgs<ExtArgs>
+    animation?: boolean | Asset$animationArgs<ExtArgs>
+    footage?: boolean | Asset$footageArgs<ExtArgs>
+    edited?: boolean | Asset$editedArgs<ExtArgs>
     sound?: boolean | Asset$soundArgs<ExtArgs>
     storyboard?: boolean | Asset$storyboardArgs<ExtArgs>
     designCategory?: boolean | Asset$designCategoryArgs<ExtArgs>
+    tasks?: boolean | Asset$tasksArgs<ExtArgs>
+    _count?: boolean | AssetCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["asset"]>
 
   export type AssetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -18015,6 +18750,8 @@ export namespace Prisma {
     type?: boolean
     title?: boolean
     status?: boolean
+    startDate?: boolean
+    endDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -18030,6 +18767,8 @@ export namespace Prisma {
     type?: boolean
     title?: boolean
     status?: boolean
+    startDate?: boolean
+    endDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -18045,19 +18784,26 @@ export namespace Prisma {
     type?: boolean
     title?: boolean
     status?: boolean
+    startDate?: boolean
+    endDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "createdById" | "assignedToId" | "type" | "title" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["asset"]>
+  export type AssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "createdById" | "assignedToId" | "type" | "title" | "status" | "startDate" | "endDate" | "createdAt" | "updatedAt", ExtArgs["result"]["asset"]>
   export type AssetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     assignedTo?: boolean | Asset$assignedToArgs<ExtArgs>
     script?: boolean | Asset$scriptArgs<ExtArgs>
+    animation?: boolean | Asset$animationArgs<ExtArgs>
+    footage?: boolean | Asset$footageArgs<ExtArgs>
+    edited?: boolean | Asset$editedArgs<ExtArgs>
     sound?: boolean | Asset$soundArgs<ExtArgs>
     storyboard?: boolean | Asset$storyboardArgs<ExtArgs>
     designCategory?: boolean | Asset$designCategoryArgs<ExtArgs>
+    tasks?: boolean | Asset$tasksArgs<ExtArgs>
+    _count?: boolean | AssetCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AssetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -18077,9 +18823,13 @@ export namespace Prisma {
       createdBy: Prisma.$UserPayload<ExtArgs>
       assignedTo: Prisma.$UserPayload<ExtArgs> | null
       script: Prisma.$ScriptPayload<ExtArgs> | null
+      animation: Prisma.$AnimationPayload<ExtArgs> | null
+      footage: Prisma.$FootagePayload<ExtArgs> | null
+      edited: Prisma.$EditedPayload<ExtArgs> | null
       sound: Prisma.$SoundPayload<ExtArgs> | null
       storyboard: Prisma.$StoryboardPayload<ExtArgs> | null
       designCategory: Prisma.$DesignCategoryPayload<ExtArgs> | null
+      tasks: Prisma.$TaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -18089,6 +18839,8 @@ export namespace Prisma {
       type: $Enums.AssetType
       title: string | null
       status: string | null
+      startDate: Date | null
+      endDate: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["asset"]>
@@ -18489,9 +19241,13 @@ export namespace Prisma {
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     assignedTo<T extends Asset$assignedToArgs<ExtArgs> = {}>(args?: Subset<T, Asset$assignedToArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     script<T extends Asset$scriptArgs<ExtArgs> = {}>(args?: Subset<T, Asset$scriptArgs<ExtArgs>>): Prisma__ScriptClient<$Result.GetResult<Prisma.$ScriptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    animation<T extends Asset$animationArgs<ExtArgs> = {}>(args?: Subset<T, Asset$animationArgs<ExtArgs>>): Prisma__AnimationClient<$Result.GetResult<Prisma.$AnimationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    footage<T extends Asset$footageArgs<ExtArgs> = {}>(args?: Subset<T, Asset$footageArgs<ExtArgs>>): Prisma__FootageClient<$Result.GetResult<Prisma.$FootagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    edited<T extends Asset$editedArgs<ExtArgs> = {}>(args?: Subset<T, Asset$editedArgs<ExtArgs>>): Prisma__EditedClient<$Result.GetResult<Prisma.$EditedPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     sound<T extends Asset$soundArgs<ExtArgs> = {}>(args?: Subset<T, Asset$soundArgs<ExtArgs>>): Prisma__SoundClient<$Result.GetResult<Prisma.$SoundPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     storyboard<T extends Asset$storyboardArgs<ExtArgs> = {}>(args?: Subset<T, Asset$storyboardArgs<ExtArgs>>): Prisma__StoryboardClient<$Result.GetResult<Prisma.$StoryboardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     designCategory<T extends Asset$designCategoryArgs<ExtArgs> = {}>(args?: Subset<T, Asset$designCategoryArgs<ExtArgs>>): Prisma__DesignCategoryClient<$Result.GetResult<Prisma.$DesignCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    tasks<T extends Asset$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Asset$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18528,6 +19284,8 @@ export namespace Prisma {
     readonly type: FieldRef<"Asset", 'AssetType'>
     readonly title: FieldRef<"Asset", 'String'>
     readonly status: FieldRef<"Asset", 'String'>
+    readonly startDate: FieldRef<"Asset", 'DateTime'>
+    readonly endDate: FieldRef<"Asset", 'DateTime'>
     readonly createdAt: FieldRef<"Asset", 'DateTime'>
     readonly updatedAt: FieldRef<"Asset", 'DateTime'>
   }
@@ -18964,6 +19722,63 @@ export namespace Prisma {
   }
 
   /**
+   * Asset.animation
+   */
+  export type Asset$animationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Animation
+     */
+    select?: AnimationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Animation
+     */
+    omit?: AnimationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AnimationInclude<ExtArgs> | null
+    where?: AnimationWhereInput
+  }
+
+  /**
+   * Asset.footage
+   */
+  export type Asset$footageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Footage
+     */
+    select?: FootageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Footage
+     */
+    omit?: FootageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FootageInclude<ExtArgs> | null
+    where?: FootageWhereInput
+  }
+
+  /**
+   * Asset.edited
+   */
+  export type Asset$editedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Edited
+     */
+    select?: EditedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Edited
+     */
+    omit?: EditedOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditedInclude<ExtArgs> | null
+    where?: EditedWhereInput
+  }
+
+  /**
    * Asset.sound
    */
   export type Asset$soundArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19021,6 +19836,30 @@ export namespace Prisma {
   }
 
   /**
+   * Asset.tasks
+   */
+  export type Asset$tasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    cursor?: TaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
    * Asset without action
    */
   export type AssetDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19036,6 +19875,3666 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AssetInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Task
+   */
+
+  export type AggregateTask = {
+    _count: TaskCountAggregateOutputType | null
+    _avg: TaskAvgAggregateOutputType | null
+    _sum: TaskSumAggregateOutputType | null
+    _min: TaskMinAggregateOutputType | null
+    _max: TaskMaxAggregateOutputType | null
+  }
+
+  export type TaskAvgAggregateOutputType = {
+    progress: number | null
+    progressMark: number | null
+    order: number | null
+  }
+
+  export type TaskSumAggregateOutputType = {
+    progress: number | null
+    progressMark: number | null
+    order: number | null
+  }
+
+  export type TaskMinAggregateOutputType = {
+    id: string | null
+    title: string | null
+    description: string | null
+    kind: $Enums.TaskKind | null
+    status: $Enums.TaskStatus | null
+    priority: $Enums.TaskPriority | null
+    progress: number | null
+    progressMark: number | null
+    color: string | null
+    startDate: Date | null
+    endDate: Date | null
+    order: number | null
+    projectId: string | null
+    assetId: string | null
+    parentId: string | null
+    assigneeId: string | null
+    createdById: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TaskMaxAggregateOutputType = {
+    id: string | null
+    title: string | null
+    description: string | null
+    kind: $Enums.TaskKind | null
+    status: $Enums.TaskStatus | null
+    priority: $Enums.TaskPriority | null
+    progress: number | null
+    progressMark: number | null
+    color: string | null
+    startDate: Date | null
+    endDate: Date | null
+    order: number | null
+    projectId: string | null
+    assetId: string | null
+    parentId: string | null
+    assigneeId: string | null
+    createdById: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TaskCountAggregateOutputType = {
+    id: number
+    title: number
+    description: number
+    kind: number
+    status: number
+    priority: number
+    progress: number
+    progressMark: number
+    color: number
+    startDate: number
+    endDate: number
+    order: number
+    projectId: number
+    assetId: number
+    parentId: number
+    assigneeId: number
+    createdById: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TaskAvgAggregateInputType = {
+    progress?: true
+    progressMark?: true
+    order?: true
+  }
+
+  export type TaskSumAggregateInputType = {
+    progress?: true
+    progressMark?: true
+    order?: true
+  }
+
+  export type TaskMinAggregateInputType = {
+    id?: true
+    title?: true
+    description?: true
+    kind?: true
+    status?: true
+    priority?: true
+    progress?: true
+    progressMark?: true
+    color?: true
+    startDate?: true
+    endDate?: true
+    order?: true
+    projectId?: true
+    assetId?: true
+    parentId?: true
+    assigneeId?: true
+    createdById?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TaskMaxAggregateInputType = {
+    id?: true
+    title?: true
+    description?: true
+    kind?: true
+    status?: true
+    priority?: true
+    progress?: true
+    progressMark?: true
+    color?: true
+    startDate?: true
+    endDate?: true
+    order?: true
+    projectId?: true
+    assetId?: true
+    parentId?: true
+    assigneeId?: true
+    createdById?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TaskCountAggregateInputType = {
+    id?: true
+    title?: true
+    description?: true
+    kind?: true
+    status?: true
+    priority?: true
+    progress?: true
+    progressMark?: true
+    color?: true
+    startDate?: true
+    endDate?: true
+    order?: true
+    projectId?: true
+    assetId?: true
+    parentId?: true
+    assigneeId?: true
+    createdById?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TaskAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Task to aggregate.
+     */
+    where?: TaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tasks to fetch.
+     */
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Tasks
+    **/
+    _count?: true | TaskCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TaskAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TaskSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TaskMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TaskMaxAggregateInputType
+  }
+
+  export type GetTaskAggregateType<T extends TaskAggregateArgs> = {
+        [P in keyof T & keyof AggregateTask]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTask[P]>
+      : GetScalarType<T[P], AggregateTask[P]>
+  }
+
+
+
+
+  export type TaskGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithAggregationInput | TaskOrderByWithAggregationInput[]
+    by: TaskScalarFieldEnum[] | TaskScalarFieldEnum
+    having?: TaskScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TaskCountAggregateInputType | true
+    _avg?: TaskAvgAggregateInputType
+    _sum?: TaskSumAggregateInputType
+    _min?: TaskMinAggregateInputType
+    _max?: TaskMaxAggregateInputType
+  }
+
+  export type TaskGroupByOutputType = {
+    id: string
+    title: string
+    description: string | null
+    kind: $Enums.TaskKind
+    status: $Enums.TaskStatus
+    priority: $Enums.TaskPriority | null
+    progress: number
+    progressMark: number | null
+    color: string | null
+    startDate: Date
+    endDate: Date
+    order: number
+    projectId: string
+    assetId: string | null
+    parentId: string | null
+    assigneeId: string | null
+    createdById: string
+    createdAt: Date
+    updatedAt: Date
+    _count: TaskCountAggregateOutputType | null
+    _avg: TaskAvgAggregateOutputType | null
+    _sum: TaskSumAggregateOutputType | null
+    _min: TaskMinAggregateOutputType | null
+    _max: TaskMaxAggregateOutputType | null
+  }
+
+  type GetTaskGroupByPayload<T extends TaskGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TaskGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TaskGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TaskGroupByOutputType[P]>
+            : GetScalarType<T[P], TaskGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TaskSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    description?: boolean
+    kind?: boolean
+    status?: boolean
+    priority?: boolean
+    progress?: boolean
+    progressMark?: boolean
+    color?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    order?: boolean
+    projectId?: boolean
+    assetId?: boolean
+    parentId?: boolean
+    assigneeId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    asset?: boolean | Task$assetArgs<ExtArgs>
+    parent?: boolean | Task$parentArgs<ExtArgs>
+    children?: boolean | Task$childrenArgs<ExtArgs>
+    assignee?: boolean | Task$assigneeArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    dependsOn?: boolean | Task$dependsOnArgs<ExtArgs>
+    blocks?: boolean | Task$blocksArgs<ExtArgs>
+    _count?: boolean | TaskCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["task"]>
+
+  export type TaskSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    description?: boolean
+    kind?: boolean
+    status?: boolean
+    priority?: boolean
+    progress?: boolean
+    progressMark?: boolean
+    color?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    order?: boolean
+    projectId?: boolean
+    assetId?: boolean
+    parentId?: boolean
+    assigneeId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    asset?: boolean | Task$assetArgs<ExtArgs>
+    parent?: boolean | Task$parentArgs<ExtArgs>
+    assignee?: boolean | Task$assigneeArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["task"]>
+
+  export type TaskSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    description?: boolean
+    kind?: boolean
+    status?: boolean
+    priority?: boolean
+    progress?: boolean
+    progressMark?: boolean
+    color?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    order?: boolean
+    projectId?: boolean
+    assetId?: boolean
+    parentId?: boolean
+    assigneeId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    asset?: boolean | Task$assetArgs<ExtArgs>
+    parent?: boolean | Task$parentArgs<ExtArgs>
+    assignee?: boolean | Task$assigneeArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["task"]>
+
+  export type TaskSelectScalar = {
+    id?: boolean
+    title?: boolean
+    description?: boolean
+    kind?: boolean
+    status?: boolean
+    priority?: boolean
+    progress?: boolean
+    progressMark?: boolean
+    color?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    order?: boolean
+    projectId?: boolean
+    assetId?: boolean
+    parentId?: boolean
+    assigneeId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "kind" | "status" | "priority" | "progress" | "progressMark" | "color" | "startDate" | "endDate" | "order" | "projectId" | "assetId" | "parentId" | "assigneeId" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
+  export type TaskInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    asset?: boolean | Task$assetArgs<ExtArgs>
+    parent?: boolean | Task$parentArgs<ExtArgs>
+    children?: boolean | Task$childrenArgs<ExtArgs>
+    assignee?: boolean | Task$assigneeArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    dependsOn?: boolean | Task$dependsOnArgs<ExtArgs>
+    blocks?: boolean | Task$blocksArgs<ExtArgs>
+    _count?: boolean | TaskCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TaskIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    asset?: boolean | Task$assetArgs<ExtArgs>
+    parent?: boolean | Task$parentArgs<ExtArgs>
+    assignee?: boolean | Task$assigneeArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type TaskIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    asset?: boolean | Task$assetArgs<ExtArgs>
+    parent?: boolean | Task$parentArgs<ExtArgs>
+    assignee?: boolean | Task$assigneeArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $TaskPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Task"
+    objects: {
+      project: Prisma.$ProjectPayload<ExtArgs>
+      asset: Prisma.$AssetPayload<ExtArgs> | null
+      parent: Prisma.$TaskPayload<ExtArgs> | null
+      children: Prisma.$TaskPayload<ExtArgs>[]
+      assignee: Prisma.$UserPayload<ExtArgs> | null
+      createdBy: Prisma.$UserPayload<ExtArgs>
+      dependsOn: Prisma.$TaskDependencyPayload<ExtArgs>[]
+      blocks: Prisma.$TaskDependencyPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      title: string
+      description: string | null
+      kind: $Enums.TaskKind
+      status: $Enums.TaskStatus
+      priority: $Enums.TaskPriority | null
+      progress: number
+      progressMark: number | null
+      color: string | null
+      startDate: Date
+      endDate: Date
+      order: number
+      projectId: string
+      assetId: string | null
+      parentId: string | null
+      assigneeId: string | null
+      createdById: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["task"]>
+    composites: {}
+  }
+
+  type TaskGetPayload<S extends boolean | null | undefined | TaskDefaultArgs> = $Result.GetResult<Prisma.$TaskPayload, S>
+
+  type TaskCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TaskFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TaskCountAggregateInputType | true
+    }
+
+  export interface TaskDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Task'], meta: { name: 'Task' } }
+    /**
+     * Find zero or one Task that matches the filter.
+     * @param {TaskFindUniqueArgs} args - Arguments to find a Task
+     * @example
+     * // Get one Task
+     * const task = await prisma.task.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TaskFindUniqueArgs>(args: SelectSubset<T, TaskFindUniqueArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Task that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TaskFindUniqueOrThrowArgs} args - Arguments to find a Task
+     * @example
+     * // Get one Task
+     * const task = await prisma.task.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TaskFindUniqueOrThrowArgs>(args: SelectSubset<T, TaskFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Task that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFindFirstArgs} args - Arguments to find a Task
+     * @example
+     * // Get one Task
+     * const task = await prisma.task.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TaskFindFirstArgs>(args?: SelectSubset<T, TaskFindFirstArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Task that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFindFirstOrThrowArgs} args - Arguments to find a Task
+     * @example
+     * // Get one Task
+     * const task = await prisma.task.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TaskFindFirstOrThrowArgs>(args?: SelectSubset<T, TaskFindFirstOrThrowArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Tasks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Tasks
+     * const tasks = await prisma.task.findMany()
+     * 
+     * // Get first 10 Tasks
+     * const tasks = await prisma.task.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const taskWithIdOnly = await prisma.task.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TaskFindManyArgs>(args?: SelectSubset<T, TaskFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Task.
+     * @param {TaskCreateArgs} args - Arguments to create a Task.
+     * @example
+     * // Create one Task
+     * const Task = await prisma.task.create({
+     *   data: {
+     *     // ... data to create a Task
+     *   }
+     * })
+     * 
+     */
+    create<T extends TaskCreateArgs>(args: SelectSubset<T, TaskCreateArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Tasks.
+     * @param {TaskCreateManyArgs} args - Arguments to create many Tasks.
+     * @example
+     * // Create many Tasks
+     * const task = await prisma.task.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TaskCreateManyArgs>(args?: SelectSubset<T, TaskCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Tasks and returns the data saved in the database.
+     * @param {TaskCreateManyAndReturnArgs} args - Arguments to create many Tasks.
+     * @example
+     * // Create many Tasks
+     * const task = await prisma.task.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Tasks and only return the `id`
+     * const taskWithIdOnly = await prisma.task.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TaskCreateManyAndReturnArgs>(args?: SelectSubset<T, TaskCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Task.
+     * @param {TaskDeleteArgs} args - Arguments to delete one Task.
+     * @example
+     * // Delete one Task
+     * const Task = await prisma.task.delete({
+     *   where: {
+     *     // ... filter to delete one Task
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TaskDeleteArgs>(args: SelectSubset<T, TaskDeleteArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Task.
+     * @param {TaskUpdateArgs} args - Arguments to update one Task.
+     * @example
+     * // Update one Task
+     * const task = await prisma.task.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TaskUpdateArgs>(args: SelectSubset<T, TaskUpdateArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Tasks.
+     * @param {TaskDeleteManyArgs} args - Arguments to filter Tasks to delete.
+     * @example
+     * // Delete a few Tasks
+     * const { count } = await prisma.task.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TaskDeleteManyArgs>(args?: SelectSubset<T, TaskDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Tasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Tasks
+     * const task = await prisma.task.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TaskUpdateManyArgs>(args: SelectSubset<T, TaskUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Tasks and returns the data updated in the database.
+     * @param {TaskUpdateManyAndReturnArgs} args - Arguments to update many Tasks.
+     * @example
+     * // Update many Tasks
+     * const task = await prisma.task.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Tasks and only return the `id`
+     * const taskWithIdOnly = await prisma.task.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TaskUpdateManyAndReturnArgs>(args: SelectSubset<T, TaskUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Task.
+     * @param {TaskUpsertArgs} args - Arguments to update or create a Task.
+     * @example
+     * // Update or create a Task
+     * const task = await prisma.task.upsert({
+     *   create: {
+     *     // ... data to create a Task
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Task we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TaskUpsertArgs>(args: SelectSubset<T, TaskUpsertArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Tasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskCountArgs} args - Arguments to filter Tasks to count.
+     * @example
+     * // Count the number of Tasks
+     * const count = await prisma.task.count({
+     *   where: {
+     *     // ... the filter for the Tasks we want to count
+     *   }
+     * })
+    **/
+    count<T extends TaskCountArgs>(
+      args?: Subset<T, TaskCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TaskCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Task.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TaskAggregateArgs>(args: Subset<T, TaskAggregateArgs>): Prisma.PrismaPromise<GetTaskAggregateType<T>>
+
+    /**
+     * Group by Task.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TaskGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TaskGroupByArgs['orderBy'] }
+        : { orderBy?: TaskGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TaskGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTaskGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Task model
+   */
+  readonly fields: TaskFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Task.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TaskClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    asset<T extends Task$assetArgs<ExtArgs> = {}>(args?: Subset<T, Task$assetArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    parent<T extends Task$parentArgs<ExtArgs> = {}>(args?: Subset<T, Task$parentArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    children<T extends Task$childrenArgs<ExtArgs> = {}>(args?: Subset<T, Task$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    assignee<T extends Task$assigneeArgs<ExtArgs> = {}>(args?: Subset<T, Task$assigneeArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    dependsOn<T extends Task$dependsOnArgs<ExtArgs> = {}>(args?: Subset<T, Task$dependsOnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    blocks<T extends Task$blocksArgs<ExtArgs> = {}>(args?: Subset<T, Task$blocksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Task model
+   */
+  interface TaskFieldRefs {
+    readonly id: FieldRef<"Task", 'String'>
+    readonly title: FieldRef<"Task", 'String'>
+    readonly description: FieldRef<"Task", 'String'>
+    readonly kind: FieldRef<"Task", 'TaskKind'>
+    readonly status: FieldRef<"Task", 'TaskStatus'>
+    readonly priority: FieldRef<"Task", 'TaskPriority'>
+    readonly progress: FieldRef<"Task", 'Int'>
+    readonly progressMark: FieldRef<"Task", 'Int'>
+    readonly color: FieldRef<"Task", 'String'>
+    readonly startDate: FieldRef<"Task", 'DateTime'>
+    readonly endDate: FieldRef<"Task", 'DateTime'>
+    readonly order: FieldRef<"Task", 'Float'>
+    readonly projectId: FieldRef<"Task", 'String'>
+    readonly assetId: FieldRef<"Task", 'String'>
+    readonly parentId: FieldRef<"Task", 'String'>
+    readonly assigneeId: FieldRef<"Task", 'String'>
+    readonly createdById: FieldRef<"Task", 'String'>
+    readonly createdAt: FieldRef<"Task", 'DateTime'>
+    readonly updatedAt: FieldRef<"Task", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Task findUnique
+   */
+  export type TaskFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Task to fetch.
+     */
+    where: TaskWhereUniqueInput
+  }
+
+  /**
+   * Task findUniqueOrThrow
+   */
+  export type TaskFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Task to fetch.
+     */
+    where: TaskWhereUniqueInput
+  }
+
+  /**
+   * Task findFirst
+   */
+  export type TaskFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Task to fetch.
+     */
+    where?: TaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tasks to fetch.
+     */
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Tasks.
+     */
+    cursor?: TaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tasks.
+     */
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Task findFirstOrThrow
+   */
+  export type TaskFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Task to fetch.
+     */
+    where?: TaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tasks to fetch.
+     */
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Tasks.
+     */
+    cursor?: TaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tasks.
+     */
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Task findMany
+   */
+  export type TaskFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Tasks to fetch.
+     */
+    where?: TaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tasks to fetch.
+     */
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Tasks.
+     */
+    cursor?: TaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tasks.
+     */
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Task create
+   */
+  export type TaskCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Task.
+     */
+    data: XOR<TaskCreateInput, TaskUncheckedCreateInput>
+  }
+
+  /**
+   * Task createMany
+   */
+  export type TaskCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Tasks.
+     */
+    data: TaskCreateManyInput | TaskCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Task createManyAndReturn
+   */
+  export type TaskCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * The data used to create many Tasks.
+     */
+    data: TaskCreateManyInput | TaskCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Task update
+   */
+  export type TaskUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Task.
+     */
+    data: XOR<TaskUpdateInput, TaskUncheckedUpdateInput>
+    /**
+     * Choose, which Task to update.
+     */
+    where: TaskWhereUniqueInput
+  }
+
+  /**
+   * Task updateMany
+   */
+  export type TaskUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Tasks.
+     */
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyInput>
+    /**
+     * Filter which Tasks to update
+     */
+    where?: TaskWhereInput
+    /**
+     * Limit how many Tasks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Task updateManyAndReturn
+   */
+  export type TaskUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * The data used to update Tasks.
+     */
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyInput>
+    /**
+     * Filter which Tasks to update
+     */
+    where?: TaskWhereInput
+    /**
+     * Limit how many Tasks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Task upsert
+   */
+  export type TaskUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Task to update in case it exists.
+     */
+    where: TaskWhereUniqueInput
+    /**
+     * In case the Task found by the `where` argument doesn't exist, create a new Task with this data.
+     */
+    create: XOR<TaskCreateInput, TaskUncheckedCreateInput>
+    /**
+     * In case the Task was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TaskUpdateInput, TaskUncheckedUpdateInput>
+  }
+
+  /**
+   * Task delete
+   */
+  export type TaskDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter which Task to delete.
+     */
+    where: TaskWhereUniqueInput
+  }
+
+  /**
+   * Task deleteMany
+   */
+  export type TaskDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Tasks to delete
+     */
+    where?: TaskWhereInput
+    /**
+     * Limit how many Tasks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Task.asset
+   */
+  export type Task$assetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Asset
+     */
+    select?: AssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Asset
+     */
+    omit?: AssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AssetInclude<ExtArgs> | null
+    where?: AssetWhereInput
+  }
+
+  /**
+   * Task.parent
+   */
+  export type Task$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+  }
+
+  /**
+   * Task.children
+   */
+  export type Task$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    cursor?: TaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Task.assignee
+   */
+  export type Task$assigneeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Task.dependsOn
+   */
+  export type Task$dependsOnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    where?: TaskDependencyWhereInput
+    orderBy?: TaskDependencyOrderByWithRelationInput | TaskDependencyOrderByWithRelationInput[]
+    cursor?: TaskDependencyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskDependencyScalarFieldEnum | TaskDependencyScalarFieldEnum[]
+  }
+
+  /**
+   * Task.blocks
+   */
+  export type Task$blocksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    where?: TaskDependencyWhereInput
+    orderBy?: TaskDependencyOrderByWithRelationInput | TaskDependencyOrderByWithRelationInput[]
+    cursor?: TaskDependencyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskDependencyScalarFieldEnum | TaskDependencyScalarFieldEnum[]
+  }
+
+  /**
+   * Task without action
+   */
+  export type TaskDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TaskDependency
+   */
+
+  export type AggregateTaskDependency = {
+    _count: TaskDependencyCountAggregateOutputType | null
+    _min: TaskDependencyMinAggregateOutputType | null
+    _max: TaskDependencyMaxAggregateOutputType | null
+  }
+
+  export type TaskDependencyMinAggregateOutputType = {
+    id: string | null
+    predecessorId: string | null
+    successorId: string | null
+  }
+
+  export type TaskDependencyMaxAggregateOutputType = {
+    id: string | null
+    predecessorId: string | null
+    successorId: string | null
+  }
+
+  export type TaskDependencyCountAggregateOutputType = {
+    id: number
+    predecessorId: number
+    successorId: number
+    _all: number
+  }
+
+
+  export type TaskDependencyMinAggregateInputType = {
+    id?: true
+    predecessorId?: true
+    successorId?: true
+  }
+
+  export type TaskDependencyMaxAggregateInputType = {
+    id?: true
+    predecessorId?: true
+    successorId?: true
+  }
+
+  export type TaskDependencyCountAggregateInputType = {
+    id?: true
+    predecessorId?: true
+    successorId?: true
+    _all?: true
+  }
+
+  export type TaskDependencyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaskDependency to aggregate.
+     */
+    where?: TaskDependencyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskDependencies to fetch.
+     */
+    orderBy?: TaskDependencyOrderByWithRelationInput | TaskDependencyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TaskDependencyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskDependencies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskDependencies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TaskDependencies
+    **/
+    _count?: true | TaskDependencyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TaskDependencyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TaskDependencyMaxAggregateInputType
+  }
+
+  export type GetTaskDependencyAggregateType<T extends TaskDependencyAggregateArgs> = {
+        [P in keyof T & keyof AggregateTaskDependency]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTaskDependency[P]>
+      : GetScalarType<T[P], AggregateTaskDependency[P]>
+  }
+
+
+
+
+  export type TaskDependencyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskDependencyWhereInput
+    orderBy?: TaskDependencyOrderByWithAggregationInput | TaskDependencyOrderByWithAggregationInput[]
+    by: TaskDependencyScalarFieldEnum[] | TaskDependencyScalarFieldEnum
+    having?: TaskDependencyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TaskDependencyCountAggregateInputType | true
+    _min?: TaskDependencyMinAggregateInputType
+    _max?: TaskDependencyMaxAggregateInputType
+  }
+
+  export type TaskDependencyGroupByOutputType = {
+    id: string
+    predecessorId: string
+    successorId: string
+    _count: TaskDependencyCountAggregateOutputType | null
+    _min: TaskDependencyMinAggregateOutputType | null
+    _max: TaskDependencyMaxAggregateOutputType | null
+  }
+
+  type GetTaskDependencyGroupByPayload<T extends TaskDependencyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TaskDependencyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TaskDependencyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TaskDependencyGroupByOutputType[P]>
+            : GetScalarType<T[P], TaskDependencyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TaskDependencySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    predecessorId?: boolean
+    successorId?: boolean
+    predecessor?: boolean | TaskDefaultArgs<ExtArgs>
+    successor?: boolean | TaskDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taskDependency"]>
+
+  export type TaskDependencySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    predecessorId?: boolean
+    successorId?: boolean
+    predecessor?: boolean | TaskDefaultArgs<ExtArgs>
+    successor?: boolean | TaskDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taskDependency"]>
+
+  export type TaskDependencySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    predecessorId?: boolean
+    successorId?: boolean
+    predecessor?: boolean | TaskDefaultArgs<ExtArgs>
+    successor?: boolean | TaskDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taskDependency"]>
+
+  export type TaskDependencySelectScalar = {
+    id?: boolean
+    predecessorId?: boolean
+    successorId?: boolean
+  }
+
+  export type TaskDependencyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "predecessorId" | "successorId", ExtArgs["result"]["taskDependency"]>
+  export type TaskDependencyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    predecessor?: boolean | TaskDefaultArgs<ExtArgs>
+    successor?: boolean | TaskDefaultArgs<ExtArgs>
+  }
+  export type TaskDependencyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    predecessor?: boolean | TaskDefaultArgs<ExtArgs>
+    successor?: boolean | TaskDefaultArgs<ExtArgs>
+  }
+  export type TaskDependencyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    predecessor?: boolean | TaskDefaultArgs<ExtArgs>
+    successor?: boolean | TaskDefaultArgs<ExtArgs>
+  }
+
+  export type $TaskDependencyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TaskDependency"
+    objects: {
+      predecessor: Prisma.$TaskPayload<ExtArgs>
+      successor: Prisma.$TaskPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      predecessorId: string
+      successorId: string
+    }, ExtArgs["result"]["taskDependency"]>
+    composites: {}
+  }
+
+  type TaskDependencyGetPayload<S extends boolean | null | undefined | TaskDependencyDefaultArgs> = $Result.GetResult<Prisma.$TaskDependencyPayload, S>
+
+  type TaskDependencyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TaskDependencyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TaskDependencyCountAggregateInputType | true
+    }
+
+  export interface TaskDependencyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TaskDependency'], meta: { name: 'TaskDependency' } }
+    /**
+     * Find zero or one TaskDependency that matches the filter.
+     * @param {TaskDependencyFindUniqueArgs} args - Arguments to find a TaskDependency
+     * @example
+     * // Get one TaskDependency
+     * const taskDependency = await prisma.taskDependency.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TaskDependencyFindUniqueArgs>(args: SelectSubset<T, TaskDependencyFindUniqueArgs<ExtArgs>>): Prisma__TaskDependencyClient<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TaskDependency that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TaskDependencyFindUniqueOrThrowArgs} args - Arguments to find a TaskDependency
+     * @example
+     * // Get one TaskDependency
+     * const taskDependency = await prisma.taskDependency.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TaskDependencyFindUniqueOrThrowArgs>(args: SelectSubset<T, TaskDependencyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TaskDependencyClient<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TaskDependency that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDependencyFindFirstArgs} args - Arguments to find a TaskDependency
+     * @example
+     * // Get one TaskDependency
+     * const taskDependency = await prisma.taskDependency.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TaskDependencyFindFirstArgs>(args?: SelectSubset<T, TaskDependencyFindFirstArgs<ExtArgs>>): Prisma__TaskDependencyClient<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TaskDependency that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDependencyFindFirstOrThrowArgs} args - Arguments to find a TaskDependency
+     * @example
+     * // Get one TaskDependency
+     * const taskDependency = await prisma.taskDependency.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TaskDependencyFindFirstOrThrowArgs>(args?: SelectSubset<T, TaskDependencyFindFirstOrThrowArgs<ExtArgs>>): Prisma__TaskDependencyClient<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TaskDependencies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDependencyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TaskDependencies
+     * const taskDependencies = await prisma.taskDependency.findMany()
+     * 
+     * // Get first 10 TaskDependencies
+     * const taskDependencies = await prisma.taskDependency.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const taskDependencyWithIdOnly = await prisma.taskDependency.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TaskDependencyFindManyArgs>(args?: SelectSubset<T, TaskDependencyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TaskDependency.
+     * @param {TaskDependencyCreateArgs} args - Arguments to create a TaskDependency.
+     * @example
+     * // Create one TaskDependency
+     * const TaskDependency = await prisma.taskDependency.create({
+     *   data: {
+     *     // ... data to create a TaskDependency
+     *   }
+     * })
+     * 
+     */
+    create<T extends TaskDependencyCreateArgs>(args: SelectSubset<T, TaskDependencyCreateArgs<ExtArgs>>): Prisma__TaskDependencyClient<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TaskDependencies.
+     * @param {TaskDependencyCreateManyArgs} args - Arguments to create many TaskDependencies.
+     * @example
+     * // Create many TaskDependencies
+     * const taskDependency = await prisma.taskDependency.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TaskDependencyCreateManyArgs>(args?: SelectSubset<T, TaskDependencyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TaskDependencies and returns the data saved in the database.
+     * @param {TaskDependencyCreateManyAndReturnArgs} args - Arguments to create many TaskDependencies.
+     * @example
+     * // Create many TaskDependencies
+     * const taskDependency = await prisma.taskDependency.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TaskDependencies and only return the `id`
+     * const taskDependencyWithIdOnly = await prisma.taskDependency.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TaskDependencyCreateManyAndReturnArgs>(args?: SelectSubset<T, TaskDependencyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TaskDependency.
+     * @param {TaskDependencyDeleteArgs} args - Arguments to delete one TaskDependency.
+     * @example
+     * // Delete one TaskDependency
+     * const TaskDependency = await prisma.taskDependency.delete({
+     *   where: {
+     *     // ... filter to delete one TaskDependency
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TaskDependencyDeleteArgs>(args: SelectSubset<T, TaskDependencyDeleteArgs<ExtArgs>>): Prisma__TaskDependencyClient<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TaskDependency.
+     * @param {TaskDependencyUpdateArgs} args - Arguments to update one TaskDependency.
+     * @example
+     * // Update one TaskDependency
+     * const taskDependency = await prisma.taskDependency.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TaskDependencyUpdateArgs>(args: SelectSubset<T, TaskDependencyUpdateArgs<ExtArgs>>): Prisma__TaskDependencyClient<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TaskDependencies.
+     * @param {TaskDependencyDeleteManyArgs} args - Arguments to filter TaskDependencies to delete.
+     * @example
+     * // Delete a few TaskDependencies
+     * const { count } = await prisma.taskDependency.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TaskDependencyDeleteManyArgs>(args?: SelectSubset<T, TaskDependencyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TaskDependencies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDependencyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TaskDependencies
+     * const taskDependency = await prisma.taskDependency.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TaskDependencyUpdateManyArgs>(args: SelectSubset<T, TaskDependencyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TaskDependencies and returns the data updated in the database.
+     * @param {TaskDependencyUpdateManyAndReturnArgs} args - Arguments to update many TaskDependencies.
+     * @example
+     * // Update many TaskDependencies
+     * const taskDependency = await prisma.taskDependency.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TaskDependencies and only return the `id`
+     * const taskDependencyWithIdOnly = await prisma.taskDependency.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TaskDependencyUpdateManyAndReturnArgs>(args: SelectSubset<T, TaskDependencyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TaskDependency.
+     * @param {TaskDependencyUpsertArgs} args - Arguments to update or create a TaskDependency.
+     * @example
+     * // Update or create a TaskDependency
+     * const taskDependency = await prisma.taskDependency.upsert({
+     *   create: {
+     *     // ... data to create a TaskDependency
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TaskDependency we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TaskDependencyUpsertArgs>(args: SelectSubset<T, TaskDependencyUpsertArgs<ExtArgs>>): Prisma__TaskDependencyClient<$Result.GetResult<Prisma.$TaskDependencyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TaskDependencies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDependencyCountArgs} args - Arguments to filter TaskDependencies to count.
+     * @example
+     * // Count the number of TaskDependencies
+     * const count = await prisma.taskDependency.count({
+     *   where: {
+     *     // ... the filter for the TaskDependencies we want to count
+     *   }
+     * })
+    **/
+    count<T extends TaskDependencyCountArgs>(
+      args?: Subset<T, TaskDependencyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TaskDependencyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TaskDependency.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDependencyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TaskDependencyAggregateArgs>(args: Subset<T, TaskDependencyAggregateArgs>): Prisma.PrismaPromise<GetTaskDependencyAggregateType<T>>
+
+    /**
+     * Group by TaskDependency.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDependencyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TaskDependencyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TaskDependencyGroupByArgs['orderBy'] }
+        : { orderBy?: TaskDependencyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TaskDependencyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTaskDependencyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TaskDependency model
+   */
+  readonly fields: TaskDependencyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TaskDependency.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TaskDependencyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    predecessor<T extends TaskDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TaskDefaultArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    successor<T extends TaskDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TaskDefaultArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TaskDependency model
+   */
+  interface TaskDependencyFieldRefs {
+    readonly id: FieldRef<"TaskDependency", 'String'>
+    readonly predecessorId: FieldRef<"TaskDependency", 'String'>
+    readonly successorId: FieldRef<"TaskDependency", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TaskDependency findUnique
+   */
+  export type TaskDependencyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDependency to fetch.
+     */
+    where: TaskDependencyWhereUniqueInput
+  }
+
+  /**
+   * TaskDependency findUniqueOrThrow
+   */
+  export type TaskDependencyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDependency to fetch.
+     */
+    where: TaskDependencyWhereUniqueInput
+  }
+
+  /**
+   * TaskDependency findFirst
+   */
+  export type TaskDependencyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDependency to fetch.
+     */
+    where?: TaskDependencyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskDependencies to fetch.
+     */
+    orderBy?: TaskDependencyOrderByWithRelationInput | TaskDependencyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaskDependencies.
+     */
+    cursor?: TaskDependencyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskDependencies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskDependencies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskDependencies.
+     */
+    distinct?: TaskDependencyScalarFieldEnum | TaskDependencyScalarFieldEnum[]
+  }
+
+  /**
+   * TaskDependency findFirstOrThrow
+   */
+  export type TaskDependencyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDependency to fetch.
+     */
+    where?: TaskDependencyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskDependencies to fetch.
+     */
+    orderBy?: TaskDependencyOrderByWithRelationInput | TaskDependencyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaskDependencies.
+     */
+    cursor?: TaskDependencyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskDependencies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskDependencies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskDependencies.
+     */
+    distinct?: TaskDependencyScalarFieldEnum | TaskDependencyScalarFieldEnum[]
+  }
+
+  /**
+   * TaskDependency findMany
+   */
+  export type TaskDependencyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDependencies to fetch.
+     */
+    where?: TaskDependencyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskDependencies to fetch.
+     */
+    orderBy?: TaskDependencyOrderByWithRelationInput | TaskDependencyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TaskDependencies.
+     */
+    cursor?: TaskDependencyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskDependencies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskDependencies.
+     */
+    skip?: number
+    distinct?: TaskDependencyScalarFieldEnum | TaskDependencyScalarFieldEnum[]
+  }
+
+  /**
+   * TaskDependency create
+   */
+  export type TaskDependencyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TaskDependency.
+     */
+    data: XOR<TaskDependencyCreateInput, TaskDependencyUncheckedCreateInput>
+  }
+
+  /**
+   * TaskDependency createMany
+   */
+  export type TaskDependencyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TaskDependencies.
+     */
+    data: TaskDependencyCreateManyInput | TaskDependencyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TaskDependency createManyAndReturn
+   */
+  export type TaskDependencyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * The data used to create many TaskDependencies.
+     */
+    data: TaskDependencyCreateManyInput | TaskDependencyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TaskDependency update
+   */
+  export type TaskDependencyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TaskDependency.
+     */
+    data: XOR<TaskDependencyUpdateInput, TaskDependencyUncheckedUpdateInput>
+    /**
+     * Choose, which TaskDependency to update.
+     */
+    where: TaskDependencyWhereUniqueInput
+  }
+
+  /**
+   * TaskDependency updateMany
+   */
+  export type TaskDependencyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TaskDependencies.
+     */
+    data: XOR<TaskDependencyUpdateManyMutationInput, TaskDependencyUncheckedUpdateManyInput>
+    /**
+     * Filter which TaskDependencies to update
+     */
+    where?: TaskDependencyWhereInput
+    /**
+     * Limit how many TaskDependencies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TaskDependency updateManyAndReturn
+   */
+  export type TaskDependencyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * The data used to update TaskDependencies.
+     */
+    data: XOR<TaskDependencyUpdateManyMutationInput, TaskDependencyUncheckedUpdateManyInput>
+    /**
+     * Filter which TaskDependencies to update
+     */
+    where?: TaskDependencyWhereInput
+    /**
+     * Limit how many TaskDependencies to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TaskDependency upsert
+   */
+  export type TaskDependencyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TaskDependency to update in case it exists.
+     */
+    where: TaskDependencyWhereUniqueInput
+    /**
+     * In case the TaskDependency found by the `where` argument doesn't exist, create a new TaskDependency with this data.
+     */
+    create: XOR<TaskDependencyCreateInput, TaskDependencyUncheckedCreateInput>
+    /**
+     * In case the TaskDependency was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TaskDependencyUpdateInput, TaskDependencyUncheckedUpdateInput>
+  }
+
+  /**
+   * TaskDependency delete
+   */
+  export type TaskDependencyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+    /**
+     * Filter which TaskDependency to delete.
+     */
+    where: TaskDependencyWhereUniqueInput
+  }
+
+  /**
+   * TaskDependency deleteMany
+   */
+  export type TaskDependencyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaskDependencies to delete
+     */
+    where?: TaskDependencyWhereInput
+    /**
+     * Limit how many TaskDependencies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TaskDependency without action
+   */
+  export type TaskDependencyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDependency
+     */
+    select?: TaskDependencySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDependency
+     */
+    omit?: TaskDependencyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDependencyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Notification
+   */
+
+  export type AggregateNotification = {
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  export type NotificationMinAggregateOutputType = {
+    id: string | null
+    type: $Enums.NotificationType | null
+    title: string | null
+    body: string | null
+    link: string | null
+    taskId: string | null
+    inviteId: string | null
+    readAt: Date | null
+    createdAt: Date | null
+    userId: string | null
+    actorId: string | null
+  }
+
+  export type NotificationMaxAggregateOutputType = {
+    id: string | null
+    type: $Enums.NotificationType | null
+    title: string | null
+    body: string | null
+    link: string | null
+    taskId: string | null
+    inviteId: string | null
+    readAt: Date | null
+    createdAt: Date | null
+    userId: string | null
+    actorId: string | null
+  }
+
+  export type NotificationCountAggregateOutputType = {
+    id: number
+    type: number
+    title: number
+    body: number
+    link: number
+    taskId: number
+    inviteId: number
+    readAt: number
+    createdAt: number
+    userId: number
+    actorId: number
+    _all: number
+  }
+
+
+  export type NotificationMinAggregateInputType = {
+    id?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    taskId?: true
+    inviteId?: true
+    readAt?: true
+    createdAt?: true
+    userId?: true
+    actorId?: true
+  }
+
+  export type NotificationMaxAggregateInputType = {
+    id?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    taskId?: true
+    inviteId?: true
+    readAt?: true
+    createdAt?: true
+    userId?: true
+    actorId?: true
+  }
+
+  export type NotificationCountAggregateInputType = {
+    id?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    taskId?: true
+    inviteId?: true
+    readAt?: true
+    createdAt?: true
+    userId?: true
+    actorId?: true
+    _all?: true
+  }
+
+  export type NotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notification to aggregate.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Notifications
+    **/
+    _count?: true | NotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type GetNotificationAggregateType<T extends NotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNotification[P]>
+      : GetScalarType<T[P], AggregateNotification[P]>
+  }
+
+
+
+
+  export type NotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithAggregationInput | NotificationOrderByWithAggregationInput[]
+    by: NotificationScalarFieldEnum[] | NotificationScalarFieldEnum
+    having?: NotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NotificationCountAggregateInputType | true
+    _min?: NotificationMinAggregateInputType
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type NotificationGroupByOutputType = {
+    id: string
+    type: $Enums.NotificationType
+    title: string
+    body: string | null
+    link: string | null
+    taskId: string | null
+    inviteId: string | null
+    readAt: Date | null
+    createdAt: Date
+    userId: string
+    actorId: string | null
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  type GetNotificationGroupByPayload<T extends NotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    taskId?: boolean
+    inviteId?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    userId?: boolean
+    actorId?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    taskId?: boolean
+    inviteId?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    userId?: boolean
+    actorId?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    taskId?: boolean
+    inviteId?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    userId?: boolean
+    actorId?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectScalar = {
+    id?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    taskId?: boolean
+    inviteId?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    userId?: boolean
+    actorId?: boolean
+  }
+
+  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "type" | "title" | "body" | "link" | "taskId" | "inviteId" | "readAt" | "createdAt" | "userId" | "actorId", ExtArgs["result"]["notification"]>
+  export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
+  }
+  export type NotificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
+  }
+  export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | Notification$actorArgs<ExtArgs>
+  }
+
+  export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Notification"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      actor: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      type: $Enums.NotificationType
+      title: string
+      body: string | null
+      link: string | null
+      taskId: string | null
+      inviteId: string | null
+      readAt: Date | null
+      createdAt: Date
+      userId: string
+      actorId: string | null
+    }, ExtArgs["result"]["notification"]>
+    composites: {}
+  }
+
+  type NotificationGetPayload<S extends boolean | null | undefined | NotificationDefaultArgs> = $Result.GetResult<Prisma.$NotificationPayload, S>
+
+  type NotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NotificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NotificationCountAggregateInputType | true
+    }
+
+  export interface NotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Notification'], meta: { name: 'Notification' } }
+    /**
+     * Find zero or one Notification that matches the filter.
+     * @param {NotificationFindUniqueArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NotificationFindUniqueArgs>(args: SelectSubset<T, NotificationFindUniqueArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Notification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NotificationFindUniqueOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, NotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NotificationFindFirstArgs>(args?: SelectSubset<T, NotificationFindFirstArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, NotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Notifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Notifications
+     * const notifications = await prisma.notification.findMany()
+     * 
+     * // Get first 10 Notifications
+     * const notifications = await prisma.notification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const notificationWithIdOnly = await prisma.notification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NotificationFindManyArgs>(args?: SelectSubset<T, NotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Notification.
+     * @param {NotificationCreateArgs} args - Arguments to create a Notification.
+     * @example
+     * // Create one Notification
+     * const Notification = await prisma.notification.create({
+     *   data: {
+     *     // ... data to create a Notification
+     *   }
+     * })
+     * 
+     */
+    create<T extends NotificationCreateArgs>(args: SelectSubset<T, NotificationCreateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Notifications.
+     * @param {NotificationCreateManyArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NotificationCreateManyArgs>(args?: SelectSubset<T, NotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Notifications and returns the data saved in the database.
+     * @param {NotificationCreateManyAndReturnArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NotificationCreateManyAndReturnArgs>(args?: SelectSubset<T, NotificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Notification.
+     * @param {NotificationDeleteArgs} args - Arguments to delete one Notification.
+     * @example
+     * // Delete one Notification
+     * const Notification = await prisma.notification.delete({
+     *   where: {
+     *     // ... filter to delete one Notification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NotificationDeleteArgs>(args: SelectSubset<T, NotificationDeleteArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Notification.
+     * @param {NotificationUpdateArgs} args - Arguments to update one Notification.
+     * @example
+     * // Update one Notification
+     * const notification = await prisma.notification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NotificationUpdateArgs>(args: SelectSubset<T, NotificationUpdateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Notifications.
+     * @param {NotificationDeleteManyArgs} args - Arguments to filter Notifications to delete.
+     * @example
+     * // Delete a few Notifications
+     * const { count } = await prisma.notification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NotificationDeleteManyArgs>(args?: SelectSubset<T, NotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NotificationUpdateManyArgs>(args: SelectSubset<T, NotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications and returns the data updated in the database.
+     * @param {NotificationUpdateManyAndReturnArgs} args - Arguments to update many Notifications.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NotificationUpdateManyAndReturnArgs>(args: SelectSubset<T, NotificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Notification.
+     * @param {NotificationUpsertArgs} args - Arguments to update or create a Notification.
+     * @example
+     * // Update or create a Notification
+     * const notification = await prisma.notification.upsert({
+     *   create: {
+     *     // ... data to create a Notification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Notification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NotificationUpsertArgs>(args: SelectSubset<T, NotificationUpsertArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationCountArgs} args - Arguments to filter Notifications to count.
+     * @example
+     * // Count the number of Notifications
+     * const count = await prisma.notification.count({
+     *   where: {
+     *     // ... the filter for the Notifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends NotificationCountArgs>(
+      args?: Subset<T, NotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NotificationAggregateArgs>(args: Subset<T, NotificationAggregateArgs>): Prisma.PrismaPromise<GetNotificationAggregateType<T>>
+
+    /**
+     * Group by Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NotificationGroupByArgs['orderBy'] }
+        : { orderBy?: NotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Notification model
+   */
+  readonly fields: NotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Notification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    actor<T extends Notification$actorArgs<ExtArgs> = {}>(args?: Subset<T, Notification$actorArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Notification model
+   */
+  interface NotificationFieldRefs {
+    readonly id: FieldRef<"Notification", 'String'>
+    readonly type: FieldRef<"Notification", 'NotificationType'>
+    readonly title: FieldRef<"Notification", 'String'>
+    readonly body: FieldRef<"Notification", 'String'>
+    readonly link: FieldRef<"Notification", 'String'>
+    readonly taskId: FieldRef<"Notification", 'String'>
+    readonly inviteId: FieldRef<"Notification", 'String'>
+    readonly readAt: FieldRef<"Notification", 'DateTime'>
+    readonly createdAt: FieldRef<"Notification", 'DateTime'>
+    readonly userId: FieldRef<"Notification", 'String'>
+    readonly actorId: FieldRef<"Notification", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Notification findUnique
+   */
+  export type NotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findUniqueOrThrow
+   */
+  export type NotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findFirst
+   */
+  export type NotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findFirstOrThrow
+   */
+  export type NotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findMany
+   */
+  export type NotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notifications to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification create
+   */
+  export type NotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Notification.
+     */
+    data: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+  }
+
+  /**
+   * Notification createMany
+   */
+  export type NotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Notification createManyAndReturn
+   */
+  export type NotificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification update
+   */
+  export type NotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Notification.
+     */
+    data: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+    /**
+     * Choose, which Notification to update.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification updateMany
+   */
+  export type NotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification updateManyAndReturn
+   */
+  export type NotificationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification upsert
+   */
+  export type NotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Notification to update in case it exists.
+     */
+    where: NotificationWhereUniqueInput
+    /**
+     * In case the Notification found by the `where` argument doesn't exist, create a new Notification with this data.
+     */
+    create: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+    /**
+     * In case the Notification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * Notification delete
+   */
+  export type NotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter which Notification to delete.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification deleteMany
+   */
+  export type NotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notifications to delete
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification.actor
+   */
+  export type Notification$actorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Notification without action
+   */
+  export type NotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
   }
 
 
@@ -25775,6 +30274,7 @@ export namespace Prisma {
     approved: boolean | null
     description: string | null
     stateId: string | null
+    assetId: string | null
   }
 
   export type AnimationMaxAggregateOutputType = {
@@ -25785,6 +30285,7 @@ export namespace Prisma {
     approved: boolean | null
     description: string | null
     stateId: string | null
+    assetId: string | null
   }
 
   export type AnimationCountAggregateOutputType = {
@@ -25795,6 +30296,7 @@ export namespace Prisma {
     approved: number
     description: number
     stateId: number
+    assetId: number
     _all: number
   }
 
@@ -25807,6 +30309,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
+    assetId?: true
   }
 
   export type AnimationMaxAggregateInputType = {
@@ -25817,6 +30320,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
+    assetId?: true
   }
 
   export type AnimationCountAggregateInputType = {
@@ -25827,6 +30331,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
+    assetId?: true
     _all?: true
   }
 
@@ -25909,7 +30414,8 @@ export namespace Prisma {
     updatedAt: Date
     approved: boolean
     description: string | null
-    stateId: string | null
+    stateId: string
+    assetId: string | null
     _count: AnimationCountAggregateOutputType | null
     _min: AnimationMinAggregateOutputType | null
     _max: AnimationMaxAggregateOutputType | null
@@ -25937,7 +30443,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
-    state?: boolean | Animation$stateArgs<ExtArgs>
+    assetId?: boolean
+    state?: boolean | AnimationStateDefaultArgs<ExtArgs>
+    asset?: boolean | Animation$assetArgs<ExtArgs>
     AnimationVersions?: boolean | Animation$AnimationVersionsArgs<ExtArgs>
     _count?: boolean | AnimationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["animation"]>
@@ -25950,7 +30458,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
-    state?: boolean | Animation$stateArgs<ExtArgs>
+    assetId?: boolean
+    state?: boolean | AnimationStateDefaultArgs<ExtArgs>
+    asset?: boolean | Animation$assetArgs<ExtArgs>
   }, ExtArgs["result"]["animation"]>
 
   export type AnimationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -25961,7 +30471,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
-    state?: boolean | Animation$stateArgs<ExtArgs>
+    assetId?: boolean
+    state?: boolean | AnimationStateDefaultArgs<ExtArgs>
+    asset?: boolean | Animation$assetArgs<ExtArgs>
   }, ExtArgs["result"]["animation"]>
 
   export type AnimationSelectScalar = {
@@ -25972,25 +30484,30 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
+    assetId?: boolean
   }
 
-  export type AnimationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "createdAt" | "updatedAt" | "approved" | "description" | "stateId", ExtArgs["result"]["animation"]>
+  export type AnimationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "createdAt" | "updatedAt" | "approved" | "description" | "stateId" | "assetId", ExtArgs["result"]["animation"]>
   export type AnimationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    state?: boolean | Animation$stateArgs<ExtArgs>
+    state?: boolean | AnimationStateDefaultArgs<ExtArgs>
+    asset?: boolean | Animation$assetArgs<ExtArgs>
     AnimationVersions?: boolean | Animation$AnimationVersionsArgs<ExtArgs>
     _count?: boolean | AnimationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AnimationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    state?: boolean | Animation$stateArgs<ExtArgs>
+    state?: boolean | AnimationStateDefaultArgs<ExtArgs>
+    asset?: boolean | Animation$assetArgs<ExtArgs>
   }
   export type AnimationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    state?: boolean | Animation$stateArgs<ExtArgs>
+    state?: boolean | AnimationStateDefaultArgs<ExtArgs>
+    asset?: boolean | Animation$assetArgs<ExtArgs>
   }
 
   export type $AnimationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Animation"
     objects: {
-      state: Prisma.$AnimationStatePayload<ExtArgs> | null
+      state: Prisma.$AnimationStatePayload<ExtArgs>
+      asset: Prisma.$AssetPayload<ExtArgs> | null
       AnimationVersions: Prisma.$AnimationVersionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -26000,7 +30517,8 @@ export namespace Prisma {
       updatedAt: Date
       approved: boolean
       description: string | null
-      stateId: string | null
+      stateId: string
+      assetId: string | null
     }, ExtArgs["result"]["animation"]>
     composites: {}
   }
@@ -26395,7 +30913,8 @@ export namespace Prisma {
    */
   export interface Prisma__AnimationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    state<T extends Animation$stateArgs<ExtArgs> = {}>(args?: Subset<T, Animation$stateArgs<ExtArgs>>): Prisma__AnimationStateClient<$Result.GetResult<Prisma.$AnimationStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    state<T extends AnimationStateDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AnimationStateDefaultArgs<ExtArgs>>): Prisma__AnimationStateClient<$Result.GetResult<Prisma.$AnimationStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    asset<T extends Animation$assetArgs<ExtArgs> = {}>(args?: Subset<T, Animation$assetArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     AnimationVersions<T extends Animation$AnimationVersionsArgs<ExtArgs> = {}>(args?: Subset<T, Animation$AnimationVersionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AnimationVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -26433,6 +30952,7 @@ export namespace Prisma {
     readonly approved: FieldRef<"Animation", 'Boolean'>
     readonly description: FieldRef<"Animation", 'String'>
     readonly stateId: FieldRef<"Animation", 'String'>
+    readonly assetId: FieldRef<"Animation", 'String'>
   }
     
 
@@ -26829,22 +31349,22 @@ export namespace Prisma {
   }
 
   /**
-   * Animation.state
+   * Animation.asset
    */
-  export type Animation$stateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Animation$assetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AnimationState
+     * Select specific fields to fetch from the Asset
      */
-    select?: AnimationStateSelect<ExtArgs> | null
+    select?: AssetSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AnimationState
+     * Omit specific fields from the Asset
      */
-    omit?: AnimationStateOmit<ExtArgs> | null
+    omit?: AssetOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AnimationStateInclude<ExtArgs> | null
-    where?: AnimationStateWhereInput
+    include?: AssetInclude<ExtArgs> | null
+    where?: AssetWhereInput
   }
 
   /**
@@ -29101,6 +33621,7 @@ export namespace Prisma {
     approved: boolean | null
     description: string | null
     stateId: string | null
+    assetId: string | null
   }
 
   export type FootageMaxAggregateOutputType = {
@@ -29111,6 +33632,7 @@ export namespace Prisma {
     approved: boolean | null
     description: string | null
     stateId: string | null
+    assetId: string | null
   }
 
   export type FootageCountAggregateOutputType = {
@@ -29121,6 +33643,7 @@ export namespace Prisma {
     approved: number
     description: number
     stateId: number
+    assetId: number
     _all: number
   }
 
@@ -29133,6 +33656,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
+    assetId?: true
   }
 
   export type FootageMaxAggregateInputType = {
@@ -29143,6 +33667,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
+    assetId?: true
   }
 
   export type FootageCountAggregateInputType = {
@@ -29153,6 +33678,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
+    assetId?: true
     _all?: true
   }
 
@@ -29236,6 +33762,7 @@ export namespace Prisma {
     approved: boolean
     description: string | null
     stateId: string | null
+    assetId: string | null
     _count: FootageCountAggregateOutputType | null
     _min: FootageMinAggregateOutputType | null
     _max: FootageMaxAggregateOutputType | null
@@ -29263,7 +33790,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
+    assetId?: boolean
     state?: boolean | Footage$stateArgs<ExtArgs>
+    asset?: boolean | Footage$assetArgs<ExtArgs>
     FootageVersions?: boolean | Footage$FootageVersionsArgs<ExtArgs>
     _count?: boolean | FootageCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["footage"]>
@@ -29276,7 +33805,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
+    assetId?: boolean
     state?: boolean | Footage$stateArgs<ExtArgs>
+    asset?: boolean | Footage$assetArgs<ExtArgs>
   }, ExtArgs["result"]["footage"]>
 
   export type FootageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -29287,7 +33818,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
+    assetId?: boolean
     state?: boolean | Footage$stateArgs<ExtArgs>
+    asset?: boolean | Footage$assetArgs<ExtArgs>
   }, ExtArgs["result"]["footage"]>
 
   export type FootageSelectScalar = {
@@ -29298,25 +33831,30 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
+    assetId?: boolean
   }
 
-  export type FootageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "createdAt" | "updatedAt" | "approved" | "description" | "stateId", ExtArgs["result"]["footage"]>
+  export type FootageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "createdAt" | "updatedAt" | "approved" | "description" | "stateId" | "assetId", ExtArgs["result"]["footage"]>
   export type FootageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     state?: boolean | Footage$stateArgs<ExtArgs>
+    asset?: boolean | Footage$assetArgs<ExtArgs>
     FootageVersions?: boolean | Footage$FootageVersionsArgs<ExtArgs>
     _count?: boolean | FootageCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type FootageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     state?: boolean | Footage$stateArgs<ExtArgs>
+    asset?: boolean | Footage$assetArgs<ExtArgs>
   }
   export type FootageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     state?: boolean | Footage$stateArgs<ExtArgs>
+    asset?: boolean | Footage$assetArgs<ExtArgs>
   }
 
   export type $FootagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Footage"
     objects: {
       state: Prisma.$FootageStatePayload<ExtArgs> | null
+      asset: Prisma.$AssetPayload<ExtArgs> | null
       FootageVersions: Prisma.$FootageVersionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -29327,6 +33865,7 @@ export namespace Prisma {
       approved: boolean
       description: string | null
       stateId: string | null
+      assetId: string | null
     }, ExtArgs["result"]["footage"]>
     composites: {}
   }
@@ -29722,6 +34261,7 @@ export namespace Prisma {
   export interface Prisma__FootageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     state<T extends Footage$stateArgs<ExtArgs> = {}>(args?: Subset<T, Footage$stateArgs<ExtArgs>>): Prisma__FootageStateClient<$Result.GetResult<Prisma.$FootageStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    asset<T extends Footage$assetArgs<ExtArgs> = {}>(args?: Subset<T, Footage$assetArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     FootageVersions<T extends Footage$FootageVersionsArgs<ExtArgs> = {}>(args?: Subset<T, Footage$FootageVersionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FootageVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -29759,6 +34299,7 @@ export namespace Prisma {
     readonly approved: FieldRef<"Footage", 'Boolean'>
     readonly description: FieldRef<"Footage", 'String'>
     readonly stateId: FieldRef<"Footage", 'String'>
+    readonly assetId: FieldRef<"Footage", 'String'>
   }
     
 
@@ -30171,6 +34712,25 @@ export namespace Prisma {
      */
     include?: FootageStateInclude<ExtArgs> | null
     where?: FootageStateWhereInput
+  }
+
+  /**
+   * Footage.asset
+   */
+  export type Footage$assetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Asset
+     */
+    select?: AssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Asset
+     */
+    omit?: AssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AssetInclude<ExtArgs> | null
+    where?: AssetWhereInput
   }
 
   /**
@@ -32427,7 +36987,7 @@ export namespace Prisma {
     approved: boolean | null
     description: string | null
     stateId: string | null
-    status: string | null
+    assetId: string | null
   }
 
   export type EditedMaxAggregateOutputType = {
@@ -32438,7 +36998,7 @@ export namespace Prisma {
     approved: boolean | null
     description: string | null
     stateId: string | null
-    status: string | null
+    assetId: string | null
   }
 
   export type EditedCountAggregateOutputType = {
@@ -32449,7 +37009,7 @@ export namespace Prisma {
     approved: number
     description: number
     stateId: number
-    status: number
+    assetId: number
     _all: number
   }
 
@@ -32462,7 +37022,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
-    status?: true
+    assetId?: true
   }
 
   export type EditedMaxAggregateInputType = {
@@ -32473,7 +37033,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
-    status?: true
+    assetId?: true
   }
 
   export type EditedCountAggregateInputType = {
@@ -32484,7 +37044,7 @@ export namespace Prisma {
     approved?: true
     description?: true
     stateId?: true
-    status?: true
+    assetId?: true
     _all?: true
   }
 
@@ -32568,7 +37128,7 @@ export namespace Prisma {
     approved: boolean
     description: string | null
     stateId: string | null
-    status: string
+    assetId: string | null
     _count: EditedCountAggregateOutputType | null
     _min: EditedMinAggregateOutputType | null
     _max: EditedMaxAggregateOutputType | null
@@ -32596,8 +37156,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
-    status?: boolean
+    assetId?: boolean
     state?: boolean | Edited$stateArgs<ExtArgs>
+    asset?: boolean | Edited$assetArgs<ExtArgs>
     EditedVersions?: boolean | Edited$EditedVersionsArgs<ExtArgs>
     _count?: boolean | EditedCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["edited"]>
@@ -32610,8 +37171,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
-    status?: boolean
+    assetId?: boolean
     state?: boolean | Edited$stateArgs<ExtArgs>
+    asset?: boolean | Edited$assetArgs<ExtArgs>
   }, ExtArgs["result"]["edited"]>
 
   export type EditedSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -32622,8 +37184,9 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
-    status?: boolean
+    assetId?: boolean
     state?: boolean | Edited$stateArgs<ExtArgs>
+    asset?: boolean | Edited$assetArgs<ExtArgs>
   }, ExtArgs["result"]["edited"]>
 
   export type EditedSelectScalar = {
@@ -32634,26 +37197,30 @@ export namespace Prisma {
     approved?: boolean
     description?: boolean
     stateId?: boolean
-    status?: boolean
+    assetId?: boolean
   }
 
-  export type EditedOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "createdAt" | "updatedAt" | "approved" | "description" | "stateId" | "status", ExtArgs["result"]["edited"]>
+  export type EditedOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "createdAt" | "updatedAt" | "approved" | "description" | "stateId" | "assetId", ExtArgs["result"]["edited"]>
   export type EditedInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     state?: boolean | Edited$stateArgs<ExtArgs>
+    asset?: boolean | Edited$assetArgs<ExtArgs>
     EditedVersions?: boolean | Edited$EditedVersionsArgs<ExtArgs>
     _count?: boolean | EditedCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type EditedIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     state?: boolean | Edited$stateArgs<ExtArgs>
+    asset?: boolean | Edited$assetArgs<ExtArgs>
   }
   export type EditedIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     state?: boolean | Edited$stateArgs<ExtArgs>
+    asset?: boolean | Edited$assetArgs<ExtArgs>
   }
 
   export type $EditedPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Edited"
     objects: {
       state: Prisma.$EditedStatePayload<ExtArgs> | null
+      asset: Prisma.$AssetPayload<ExtArgs> | null
       EditedVersions: Prisma.$EditedVersionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -32664,7 +37231,7 @@ export namespace Prisma {
       approved: boolean
       description: string | null
       stateId: string | null
-      status: string
+      assetId: string | null
     }, ExtArgs["result"]["edited"]>
     composites: {}
   }
@@ -33060,6 +37627,7 @@ export namespace Prisma {
   export interface Prisma__EditedClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     state<T extends Edited$stateArgs<ExtArgs> = {}>(args?: Subset<T, Edited$stateArgs<ExtArgs>>): Prisma__EditedStateClient<$Result.GetResult<Prisma.$EditedStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    asset<T extends Edited$assetArgs<ExtArgs> = {}>(args?: Subset<T, Edited$assetArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     EditedVersions<T extends Edited$EditedVersionsArgs<ExtArgs> = {}>(args?: Subset<T, Edited$EditedVersionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditedVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -33097,7 +37665,7 @@ export namespace Prisma {
     readonly approved: FieldRef<"Edited", 'Boolean'>
     readonly description: FieldRef<"Edited", 'String'>
     readonly stateId: FieldRef<"Edited", 'String'>
-    readonly status: FieldRef<"Edited", 'String'>
+    readonly assetId: FieldRef<"Edited", 'String'>
   }
     
 
@@ -33510,6 +38078,25 @@ export namespace Prisma {
      */
     include?: EditedStateInclude<ExtArgs> | null
     where?: EditedStateWhereInput
+  }
+
+  /**
+   * Edited.asset
+   */
+  export type Edited$assetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Asset
+     */
+    select?: AssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Asset
+     */
+    omit?: AssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AssetInclude<ExtArgs> | null
+    where?: AssetWhereInput
   }
 
   /**
@@ -41709,6 +46296,7 @@ export namespace Prisma {
     name: 'name',
     description: 'description',
     ownerId: 'ownerId',
+    progress: 'progress',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -41719,6 +46307,7 @@ export namespace Prisma {
   export const UserProjectScalarFieldEnum: {
     userId: 'userId',
     projectId: 'projectId',
+    jobPositionId: 'jobPositionId',
     role: 'role',
     joinedAt: 'joinedAt'
   };
@@ -41750,11 +46339,64 @@ export namespace Prisma {
     type: 'type',
     title: 'title',
     status: 'status',
+    startDate: 'startDate',
+    endDate: 'endDate',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type AssetScalarFieldEnum = (typeof AssetScalarFieldEnum)[keyof typeof AssetScalarFieldEnum]
+
+
+  export const TaskScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    description: 'description',
+    kind: 'kind',
+    status: 'status',
+    priority: 'priority',
+    progress: 'progress',
+    progressMark: 'progressMark',
+    color: 'color',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    order: 'order',
+    projectId: 'projectId',
+    assetId: 'assetId',
+    parentId: 'parentId',
+    assigneeId: 'assigneeId',
+    createdById: 'createdById',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+  export const TaskDependencyScalarFieldEnum: {
+    id: 'id',
+    predecessorId: 'predecessorId',
+    successorId: 'successorId'
+  };
+
+  export type TaskDependencyScalarFieldEnum = (typeof TaskDependencyScalarFieldEnum)[keyof typeof TaskDependencyScalarFieldEnum]
+
+
+  export const NotificationScalarFieldEnum: {
+    id: 'id',
+    type: 'type',
+    title: 'title',
+    body: 'body',
+    link: 'link',
+    taskId: 'taskId',
+    inviteId: 'inviteId',
+    readAt: 'readAt',
+    createdAt: 'createdAt',
+    userId: 'userId',
+    actorId: 'actorId'
+  };
+
+  export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
   export const ScriptScalarFieldEnum: {
@@ -41834,7 +46476,8 @@ export namespace Prisma {
     updatedAt: 'updatedAt',
     approved: 'approved',
     description: 'description',
-    stateId: 'stateId'
+    stateId: 'stateId',
+    assetId: 'assetId'
   };
 
   export type AnimationScalarFieldEnum = (typeof AnimationScalarFieldEnum)[keyof typeof AnimationScalarFieldEnum]
@@ -41870,7 +46513,8 @@ export namespace Prisma {
     updatedAt: 'updatedAt',
     approved: 'approved',
     description: 'description',
-    stateId: 'stateId'
+    stateId: 'stateId',
+    assetId: 'assetId'
   };
 
   export type FootageScalarFieldEnum = (typeof FootageScalarFieldEnum)[keyof typeof FootageScalarFieldEnum]
@@ -41907,7 +46551,7 @@ export namespace Prisma {
     approved: 'approved',
     description: 'description',
     stateId: 'stateId',
-    status: 'status'
+    assetId: 'assetId'
   };
 
   export type EditedScalarFieldEnum = (typeof EditedScalarFieldEnum)[keyof typeof EditedScalarFieldEnum]
@@ -42152,6 +46796,76 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'TaskKind'
+   */
+  export type EnumTaskKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskKind'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskKind[]'
+   */
+  export type ListEnumTaskKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskKind[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskStatus'
+   */
+  export type EnumTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskStatus[]'
+   */
+  export type ListEnumTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskPriority'
+   */
+  export type EnumTaskPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskPriority'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskPriority[]'
+   */
+  export type ListEnumTaskPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskPriority[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'NotificationType'
+   */
+  export type EnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType'>
+    
+
+
+  /**
+   * Reference to a field of type 'NotificationType[]'
+   */
+  export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -42176,20 +46890,6 @@ export namespace Prisma {
    * Reference to a field of type 'ScriptStatus[]'
    */
   export type ListEnumScriptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScriptStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float'
-   */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float[]'
-   */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -42244,6 +46944,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionListRelationFilter
     createdAssets?: AssetListRelationFilter
     assignedAssets?: AssetListRelationFilter
+    assignedTasks?: TaskListRelationFilter
+    createdTasks?: TaskListRelationFilter
+    notifications?: NotificationListRelationFilter
+    sentNotifications?: NotificationListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -42263,6 +46967,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionOrderByRelationAggregateInput
     createdAssets?: AssetOrderByRelationAggregateInput
     assignedAssets?: AssetOrderByRelationAggregateInput
+    assignedTasks?: TaskOrderByRelationAggregateInput
+    createdTasks?: TaskOrderByRelationAggregateInput
+    notifications?: NotificationOrderByRelationAggregateInput
+    sentNotifications?: NotificationOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -42285,6 +46993,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionListRelationFilter
     createdAssets?: AssetListRelationFilter
     assignedAssets?: AssetListRelationFilter
+    assignedTasks?: TaskListRelationFilter
+    createdTasks?: TaskListRelationFilter
+    notifications?: NotificationListRelationFilter
+    sentNotifications?: NotificationListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -42764,6 +47476,7 @@ export namespace Prisma {
     name?: StringFilter<"Project"> | string
     description?: StringNullableFilter<"Project"> | string | null
     ownerId?: StringFilter<"Project"> | string
+    progress?: IntFilter<"Project"> | number
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
     organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
@@ -42773,6 +47486,7 @@ export namespace Prisma {
     animationState?: AnimationStateListRelationFilter
     footageState?: FootageStateListRelationFilter
     editedState?: EditedStateListRelationFilter
+    tasks?: TaskListRelationFilter
   }
 
   export type ProjectOrderByWithRelationInput = {
@@ -42781,6 +47495,7 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     ownerId?: SortOrder
+    progress?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     organization?: OrganizationOrderByWithRelationInput
@@ -42790,6 +47505,7 @@ export namespace Prisma {
     animationState?: AnimationStateOrderByRelationAggregateInput
     footageState?: FootageStateOrderByRelationAggregateInput
     editedState?: EditedStateOrderByRelationAggregateInput
+    tasks?: TaskOrderByRelationAggregateInput
   }
 
   export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -42801,6 +47517,7 @@ export namespace Prisma {
     name?: StringFilter<"Project"> | string
     description?: StringNullableFilter<"Project"> | string | null
     ownerId?: StringFilter<"Project"> | string
+    progress?: IntFilter<"Project"> | number
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
     organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
@@ -42810,6 +47527,7 @@ export namespace Prisma {
     animationState?: AnimationStateListRelationFilter
     footageState?: FootageStateListRelationFilter
     editedState?: EditedStateListRelationFilter
+    tasks?: TaskListRelationFilter
   }, "id">
 
   export type ProjectOrderByWithAggregationInput = {
@@ -42818,11 +47536,14 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     ownerId?: SortOrder
+    progress?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ProjectCountOrderByAggregateInput
+    _avg?: ProjectAvgOrderByAggregateInput
     _max?: ProjectMaxOrderByAggregateInput
     _min?: ProjectMinOrderByAggregateInput
+    _sum?: ProjectSumOrderByAggregateInput
   }
 
   export type ProjectScalarWhereWithAggregatesInput = {
@@ -42834,6 +47555,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Project"> | string
     description?: StringNullableWithAggregatesFilter<"Project"> | string | null
     ownerId?: StringWithAggregatesFilter<"Project"> | string
+    progress?: IntWithAggregatesFilter<"Project"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
   }
@@ -42844,8 +47566,10 @@ export namespace Prisma {
     NOT?: UserProjectWhereInput | UserProjectWhereInput[]
     userId?: StringFilter<"UserProject"> | string
     projectId?: StringFilter<"UserProject"> | string
+    jobPositionId?: StringNullableFilter<"UserProject"> | string | null
     role?: EnumProjectRoleFilter<"UserProject"> | $Enums.ProjectRole
     joinedAt?: DateTimeFilter<"UserProject"> | Date | string
+    jobPosition?: XOR<JobPositionNullableScalarRelationFilter, JobPositionWhereInput> | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
   }
@@ -42853,8 +47577,10 @@ export namespace Prisma {
   export type UserProjectOrderByWithRelationInput = {
     userId?: SortOrder
     projectId?: SortOrder
+    jobPositionId?: SortOrderInput | SortOrder
     role?: SortOrder
     joinedAt?: SortOrder
+    jobPosition?: JobPositionOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
     project?: ProjectOrderByWithRelationInput
   }
@@ -42866,8 +47592,10 @@ export namespace Prisma {
     NOT?: UserProjectWhereInput | UserProjectWhereInput[]
     userId?: StringFilter<"UserProject"> | string
     projectId?: StringFilter<"UserProject"> | string
+    jobPositionId?: StringNullableFilter<"UserProject"> | string | null
     role?: EnumProjectRoleFilter<"UserProject"> | $Enums.ProjectRole
     joinedAt?: DateTimeFilter<"UserProject"> | Date | string
+    jobPosition?: XOR<JobPositionNullableScalarRelationFilter, JobPositionWhereInput> | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
   }, "userId_projectId">
@@ -42875,6 +47603,7 @@ export namespace Prisma {
   export type UserProjectOrderByWithAggregationInput = {
     userId?: SortOrder
     projectId?: SortOrder
+    jobPositionId?: SortOrderInput | SortOrder
     role?: SortOrder
     joinedAt?: SortOrder
     _count?: UserProjectCountOrderByAggregateInput
@@ -42888,6 +47617,7 @@ export namespace Prisma {
     NOT?: UserProjectScalarWhereWithAggregatesInput | UserProjectScalarWhereWithAggregatesInput[]
     userId?: StringWithAggregatesFilter<"UserProject"> | string
     projectId?: StringWithAggregatesFilter<"UserProject"> | string
+    jobPositionId?: StringNullableWithAggregatesFilter<"UserProject"> | string | null
     role?: EnumProjectRoleWithAggregatesFilter<"UserProject"> | $Enums.ProjectRole
     joinedAt?: DateTimeWithAggregatesFilter<"UserProject"> | Date | string
   }
@@ -42899,12 +47629,14 @@ export namespace Prisma {
     id?: StringFilter<"JobPosition"> | string
     name?: StringFilter<"JobPosition"> | string
     members?: UserJobPositionListRelationFilter
+    userproject?: UserProjectListRelationFilter
   }
 
   export type JobPositionOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
     members?: UserJobPositionOrderByRelationAggregateInput
+    userproject?: UserProjectOrderByRelationAggregateInput
   }
 
   export type JobPositionWhereUniqueInput = Prisma.AtLeast<{
@@ -42914,6 +47646,7 @@ export namespace Prisma {
     NOT?: JobPositionWhereInput | JobPositionWhereInput[]
     name?: StringFilter<"JobPosition"> | string
     members?: UserJobPositionListRelationFilter
+    userproject?: UserProjectListRelationFilter
   }, "id">
 
   export type JobPositionOrderByWithAggregationInput = {
@@ -42987,15 +47720,21 @@ export namespace Prisma {
     type?: EnumAssetTypeFilter<"Asset"> | $Enums.AssetType
     title?: StringNullableFilter<"Asset"> | string | null
     status?: StringNullableFilter<"Asset"> | string | null
+    startDate?: DateTimeNullableFilter<"Asset"> | Date | string | null
+    endDate?: DateTimeNullableFilter<"Asset"> | Date | string | null
     createdAt?: DateTimeFilter<"Asset"> | Date | string
     updatedAt?: DateTimeFilter<"Asset"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     assignedTo?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     script?: XOR<ScriptNullableScalarRelationFilter, ScriptWhereInput> | null
+    animation?: XOR<AnimationNullableScalarRelationFilter, AnimationWhereInput> | null
+    footage?: XOR<FootageNullableScalarRelationFilter, FootageWhereInput> | null
+    edited?: XOR<EditedNullableScalarRelationFilter, EditedWhereInput> | null
     sound?: XOR<SoundNullableScalarRelationFilter, SoundWhereInput> | null
     storyboard?: XOR<StoryboardNullableScalarRelationFilter, StoryboardWhereInput> | null
     designCategory?: XOR<DesignCategoryNullableScalarRelationFilter, DesignCategoryWhereInput> | null
+    tasks?: TaskListRelationFilter
   }
 
   export type AssetOrderByWithRelationInput = {
@@ -43006,15 +47745,21 @@ export namespace Prisma {
     type?: SortOrder
     title?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
+    startDate?: SortOrderInput | SortOrder
+    endDate?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     project?: ProjectOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
     assignedTo?: UserOrderByWithRelationInput
     script?: ScriptOrderByWithRelationInput
+    animation?: AnimationOrderByWithRelationInput
+    footage?: FootageOrderByWithRelationInput
+    edited?: EditedOrderByWithRelationInput
     sound?: SoundOrderByWithRelationInput
     storyboard?: StoryboardOrderByWithRelationInput
     designCategory?: DesignCategoryOrderByWithRelationInput
+    tasks?: TaskOrderByRelationAggregateInput
   }
 
   export type AssetWhereUniqueInput = Prisma.AtLeast<{
@@ -43028,15 +47773,21 @@ export namespace Prisma {
     type?: EnumAssetTypeFilter<"Asset"> | $Enums.AssetType
     title?: StringNullableFilter<"Asset"> | string | null
     status?: StringNullableFilter<"Asset"> | string | null
+    startDate?: DateTimeNullableFilter<"Asset"> | Date | string | null
+    endDate?: DateTimeNullableFilter<"Asset"> | Date | string | null
     createdAt?: DateTimeFilter<"Asset"> | Date | string
     updatedAt?: DateTimeFilter<"Asset"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     assignedTo?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     script?: XOR<ScriptNullableScalarRelationFilter, ScriptWhereInput> | null
+    animation?: XOR<AnimationNullableScalarRelationFilter, AnimationWhereInput> | null
+    footage?: XOR<FootageNullableScalarRelationFilter, FootageWhereInput> | null
+    edited?: XOR<EditedNullableScalarRelationFilter, EditedWhereInput> | null
     sound?: XOR<SoundNullableScalarRelationFilter, SoundWhereInput> | null
     storyboard?: XOR<StoryboardNullableScalarRelationFilter, StoryboardWhereInput> | null
     designCategory?: XOR<DesignCategoryNullableScalarRelationFilter, DesignCategoryWhereInput> | null
+    tasks?: TaskListRelationFilter
   }, "id">
 
   export type AssetOrderByWithAggregationInput = {
@@ -43047,6 +47798,8 @@ export namespace Prisma {
     type?: SortOrder
     title?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
+    startDate?: SortOrderInput | SortOrder
+    endDate?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AssetCountOrderByAggregateInput
@@ -43065,8 +47818,295 @@ export namespace Prisma {
     type?: EnumAssetTypeWithAggregatesFilter<"Asset"> | $Enums.AssetType
     title?: StringNullableWithAggregatesFilter<"Asset"> | string | null
     status?: StringNullableWithAggregatesFilter<"Asset"> | string | null
+    startDate?: DateTimeNullableWithAggregatesFilter<"Asset"> | Date | string | null
+    endDate?: DateTimeNullableWithAggregatesFilter<"Asset"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Asset"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Asset"> | Date | string
+  }
+
+  export type TaskWhereInput = {
+    AND?: TaskWhereInput | TaskWhereInput[]
+    OR?: TaskWhereInput[]
+    NOT?: TaskWhereInput | TaskWhereInput[]
+    id?: StringFilter<"Task"> | string
+    title?: StringFilter<"Task"> | string
+    description?: StringNullableFilter<"Task"> | string | null
+    kind?: EnumTaskKindFilter<"Task"> | $Enums.TaskKind
+    status?: EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+    priority?: EnumTaskPriorityNullableFilter<"Task"> | $Enums.TaskPriority | null
+    progress?: IntFilter<"Task"> | number
+    progressMark?: IntNullableFilter<"Task"> | number | null
+    color?: StringNullableFilter<"Task"> | string | null
+    startDate?: DateTimeFilter<"Task"> | Date | string
+    endDate?: DateTimeFilter<"Task"> | Date | string
+    order?: FloatFilter<"Task"> | number
+    projectId?: StringFilter<"Task"> | string
+    assetId?: StringNullableFilter<"Task"> | string | null
+    parentId?: StringNullableFilter<"Task"> | string | null
+    assigneeId?: StringNullableFilter<"Task"> | string | null
+    createdById?: StringFilter<"Task"> | string
+    createdAt?: DateTimeFilter<"Task"> | Date | string
+    updatedAt?: DateTimeFilter<"Task"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    asset?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
+    parent?: XOR<TaskNullableScalarRelationFilter, TaskWhereInput> | null
+    children?: TaskListRelationFilter
+    assignee?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    dependsOn?: TaskDependencyListRelationFilter
+    blocks?: TaskDependencyListRelationFilter
+  }
+
+  export type TaskOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    priority?: SortOrderInput | SortOrder
+    progress?: SortOrder
+    progressMark?: SortOrderInput | SortOrder
+    color?: SortOrderInput | SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    order?: SortOrder
+    projectId?: SortOrder
+    assetId?: SortOrderInput | SortOrder
+    parentId?: SortOrderInput | SortOrder
+    assigneeId?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    project?: ProjectOrderByWithRelationInput
+    asset?: AssetOrderByWithRelationInput
+    parent?: TaskOrderByWithRelationInput
+    children?: TaskOrderByRelationAggregateInput
+    assignee?: UserOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+    dependsOn?: TaskDependencyOrderByRelationAggregateInput
+    blocks?: TaskDependencyOrderByRelationAggregateInput
+  }
+
+  export type TaskWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TaskWhereInput | TaskWhereInput[]
+    OR?: TaskWhereInput[]
+    NOT?: TaskWhereInput | TaskWhereInput[]
+    title?: StringFilter<"Task"> | string
+    description?: StringNullableFilter<"Task"> | string | null
+    kind?: EnumTaskKindFilter<"Task"> | $Enums.TaskKind
+    status?: EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+    priority?: EnumTaskPriorityNullableFilter<"Task"> | $Enums.TaskPriority | null
+    progress?: IntFilter<"Task"> | number
+    progressMark?: IntNullableFilter<"Task"> | number | null
+    color?: StringNullableFilter<"Task"> | string | null
+    startDate?: DateTimeFilter<"Task"> | Date | string
+    endDate?: DateTimeFilter<"Task"> | Date | string
+    order?: FloatFilter<"Task"> | number
+    projectId?: StringFilter<"Task"> | string
+    assetId?: StringNullableFilter<"Task"> | string | null
+    parentId?: StringNullableFilter<"Task"> | string | null
+    assigneeId?: StringNullableFilter<"Task"> | string | null
+    createdById?: StringFilter<"Task"> | string
+    createdAt?: DateTimeFilter<"Task"> | Date | string
+    updatedAt?: DateTimeFilter<"Task"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    asset?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
+    parent?: XOR<TaskNullableScalarRelationFilter, TaskWhereInput> | null
+    children?: TaskListRelationFilter
+    assignee?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    dependsOn?: TaskDependencyListRelationFilter
+    blocks?: TaskDependencyListRelationFilter
+  }, "id">
+
+  export type TaskOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    priority?: SortOrderInput | SortOrder
+    progress?: SortOrder
+    progressMark?: SortOrderInput | SortOrder
+    color?: SortOrderInput | SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    order?: SortOrder
+    projectId?: SortOrder
+    assetId?: SortOrderInput | SortOrder
+    parentId?: SortOrderInput | SortOrder
+    assigneeId?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TaskCountOrderByAggregateInput
+    _avg?: TaskAvgOrderByAggregateInput
+    _max?: TaskMaxOrderByAggregateInput
+    _min?: TaskMinOrderByAggregateInput
+    _sum?: TaskSumOrderByAggregateInput
+  }
+
+  export type TaskScalarWhereWithAggregatesInput = {
+    AND?: TaskScalarWhereWithAggregatesInput | TaskScalarWhereWithAggregatesInput[]
+    OR?: TaskScalarWhereWithAggregatesInput[]
+    NOT?: TaskScalarWhereWithAggregatesInput | TaskScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Task"> | string
+    title?: StringWithAggregatesFilter<"Task"> | string
+    description?: StringNullableWithAggregatesFilter<"Task"> | string | null
+    kind?: EnumTaskKindWithAggregatesFilter<"Task"> | $Enums.TaskKind
+    status?: EnumTaskStatusWithAggregatesFilter<"Task"> | $Enums.TaskStatus
+    priority?: EnumTaskPriorityNullableWithAggregatesFilter<"Task"> | $Enums.TaskPriority | null
+    progress?: IntWithAggregatesFilter<"Task"> | number
+    progressMark?: IntNullableWithAggregatesFilter<"Task"> | number | null
+    color?: StringNullableWithAggregatesFilter<"Task"> | string | null
+    startDate?: DateTimeWithAggregatesFilter<"Task"> | Date | string
+    endDate?: DateTimeWithAggregatesFilter<"Task"> | Date | string
+    order?: FloatWithAggregatesFilter<"Task"> | number
+    projectId?: StringWithAggregatesFilter<"Task"> | string
+    assetId?: StringNullableWithAggregatesFilter<"Task"> | string | null
+    parentId?: StringNullableWithAggregatesFilter<"Task"> | string | null
+    assigneeId?: StringNullableWithAggregatesFilter<"Task"> | string | null
+    createdById?: StringWithAggregatesFilter<"Task"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Task"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Task"> | Date | string
+  }
+
+  export type TaskDependencyWhereInput = {
+    AND?: TaskDependencyWhereInput | TaskDependencyWhereInput[]
+    OR?: TaskDependencyWhereInput[]
+    NOT?: TaskDependencyWhereInput | TaskDependencyWhereInput[]
+    id?: StringFilter<"TaskDependency"> | string
+    predecessorId?: StringFilter<"TaskDependency"> | string
+    successorId?: StringFilter<"TaskDependency"> | string
+    predecessor?: XOR<TaskScalarRelationFilter, TaskWhereInput>
+    successor?: XOR<TaskScalarRelationFilter, TaskWhereInput>
+  }
+
+  export type TaskDependencyOrderByWithRelationInput = {
+    id?: SortOrder
+    predecessorId?: SortOrder
+    successorId?: SortOrder
+    predecessor?: TaskOrderByWithRelationInput
+    successor?: TaskOrderByWithRelationInput
+  }
+
+  export type TaskDependencyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    predecessorId_successorId?: TaskDependencyPredecessorIdSuccessorIdCompoundUniqueInput
+    AND?: TaskDependencyWhereInput | TaskDependencyWhereInput[]
+    OR?: TaskDependencyWhereInput[]
+    NOT?: TaskDependencyWhereInput | TaskDependencyWhereInput[]
+    predecessorId?: StringFilter<"TaskDependency"> | string
+    successorId?: StringFilter<"TaskDependency"> | string
+    predecessor?: XOR<TaskScalarRelationFilter, TaskWhereInput>
+    successor?: XOR<TaskScalarRelationFilter, TaskWhereInput>
+  }, "id" | "predecessorId_successorId">
+
+  export type TaskDependencyOrderByWithAggregationInput = {
+    id?: SortOrder
+    predecessorId?: SortOrder
+    successorId?: SortOrder
+    _count?: TaskDependencyCountOrderByAggregateInput
+    _max?: TaskDependencyMaxOrderByAggregateInput
+    _min?: TaskDependencyMinOrderByAggregateInput
+  }
+
+  export type TaskDependencyScalarWhereWithAggregatesInput = {
+    AND?: TaskDependencyScalarWhereWithAggregatesInput | TaskDependencyScalarWhereWithAggregatesInput[]
+    OR?: TaskDependencyScalarWhereWithAggregatesInput[]
+    NOT?: TaskDependencyScalarWhereWithAggregatesInput | TaskDependencyScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TaskDependency"> | string
+    predecessorId?: StringWithAggregatesFilter<"TaskDependency"> | string
+    successorId?: StringWithAggregatesFilter<"TaskDependency"> | string
+  }
+
+  export type NotificationWhereInput = {
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    title?: StringFilter<"Notification"> | string
+    body?: StringNullableFilter<"Notification"> | string | null
+    link?: StringNullableFilter<"Notification"> | string | null
+    taskId?: StringNullableFilter<"Notification"> | string | null
+    inviteId?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    userId?: StringFilter<"Notification"> | string
+    actorId?: StringNullableFilter<"Notification"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    actor?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type NotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrderInput | SortOrder
+    link?: SortOrderInput | SortOrder
+    taskId?: SortOrderInput | SortOrder
+    inviteId?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+    actor?: UserOrderByWithRelationInput
+  }
+
+  export type NotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    title?: StringFilter<"Notification"> | string
+    body?: StringNullableFilter<"Notification"> | string | null
+    link?: StringNullableFilter<"Notification"> | string | null
+    taskId?: StringNullableFilter<"Notification"> | string | null
+    inviteId?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    userId?: StringFilter<"Notification"> | string
+    actorId?: StringNullableFilter<"Notification"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    actor?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type NotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrderInput | SortOrder
+    link?: SortOrderInput | SortOrder
+    taskId?: SortOrderInput | SortOrder
+    inviteId?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    _count?: NotificationCountOrderByAggregateInput
+    _max?: NotificationMaxOrderByAggregateInput
+    _min?: NotificationMinOrderByAggregateInput
+  }
+
+  export type NotificationScalarWhereWithAggregatesInput = {
+    AND?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    OR?: NotificationScalarWhereWithAggregatesInput[]
+    NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Notification"> | string
+    type?: EnumNotificationTypeWithAggregatesFilter<"Notification"> | $Enums.NotificationType
+    title?: StringWithAggregatesFilter<"Notification"> | string
+    body?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    link?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    taskId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    inviteId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
+    userId?: StringWithAggregatesFilter<"Notification"> | string
+    actorId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
   }
 
   export type ScriptWhereInput = {
@@ -43452,8 +48492,10 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Animation"> | Date | string
     approved?: BoolFilter<"Animation"> | boolean
     description?: StringNullableFilter<"Animation"> | string | null
-    stateId?: StringNullableFilter<"Animation"> | string | null
-    state?: XOR<AnimationStateNullableScalarRelationFilter, AnimationStateWhereInput> | null
+    stateId?: StringFilter<"Animation"> | string
+    assetId?: StringNullableFilter<"Animation"> | string | null
+    state?: XOR<AnimationStateScalarRelationFilter, AnimationStateWhereInput>
+    asset?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
     AnimationVersions?: AnimationVersionListRelationFilter
   }
 
@@ -43464,13 +48506,16 @@ export namespace Prisma {
     updatedAt?: SortOrder
     approved?: SortOrder
     description?: SortOrderInput | SortOrder
-    stateId?: SortOrderInput | SortOrder
+    stateId?: SortOrder
+    assetId?: SortOrderInput | SortOrder
     state?: AnimationStateOrderByWithRelationInput
+    asset?: AssetOrderByWithRelationInput
     AnimationVersions?: AnimationVersionOrderByRelationAggregateInput
   }
 
   export type AnimationWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    assetId?: string
     AND?: AnimationWhereInput | AnimationWhereInput[]
     OR?: AnimationWhereInput[]
     NOT?: AnimationWhereInput | AnimationWhereInput[]
@@ -43479,10 +48524,11 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Animation"> | Date | string
     approved?: BoolFilter<"Animation"> | boolean
     description?: StringNullableFilter<"Animation"> | string | null
-    stateId?: StringNullableFilter<"Animation"> | string | null
-    state?: XOR<AnimationStateNullableScalarRelationFilter, AnimationStateWhereInput> | null
+    stateId?: StringFilter<"Animation"> | string
+    state?: XOR<AnimationStateScalarRelationFilter, AnimationStateWhereInput>
+    asset?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
     AnimationVersions?: AnimationVersionListRelationFilter
-  }, "id">
+  }, "id" | "assetId">
 
   export type AnimationOrderByWithAggregationInput = {
     id?: SortOrder
@@ -43491,7 +48537,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     approved?: SortOrder
     description?: SortOrderInput | SortOrder
-    stateId?: SortOrderInput | SortOrder
+    stateId?: SortOrder
+    assetId?: SortOrderInput | SortOrder
     _count?: AnimationCountOrderByAggregateInput
     _max?: AnimationMaxOrderByAggregateInput
     _min?: AnimationMinOrderByAggregateInput
@@ -43507,7 +48554,8 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Animation"> | Date | string
     approved?: BoolWithAggregatesFilter<"Animation"> | boolean
     description?: StringNullableWithAggregatesFilter<"Animation"> | string | null
-    stateId?: StringNullableWithAggregatesFilter<"Animation"> | string | null
+    stateId?: StringWithAggregatesFilter<"Animation"> | string
+    assetId?: StringNullableWithAggregatesFilter<"Animation"> | string | null
   }
 
   export type AnimationVersionWhereInput = {
@@ -43642,7 +48690,9 @@ export namespace Prisma {
     approved?: BoolFilter<"Footage"> | boolean
     description?: StringNullableFilter<"Footage"> | string | null
     stateId?: StringNullableFilter<"Footage"> | string | null
+    assetId?: StringNullableFilter<"Footage"> | string | null
     state?: XOR<FootageStateNullableScalarRelationFilter, FootageStateWhereInput> | null
+    asset?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
     FootageVersions?: FootageVersionListRelationFilter
   }
 
@@ -43654,12 +48704,15 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrderInput | SortOrder
     stateId?: SortOrderInput | SortOrder
+    assetId?: SortOrderInput | SortOrder
     state?: FootageStateOrderByWithRelationInput
+    asset?: AssetOrderByWithRelationInput
     FootageVersions?: FootageVersionOrderByRelationAggregateInput
   }
 
   export type FootageWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    assetId?: string
     AND?: FootageWhereInput | FootageWhereInput[]
     OR?: FootageWhereInput[]
     NOT?: FootageWhereInput | FootageWhereInput[]
@@ -43670,8 +48723,9 @@ export namespace Prisma {
     description?: StringNullableFilter<"Footage"> | string | null
     stateId?: StringNullableFilter<"Footage"> | string | null
     state?: XOR<FootageStateNullableScalarRelationFilter, FootageStateWhereInput> | null
+    asset?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
     FootageVersions?: FootageVersionListRelationFilter
-  }, "id">
+  }, "id" | "assetId">
 
   export type FootageOrderByWithAggregationInput = {
     id?: SortOrder
@@ -43681,6 +48735,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrderInput | SortOrder
     stateId?: SortOrderInput | SortOrder
+    assetId?: SortOrderInput | SortOrder
     _count?: FootageCountOrderByAggregateInput
     _max?: FootageMaxOrderByAggregateInput
     _min?: FootageMinOrderByAggregateInput
@@ -43697,6 +48752,7 @@ export namespace Prisma {
     approved?: BoolWithAggregatesFilter<"Footage"> | boolean
     description?: StringNullableWithAggregatesFilter<"Footage"> | string | null
     stateId?: StringNullableWithAggregatesFilter<"Footage"> | string | null
+    assetId?: StringNullableWithAggregatesFilter<"Footage"> | string | null
   }
 
   export type FootageVersionWhereInput = {
@@ -43831,8 +48887,9 @@ export namespace Prisma {
     approved?: BoolFilter<"Edited"> | boolean
     description?: StringNullableFilter<"Edited"> | string | null
     stateId?: StringNullableFilter<"Edited"> | string | null
-    status?: StringFilter<"Edited"> | string
+    assetId?: StringNullableFilter<"Edited"> | string | null
     state?: XOR<EditedStateNullableScalarRelationFilter, EditedStateWhereInput> | null
+    asset?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
     EditedVersions?: EditedVersionListRelationFilter
   }
 
@@ -43844,13 +48901,15 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrderInput | SortOrder
     stateId?: SortOrderInput | SortOrder
-    status?: SortOrder
+    assetId?: SortOrderInput | SortOrder
     state?: EditedStateOrderByWithRelationInput
+    asset?: AssetOrderByWithRelationInput
     EditedVersions?: EditedVersionOrderByRelationAggregateInput
   }
 
   export type EditedWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    assetId?: string
     AND?: EditedWhereInput | EditedWhereInput[]
     OR?: EditedWhereInput[]
     NOT?: EditedWhereInput | EditedWhereInput[]
@@ -43860,10 +48919,10 @@ export namespace Prisma {
     approved?: BoolFilter<"Edited"> | boolean
     description?: StringNullableFilter<"Edited"> | string | null
     stateId?: StringNullableFilter<"Edited"> | string | null
-    status?: StringFilter<"Edited"> | string
     state?: XOR<EditedStateNullableScalarRelationFilter, EditedStateWhereInput> | null
+    asset?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
     EditedVersions?: EditedVersionListRelationFilter
-  }, "id">
+  }, "id" | "assetId">
 
   export type EditedOrderByWithAggregationInput = {
     id?: SortOrder
@@ -43873,7 +48932,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrderInput | SortOrder
     stateId?: SortOrderInput | SortOrder
-    status?: SortOrder
+    assetId?: SortOrderInput | SortOrder
     _count?: EditedCountOrderByAggregateInput
     _max?: EditedMaxOrderByAggregateInput
     _min?: EditedMinOrderByAggregateInput
@@ -43890,7 +48949,7 @@ export namespace Prisma {
     approved?: BoolWithAggregatesFilter<"Edited"> | boolean
     description?: StringNullableWithAggregatesFilter<"Edited"> | string | null
     stateId?: StringNullableWithAggregatesFilter<"Edited"> | string | null
-    status?: StringWithAggregatesFilter<"Edited"> | string
+    assetId?: StringNullableWithAggregatesFilter<"Edited"> | string | null
   }
 
   export type EditedVersionWhereInput = {
@@ -44413,6 +49472,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
     createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -44432,6 +49495,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
     createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserUpdateInput = {
@@ -44451,6 +49518,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -44470,6 +49541,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -44964,6 +50039,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutProjectsInput
@@ -44973,6 +50049,7 @@ export namespace Prisma {
     animationState?: AnimationStateCreateNestedManyWithoutProjectInput
     footageState?: FootageStateCreateNestedManyWithoutProjectInput
     editedState?: EditedStateCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateInput = {
@@ -44981,6 +50058,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     members?: UserProjectUncheckedCreateNestedManyWithoutProjectInput
@@ -44989,6 +50067,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedCreateNestedManyWithoutProjectInput
     footageState?: FootageStateUncheckedCreateNestedManyWithoutProjectInput
     editedState?: EditedStateUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUpdateInput = {
@@ -44996,6 +50075,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutProjectsNestedInput
@@ -45005,6 +50085,7 @@ export namespace Prisma {
     animationState?: AnimationStateUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateInput = {
@@ -45013,6 +50094,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: UserProjectUncheckedUpdateManyWithoutProjectNestedInput
@@ -45021,6 +50103,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUncheckedUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateManyInput = {
@@ -45029,6 +50112,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -45038,6 +50122,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45048,6 +50133,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45055,6 +50141,7 @@ export namespace Prisma {
   export type UserProjectCreateInput = {
     role: $Enums.ProjectRole
     joinedAt?: Date | string
+    jobPosition?: JobPositionCreateNestedOneWithoutUserprojectInput
     user: UserCreateNestedOneWithoutProjectMembersInput
     project: ProjectCreateNestedOneWithoutMembersInput
   }
@@ -45062,6 +50149,7 @@ export namespace Prisma {
   export type UserProjectUncheckedCreateInput = {
     userId: string
     projectId: string
+    jobPositionId?: string | null
     role: $Enums.ProjectRole
     joinedAt?: Date | string
   }
@@ -45069,6 +50157,7 @@ export namespace Prisma {
   export type UserProjectUpdateInput = {
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    jobPosition?: JobPositionUpdateOneWithoutUserprojectNestedInput
     user?: UserUpdateOneRequiredWithoutProjectMembersNestedInput
     project?: ProjectUpdateOneRequiredWithoutMembersNestedInput
   }
@@ -45076,6 +50165,7 @@ export namespace Prisma {
   export type UserProjectUncheckedUpdateInput = {
     userId?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45083,6 +50173,7 @@ export namespace Prisma {
   export type UserProjectCreateManyInput = {
     userId: string
     projectId: string
+    jobPositionId?: string | null
     role: $Enums.ProjectRole
     joinedAt?: Date | string
   }
@@ -45095,6 +50186,7 @@ export namespace Prisma {
   export type UserProjectUncheckedUpdateManyInput = {
     userId?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45103,24 +50195,28 @@ export namespace Prisma {
     id?: string
     name: string
     members?: UserJobPositionCreateNestedManyWithoutJobPositionInput
+    userproject?: UserProjectCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateInput = {
     id?: string
     name: string
     members?: UserJobPositionUncheckedCreateNestedManyWithoutJobPositionInput
+    userproject?: UserProjectUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     members?: UserJobPositionUpdateManyWithoutJobPositionNestedInput
+    userproject?: UserProjectUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     members?: UserJobPositionUncheckedUpdateManyWithoutJobPositionNestedInput
+    userproject?: UserProjectUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionCreateManyInput = {
@@ -45177,15 +50273,21 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     project: ProjectCreateNestedOneWithoutAssetInput
     createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
     assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
     script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateInput = {
@@ -45196,12 +50298,18 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUpdateInput = {
@@ -45209,15 +50317,21 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
     createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
     assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
     script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateInput = {
@@ -45228,12 +50342,18 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetCreateManyInput = {
@@ -45244,6 +50364,8 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -45253,6 +50375,8 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45265,8 +50389,307 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskCreateInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTasksInput
+    asset?: AssetCreateNestedOneWithoutTasksInput
+    parent?: TaskCreateNestedOneWithoutChildrenInput
+    children?: TaskCreateNestedManyWithoutParentInput
+    assignee?: UserCreateNestedOneWithoutAssignedTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedTasksInput
+    dependsOn?: TaskDependencyCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUncheckedCreateInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TaskUncheckedCreateNestedManyWithoutParentInput
+    dependsOn?: TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    asset?: AssetUpdateOneWithoutTasksNestedInput
+    parent?: TaskUpdateOneWithoutChildrenNestedInput
+    children?: TaskUpdateManyWithoutParentNestedInput
+    assignee?: UserUpdateOneWithoutAssignedTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+    dependsOn?: TaskDependencyUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TaskUncheckedUpdateManyWithoutParentNestedInput
+    dependsOn?: TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskCreateManyInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDependencyCreateInput = {
+    id?: string
+    predecessor: TaskCreateNestedOneWithoutBlocksInput
+    successor: TaskCreateNestedOneWithoutDependsOnInput
+  }
+
+  export type TaskDependencyUncheckedCreateInput = {
+    id?: string
+    predecessorId: string
+    successorId: string
+  }
+
+  export type TaskDependencyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    predecessor?: TaskUpdateOneRequiredWithoutBlocksNestedInput
+    successor?: TaskUpdateOneRequiredWithoutDependsOnNestedInput
+  }
+
+  export type TaskDependencyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    predecessorId?: StringFieldUpdateOperationsInput | string
+    successorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TaskDependencyCreateManyInput = {
+    id?: string
+    predecessorId: string
+    successorId: string
+  }
+
+  export type TaskDependencyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TaskDependencyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    predecessorId?: StringFieldUpdateOperationsInput | string
+    successorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NotificationCreateInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationsInput
+    actor?: UserCreateNestedOneWithoutSentNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    userId: string
+    actorId?: string | null
+  }
+
+  export type NotificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
+    actor?: UserUpdateOneWithoutSentNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NotificationCreateManyInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    userId: string
+    actorId?: string | null
+  }
+
+  export type NotificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ScriptCreateInput = {
@@ -45658,7 +51081,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    state?: AnimationStateCreateNestedOneWithoutAnimationsInput
+    state: AnimationStateCreateNestedOneWithoutAnimationsInput
+    asset?: AssetCreateNestedOneWithoutAnimationInput
     AnimationVersions?: AnimationVersionCreateNestedManyWithoutAnimationInput
   }
 
@@ -45669,7 +51093,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    stateId?: string | null
+    stateId: string
+    assetId?: string | null
     AnimationVersions?: AnimationVersionUncheckedCreateNestedManyWithoutAnimationInput
   }
 
@@ -45680,7 +51105,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: AnimationStateUpdateOneWithoutAnimationsNestedInput
+    state?: AnimationStateUpdateOneRequiredWithoutAnimationsNestedInput
+    asset?: AssetUpdateOneWithoutAnimationNestedInput
     AnimationVersions?: AnimationVersionUpdateManyWithoutAnimationNestedInput
   }
 
@@ -45691,7 +51117,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    stateId?: NullableStringFieldUpdateOperationsInput | string | null
+    stateId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
     AnimationVersions?: AnimationVersionUncheckedUpdateManyWithoutAnimationNestedInput
   }
 
@@ -45702,7 +51129,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    stateId?: string | null
+    stateId: string
+    assetId?: string | null
   }
 
   export type AnimationUpdateManyMutationInput = {
@@ -45721,7 +51149,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    stateId?: NullableStringFieldUpdateOperationsInput | string | null
+    stateId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AnimationVersionCreateInput = {
@@ -45853,6 +51282,7 @@ export namespace Prisma {
     approved?: boolean
     description?: string | null
     state?: FootageStateCreateNestedOneWithoutFootageInput
+    asset?: AssetCreateNestedOneWithoutFootageInput
     FootageVersions?: FootageVersionCreateNestedManyWithoutFootageInput
   }
 
@@ -45864,6 +51294,7 @@ export namespace Prisma {
     approved?: boolean
     description?: string | null
     stateId?: string | null
+    assetId?: string | null
     FootageVersions?: FootageVersionUncheckedCreateNestedManyWithoutFootageInput
   }
 
@@ -45875,6 +51306,7 @@ export namespace Prisma {
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
     state?: FootageStateUpdateOneWithoutFootageNestedInput
+    asset?: AssetUpdateOneWithoutFootageNestedInput
     FootageVersions?: FootageVersionUpdateManyWithoutFootageNestedInput
   }
 
@@ -45886,6 +51318,7 @@ export namespace Prisma {
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
     stateId?: NullableStringFieldUpdateOperationsInput | string | null
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
     FootageVersions?: FootageVersionUncheckedUpdateManyWithoutFootageNestedInput
   }
 
@@ -45897,6 +51330,7 @@ export namespace Prisma {
     approved?: boolean
     description?: string | null
     stateId?: string | null
+    assetId?: string | null
   }
 
   export type FootageUpdateManyMutationInput = {
@@ -45916,6 +51350,7 @@ export namespace Prisma {
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
     stateId?: NullableStringFieldUpdateOperationsInput | string | null
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FootageVersionCreateInput = {
@@ -46046,8 +51481,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    status: string
     state?: EditedStateCreateNestedOneWithoutEditedInput
+    asset?: AssetCreateNestedOneWithoutEditedInput
     EditedVersions?: EditedVersionCreateNestedManyWithoutEditedInput
   }
 
@@ -46059,7 +51494,7 @@ export namespace Prisma {
     approved?: boolean
     description?: string | null
     stateId?: string | null
-    status: string
+    assetId?: string | null
     EditedVersions?: EditedVersionUncheckedCreateNestedManyWithoutEditedInput
   }
 
@@ -46070,8 +51505,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
     state?: EditedStateUpdateOneWithoutEditedNestedInput
+    asset?: AssetUpdateOneWithoutEditedNestedInput
     EditedVersions?: EditedVersionUpdateManyWithoutEditedNestedInput
   }
 
@@ -46083,7 +51518,7 @@ export namespace Prisma {
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
     stateId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
     EditedVersions?: EditedVersionUncheckedUpdateManyWithoutEditedNestedInput
   }
 
@@ -46095,7 +51530,7 @@ export namespace Prisma {
     approved?: boolean
     description?: string | null
     stateId?: string | null
-    status: string
+    assetId?: string | null
   }
 
   export type EditedUpdateManyMutationInput = {
@@ -46105,7 +51540,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
   }
 
   export type EditedUncheckedUpdateManyInput = {
@@ -46116,7 +51550,7 @@ export namespace Prisma {
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
     stateId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type EditedVersionCreateInput = {
@@ -46733,6 +52167,18 @@ export namespace Prisma {
     none?: AssetWhereInput
   }
 
+  export type TaskListRelationFilter = {
+    every?: TaskWhereInput
+    some?: TaskWhereInput
+    none?: TaskWhereInput
+  }
+
+  export type NotificationListRelationFilter = {
+    every?: NotificationWhereInput
+    some?: NotificationWhereInput
+    none?: NotificationWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -46763,6 +52209,14 @@ export namespace Prisma {
   }
 
   export type AssetOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TaskOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NotificationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -47256,8 +52710,13 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     ownerId?: SortOrder
+    progress?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type ProjectAvgOrderByAggregateInput = {
+    progress?: SortOrder
   }
 
   export type ProjectMaxOrderByAggregateInput = {
@@ -47266,6 +52725,7 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     ownerId?: SortOrder
+    progress?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -47276,8 +52736,13 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     ownerId?: SortOrder
+    progress?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type ProjectSumOrderByAggregateInput = {
+    progress?: SortOrder
   }
 
   export type EnumProjectRoleFilter<$PrismaModel = never> = {
@@ -47285,6 +52750,11 @@ export namespace Prisma {
     in?: $Enums.ProjectRole[] | ListEnumProjectRoleFieldRefInput<$PrismaModel>
     notIn?: $Enums.ProjectRole[] | ListEnumProjectRoleFieldRefInput<$PrismaModel>
     not?: NestedEnumProjectRoleFilter<$PrismaModel> | $Enums.ProjectRole
+  }
+
+  export type JobPositionNullableScalarRelationFilter = {
+    is?: JobPositionWhereInput | null
+    isNot?: JobPositionWhereInput | null
   }
 
   export type ProjectScalarRelationFilter = {
@@ -47300,6 +52770,7 @@ export namespace Prisma {
   export type UserProjectCountOrderByAggregateInput = {
     userId?: SortOrder
     projectId?: SortOrder
+    jobPositionId?: SortOrder
     role?: SortOrder
     joinedAt?: SortOrder
   }
@@ -47307,6 +52778,7 @@ export namespace Prisma {
   export type UserProjectMaxOrderByAggregateInput = {
     userId?: SortOrder
     projectId?: SortOrder
+    jobPositionId?: SortOrder
     role?: SortOrder
     joinedAt?: SortOrder
   }
@@ -47314,6 +52786,7 @@ export namespace Prisma {
   export type UserProjectMinOrderByAggregateInput = {
     userId?: SortOrder
     projectId?: SortOrder
+    jobPositionId?: SortOrder
     role?: SortOrder
     joinedAt?: SortOrder
   }
@@ -47385,6 +52858,21 @@ export namespace Prisma {
     isNot?: ScriptWhereInput | null
   }
 
+  export type AnimationNullableScalarRelationFilter = {
+    is?: AnimationWhereInput | null
+    isNot?: AnimationWhereInput | null
+  }
+
+  export type FootageNullableScalarRelationFilter = {
+    is?: FootageWhereInput | null
+    isNot?: FootageWhereInput | null
+  }
+
+  export type EditedNullableScalarRelationFilter = {
+    is?: EditedWhereInput | null
+    isNot?: EditedWhereInput | null
+  }
+
   export type SoundNullableScalarRelationFilter = {
     is?: SoundWhereInput | null
     isNot?: SoundWhereInput | null
@@ -47408,6 +52896,8 @@ export namespace Prisma {
     type?: SortOrder
     title?: SortOrder
     status?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -47420,6 +52910,8 @@ export namespace Prisma {
     type?: SortOrder
     title?: SortOrder
     status?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -47432,6 +52924,8 @@ export namespace Prisma {
     type?: SortOrder
     title?: SortOrder
     status?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -47444,6 +52938,269 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAssetTypeFilter<$PrismaModel>
     _max?: NestedEnumAssetTypeFilter<$PrismaModel>
+  }
+
+  export type EnumTaskKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskKind | EnumTaskKindFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskKindFilter<$PrismaModel> | $Enums.TaskKind
+  }
+
+  export type EnumTaskStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskStatus | EnumTaskStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskStatusFilter<$PrismaModel> | $Enums.TaskStatus
+  }
+
+  export type EnumTaskPriorityNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskPriority | EnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumTaskPriorityNullableFilter<$PrismaModel> | $Enums.TaskPriority | null
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type AssetNullableScalarRelationFilter = {
+    is?: AssetWhereInput | null
+    isNot?: AssetWhereInput | null
+  }
+
+  export type TaskNullableScalarRelationFilter = {
+    is?: TaskWhereInput | null
+    isNot?: TaskWhereInput | null
+  }
+
+  export type TaskDependencyListRelationFilter = {
+    every?: TaskDependencyWhereInput
+    some?: TaskDependencyWhereInput
+    none?: TaskDependencyWhereInput
+  }
+
+  export type TaskDependencyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TaskCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    priority?: SortOrder
+    progress?: SortOrder
+    progressMark?: SortOrder
+    color?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    order?: SortOrder
+    projectId?: SortOrder
+    assetId?: SortOrder
+    parentId?: SortOrder
+    assigneeId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskAvgOrderByAggregateInput = {
+    progress?: SortOrder
+    progressMark?: SortOrder
+    order?: SortOrder
+  }
+
+  export type TaskMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    priority?: SortOrder
+    progress?: SortOrder
+    progressMark?: SortOrder
+    color?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    order?: SortOrder
+    projectId?: SortOrder
+    assetId?: SortOrder
+    parentId?: SortOrder
+    assigneeId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    kind?: SortOrder
+    status?: SortOrder
+    priority?: SortOrder
+    progress?: SortOrder
+    progressMark?: SortOrder
+    color?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    order?: SortOrder
+    projectId?: SortOrder
+    assetId?: SortOrder
+    parentId?: SortOrder
+    assigneeId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskSumOrderByAggregateInput = {
+    progress?: SortOrder
+    progressMark?: SortOrder
+    order?: SortOrder
+  }
+
+  export type EnumTaskKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskKind | EnumTaskKindFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskKindWithAggregatesFilter<$PrismaModel> | $Enums.TaskKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskKindFilter<$PrismaModel>
+    _max?: NestedEnumTaskKindFilter<$PrismaModel>
+  }
+
+  export type EnumTaskStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskStatus | EnumTaskStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel> | $Enums.TaskStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskStatusFilter<$PrismaModel>
+    _max?: NestedEnumTaskStatusFilter<$PrismaModel>
+  }
+
+  export type EnumTaskPriorityNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskPriority | EnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumTaskPriorityNullableWithAggregatesFilter<$PrismaModel> | $Enums.TaskPriority | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumTaskPriorityNullableFilter<$PrismaModel>
+    _max?: NestedEnumTaskPriorityNullableFilter<$PrismaModel>
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type TaskScalarRelationFilter = {
+    is?: TaskWhereInput
+    isNot?: TaskWhereInput
+  }
+
+  export type TaskDependencyPredecessorIdSuccessorIdCompoundUniqueInput = {
+    predecessorId: string
+    successorId: string
+  }
+
+  export type TaskDependencyCountOrderByAggregateInput = {
+    id?: SortOrder
+    predecessorId?: SortOrder
+    successorId?: SortOrder
+  }
+
+  export type TaskDependencyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    predecessorId?: SortOrder
+    successorId?: SortOrder
+  }
+
+  export type TaskDependencyMinOrderByAggregateInput = {
+    id?: SortOrder
+    predecessorId?: SortOrder
+    successorId?: SortOrder
+  }
+
+  export type EnumNotificationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+  }
+
+  export type NotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    taskId?: SortOrder
+    inviteId?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type NotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    taskId?: SortOrder
+    inviteId?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type NotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    taskId?: SortOrder
+    inviteId?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+  }
+
+  export type EnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNotificationTypeFilter<$PrismaModel>
+    _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
   }
   export type JsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -47474,11 +53231,6 @@ export namespace Prisma {
     in?: $Enums.ScriptStatus[] | ListEnumScriptStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.ScriptStatus[] | ListEnumScriptStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumScriptStatusFilter<$PrismaModel> | $Enums.ScriptStatus
-  }
-
-  export type AssetNullableScalarRelationFilter = {
-    is?: AssetWhereInput | null
-    isNot?: AssetWhereInput | null
   }
 
   export type SceneListRelationFilter = {
@@ -47762,9 +53514,9 @@ export namespace Prisma {
     projectId?: SortOrder
   }
 
-  export type AnimationStateNullableScalarRelationFilter = {
-    is?: AnimationStateWhereInput | null
-    isNot?: AnimationStateWhereInput | null
+  export type AnimationStateScalarRelationFilter = {
+    is?: AnimationStateWhereInput
+    isNot?: AnimationStateWhereInput
   }
 
   export type AnimationVersionListRelationFilter = {
@@ -47785,6 +53537,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
+    assetId?: SortOrder
   }
 
   export type AnimationMaxOrderByAggregateInput = {
@@ -47795,6 +53548,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
+    assetId?: SortOrder
   }
 
   export type AnimationMinOrderByAggregateInput = {
@@ -47805,6 +53559,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
+    assetId?: SortOrder
   }
 
   export type AnimationScalarRelationFilter = {
@@ -47909,6 +53664,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
+    assetId?: SortOrder
   }
 
   export type FootageMaxOrderByAggregateInput = {
@@ -47919,6 +53675,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
+    assetId?: SortOrder
   }
 
   export type FootageMinOrderByAggregateInput = {
@@ -47929,6 +53686,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
+    assetId?: SortOrder
   }
 
   export type FootageScalarRelationFilter = {
@@ -48033,7 +53791,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
-    status?: SortOrder
+    assetId?: SortOrder
   }
 
   export type EditedMaxOrderByAggregateInput = {
@@ -48044,7 +53802,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
-    status?: SortOrder
+    assetId?: SortOrder
   }
 
   export type EditedMinOrderByAggregateInput = {
@@ -48055,7 +53813,7 @@ export namespace Prisma {
     approved?: SortOrder
     description?: SortOrder
     stateId?: SortOrder
-    status?: SortOrder
+    assetId?: SortOrder
   }
 
   export type EditedScalarRelationFilter = {
@@ -48264,17 +54022,6 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
   export type EnumShotTypeNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.ShotType | EnumShotTypeFieldRefInput<$PrismaModel> | null
     in?: $Enums.ShotType[] | ListEnumShotTypeFieldRefInput<$PrismaModel> | null
@@ -48354,22 +54101,6 @@ export namespace Prisma {
   export type ShotSumOrderByAggregateInput = {
     order?: SortOrder
     duration?: SortOrder
-  }
-
-  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type EnumShotTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -48527,6 +54258,34 @@ export namespace Prisma {
     connect?: AssetWhereUniqueInput | AssetWhereUniqueInput[]
   }
 
+  export type TaskCreateNestedManyWithoutAssigneeInput = {
+    create?: XOR<TaskCreateWithoutAssigneeInput, TaskUncheckedCreateWithoutAssigneeInput> | TaskCreateWithoutAssigneeInput[] | TaskUncheckedCreateWithoutAssigneeInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutAssigneeInput | TaskCreateOrConnectWithoutAssigneeInput[]
+    createMany?: TaskCreateManyAssigneeInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type TaskCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<TaskCreateWithoutCreatedByInput, TaskUncheckedCreateWithoutCreatedByInput> | TaskCreateWithoutCreatedByInput[] | TaskUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutCreatedByInput | TaskCreateOrConnectWithoutCreatedByInput[]
+    createMany?: TaskCreateManyCreatedByInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type NotificationCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type NotificationCreateNestedManyWithoutActorInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -48581,6 +54340,34 @@ export namespace Prisma {
     connectOrCreate?: AssetCreateOrConnectWithoutAssignedToInput | AssetCreateOrConnectWithoutAssignedToInput[]
     createMany?: AssetCreateManyAssignedToInputEnvelope
     connect?: AssetWhereUniqueInput | AssetWhereUniqueInput[]
+  }
+
+  export type TaskUncheckedCreateNestedManyWithoutAssigneeInput = {
+    create?: XOR<TaskCreateWithoutAssigneeInput, TaskUncheckedCreateWithoutAssigneeInput> | TaskCreateWithoutAssigneeInput[] | TaskUncheckedCreateWithoutAssigneeInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutAssigneeInput | TaskCreateOrConnectWithoutAssigneeInput[]
+    createMany?: TaskCreateManyAssigneeInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type TaskUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<TaskCreateWithoutCreatedByInput, TaskUncheckedCreateWithoutCreatedByInput> | TaskCreateWithoutCreatedByInput[] | TaskUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutCreatedByInput | TaskCreateOrConnectWithoutCreatedByInput[]
+    createMany?: TaskCreateManyCreatedByInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutActorInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -48711,6 +54498,62 @@ export namespace Prisma {
     deleteMany?: AssetScalarWhereInput | AssetScalarWhereInput[]
   }
 
+  export type TaskUpdateManyWithoutAssigneeNestedInput = {
+    create?: XOR<TaskCreateWithoutAssigneeInput, TaskUncheckedCreateWithoutAssigneeInput> | TaskCreateWithoutAssigneeInput[] | TaskUncheckedCreateWithoutAssigneeInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutAssigneeInput | TaskCreateOrConnectWithoutAssigneeInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutAssigneeInput | TaskUpsertWithWhereUniqueWithoutAssigneeInput[]
+    createMany?: TaskCreateManyAssigneeInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutAssigneeInput | TaskUpdateWithWhereUniqueWithoutAssigneeInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutAssigneeInput | TaskUpdateManyWithWhereWithoutAssigneeInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type TaskUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<TaskCreateWithoutCreatedByInput, TaskUncheckedCreateWithoutCreatedByInput> | TaskCreateWithoutCreatedByInput[] | TaskUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutCreatedByInput | TaskCreateOrConnectWithoutCreatedByInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutCreatedByInput | TaskUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: TaskCreateManyCreatedByInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutCreatedByInput | TaskUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutCreatedByInput | TaskUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type NotificationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type NotificationUpdateManyWithoutActorNestedInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutActorInput | NotificationUpsertWithWhereUniqueWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutActorInput | NotificationUpdateWithWhereUniqueWithoutActorInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutActorInput | NotificationUpdateManyWithWhereWithoutActorInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -48821,6 +54664,62 @@ export namespace Prisma {
     update?: AssetUpdateWithWhereUniqueWithoutAssignedToInput | AssetUpdateWithWhereUniqueWithoutAssignedToInput[]
     updateMany?: AssetUpdateManyWithWhereWithoutAssignedToInput | AssetUpdateManyWithWhereWithoutAssignedToInput[]
     deleteMany?: AssetScalarWhereInput | AssetScalarWhereInput[]
+  }
+
+  export type TaskUncheckedUpdateManyWithoutAssigneeNestedInput = {
+    create?: XOR<TaskCreateWithoutAssigneeInput, TaskUncheckedCreateWithoutAssigneeInput> | TaskCreateWithoutAssigneeInput[] | TaskUncheckedCreateWithoutAssigneeInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutAssigneeInput | TaskCreateOrConnectWithoutAssigneeInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutAssigneeInput | TaskUpsertWithWhereUniqueWithoutAssigneeInput[]
+    createMany?: TaskCreateManyAssigneeInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutAssigneeInput | TaskUpdateWithWhereUniqueWithoutAssigneeInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutAssigneeInput | TaskUpdateManyWithWhereWithoutAssigneeInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type TaskUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<TaskCreateWithoutCreatedByInput, TaskUncheckedCreateWithoutCreatedByInput> | TaskCreateWithoutCreatedByInput[] | TaskUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutCreatedByInput | TaskCreateOrConnectWithoutCreatedByInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutCreatedByInput | TaskUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: TaskCreateManyCreatedByInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutCreatedByInput | TaskUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutCreatedByInput | TaskUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutActorNestedInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutActorInput | NotificationUpsertWithWhereUniqueWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutActorInput | NotificationUpdateWithWhereUniqueWithoutActorInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutActorInput | NotificationUpdateManyWithWhereWithoutActorInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutAccountsInput = {
@@ -49105,6 +55004,13 @@ export namespace Prisma {
     connect?: EditedStateWhereUniqueInput | EditedStateWhereUniqueInput[]
   }
 
+  export type TaskCreateNestedManyWithoutProjectInput = {
+    create?: XOR<TaskCreateWithoutProjectInput, TaskUncheckedCreateWithoutProjectInput> | TaskCreateWithoutProjectInput[] | TaskUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutProjectInput | TaskCreateOrConnectWithoutProjectInput[]
+    createMany?: TaskCreateManyProjectInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
   export type UserProjectUncheckedCreateNestedManyWithoutProjectInput = {
     create?: XOR<UserProjectCreateWithoutProjectInput, UserProjectUncheckedCreateWithoutProjectInput> | UserProjectCreateWithoutProjectInput[] | UserProjectUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: UserProjectCreateOrConnectWithoutProjectInput | UserProjectCreateOrConnectWithoutProjectInput[]
@@ -49145,6 +55051,13 @@ export namespace Prisma {
     connectOrCreate?: EditedStateCreateOrConnectWithoutProjectInput | EditedStateCreateOrConnectWithoutProjectInput[]
     createMany?: EditedStateCreateManyProjectInputEnvelope
     connect?: EditedStateWhereUniqueInput | EditedStateWhereUniqueInput[]
+  }
+
+  export type TaskUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<TaskCreateWithoutProjectInput, TaskUncheckedCreateWithoutProjectInput> | TaskCreateWithoutProjectInput[] | TaskUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutProjectInput | TaskCreateOrConnectWithoutProjectInput[]
+    createMany?: TaskCreateManyProjectInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
   }
 
   export type OrganizationUpdateOneRequiredWithoutProjectsNestedInput = {
@@ -49239,6 +55152,20 @@ export namespace Prisma {
     deleteMany?: EditedStateScalarWhereInput | EditedStateScalarWhereInput[]
   }
 
+  export type TaskUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<TaskCreateWithoutProjectInput, TaskUncheckedCreateWithoutProjectInput> | TaskCreateWithoutProjectInput[] | TaskUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutProjectInput | TaskCreateOrConnectWithoutProjectInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutProjectInput | TaskUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: TaskCreateManyProjectInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutProjectInput | TaskUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutProjectInput | TaskUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
   export type UserProjectUncheckedUpdateManyWithoutProjectNestedInput = {
     create?: XOR<UserProjectCreateWithoutProjectInput, UserProjectUncheckedCreateWithoutProjectInput> | UserProjectCreateWithoutProjectInput[] | UserProjectUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: UserProjectCreateOrConnectWithoutProjectInput | UserProjectCreateOrConnectWithoutProjectInput[]
@@ -49323,6 +55250,26 @@ export namespace Prisma {
     deleteMany?: EditedStateScalarWhereInput | EditedStateScalarWhereInput[]
   }
 
+  export type TaskUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<TaskCreateWithoutProjectInput, TaskUncheckedCreateWithoutProjectInput> | TaskCreateWithoutProjectInput[] | TaskUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutProjectInput | TaskCreateOrConnectWithoutProjectInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutProjectInput | TaskUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: TaskCreateManyProjectInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutProjectInput | TaskUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutProjectInput | TaskUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type JobPositionCreateNestedOneWithoutUserprojectInput = {
+    create?: XOR<JobPositionCreateWithoutUserprojectInput, JobPositionUncheckedCreateWithoutUserprojectInput>
+    connectOrCreate?: JobPositionCreateOrConnectWithoutUserprojectInput
+    connect?: JobPositionWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutProjectMembersInput = {
     create?: XOR<UserCreateWithoutProjectMembersInput, UserUncheckedCreateWithoutProjectMembersInput>
     connectOrCreate?: UserCreateOrConnectWithoutProjectMembersInput
@@ -49337,6 +55284,16 @@ export namespace Prisma {
 
   export type EnumProjectRoleFieldUpdateOperationsInput = {
     set?: $Enums.ProjectRole
+  }
+
+  export type JobPositionUpdateOneWithoutUserprojectNestedInput = {
+    create?: XOR<JobPositionCreateWithoutUserprojectInput, JobPositionUncheckedCreateWithoutUserprojectInput>
+    connectOrCreate?: JobPositionCreateOrConnectWithoutUserprojectInput
+    upsert?: JobPositionUpsertWithoutUserprojectInput
+    disconnect?: JobPositionWhereInput | boolean
+    delete?: JobPositionWhereInput | boolean
+    connect?: JobPositionWhereUniqueInput
+    update?: XOR<XOR<JobPositionUpdateToOneWithWhereWithoutUserprojectInput, JobPositionUpdateWithoutUserprojectInput>, JobPositionUncheckedUpdateWithoutUserprojectInput>
   }
 
   export type UserUpdateOneRequiredWithoutProjectMembersNestedInput = {
@@ -49362,11 +55319,25 @@ export namespace Prisma {
     connect?: UserJobPositionWhereUniqueInput | UserJobPositionWhereUniqueInput[]
   }
 
+  export type UserProjectCreateNestedManyWithoutJobPositionInput = {
+    create?: XOR<UserProjectCreateWithoutJobPositionInput, UserProjectUncheckedCreateWithoutJobPositionInput> | UserProjectCreateWithoutJobPositionInput[] | UserProjectUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: UserProjectCreateOrConnectWithoutJobPositionInput | UserProjectCreateOrConnectWithoutJobPositionInput[]
+    createMany?: UserProjectCreateManyJobPositionInputEnvelope
+    connect?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+  }
+
   export type UserJobPositionUncheckedCreateNestedManyWithoutJobPositionInput = {
     create?: XOR<UserJobPositionCreateWithoutJobPositionInput, UserJobPositionUncheckedCreateWithoutJobPositionInput> | UserJobPositionCreateWithoutJobPositionInput[] | UserJobPositionUncheckedCreateWithoutJobPositionInput[]
     connectOrCreate?: UserJobPositionCreateOrConnectWithoutJobPositionInput | UserJobPositionCreateOrConnectWithoutJobPositionInput[]
     createMany?: UserJobPositionCreateManyJobPositionInputEnvelope
     connect?: UserJobPositionWhereUniqueInput | UserJobPositionWhereUniqueInput[]
+  }
+
+  export type UserProjectUncheckedCreateNestedManyWithoutJobPositionInput = {
+    create?: XOR<UserProjectCreateWithoutJobPositionInput, UserProjectUncheckedCreateWithoutJobPositionInput> | UserProjectCreateWithoutJobPositionInput[] | UserProjectUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: UserProjectCreateOrConnectWithoutJobPositionInput | UserProjectCreateOrConnectWithoutJobPositionInput[]
+    createMany?: UserProjectCreateManyJobPositionInputEnvelope
+    connect?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
   }
 
   export type UserJobPositionUpdateManyWithoutJobPositionNestedInput = {
@@ -49383,6 +55354,20 @@ export namespace Prisma {
     deleteMany?: UserJobPositionScalarWhereInput | UserJobPositionScalarWhereInput[]
   }
 
+  export type UserProjectUpdateManyWithoutJobPositionNestedInput = {
+    create?: XOR<UserProjectCreateWithoutJobPositionInput, UserProjectUncheckedCreateWithoutJobPositionInput> | UserProjectCreateWithoutJobPositionInput[] | UserProjectUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: UserProjectCreateOrConnectWithoutJobPositionInput | UserProjectCreateOrConnectWithoutJobPositionInput[]
+    upsert?: UserProjectUpsertWithWhereUniqueWithoutJobPositionInput | UserProjectUpsertWithWhereUniqueWithoutJobPositionInput[]
+    createMany?: UserProjectCreateManyJobPositionInputEnvelope
+    set?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+    disconnect?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+    delete?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+    connect?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+    update?: UserProjectUpdateWithWhereUniqueWithoutJobPositionInput | UserProjectUpdateWithWhereUniqueWithoutJobPositionInput[]
+    updateMany?: UserProjectUpdateManyWithWhereWithoutJobPositionInput | UserProjectUpdateManyWithWhereWithoutJobPositionInput[]
+    deleteMany?: UserProjectScalarWhereInput | UserProjectScalarWhereInput[]
+  }
+
   export type UserJobPositionUncheckedUpdateManyWithoutJobPositionNestedInput = {
     create?: XOR<UserJobPositionCreateWithoutJobPositionInput, UserJobPositionUncheckedCreateWithoutJobPositionInput> | UserJobPositionCreateWithoutJobPositionInput[] | UserJobPositionUncheckedCreateWithoutJobPositionInput[]
     connectOrCreate?: UserJobPositionCreateOrConnectWithoutJobPositionInput | UserJobPositionCreateOrConnectWithoutJobPositionInput[]
@@ -49395,6 +55380,20 @@ export namespace Prisma {
     update?: UserJobPositionUpdateWithWhereUniqueWithoutJobPositionInput | UserJobPositionUpdateWithWhereUniqueWithoutJobPositionInput[]
     updateMany?: UserJobPositionUpdateManyWithWhereWithoutJobPositionInput | UserJobPositionUpdateManyWithWhereWithoutJobPositionInput[]
     deleteMany?: UserJobPositionScalarWhereInput | UserJobPositionScalarWhereInput[]
+  }
+
+  export type UserProjectUncheckedUpdateManyWithoutJobPositionNestedInput = {
+    create?: XOR<UserProjectCreateWithoutJobPositionInput, UserProjectUncheckedCreateWithoutJobPositionInput> | UserProjectCreateWithoutJobPositionInput[] | UserProjectUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: UserProjectCreateOrConnectWithoutJobPositionInput | UserProjectCreateOrConnectWithoutJobPositionInput[]
+    upsert?: UserProjectUpsertWithWhereUniqueWithoutJobPositionInput | UserProjectUpsertWithWhereUniqueWithoutJobPositionInput[]
+    createMany?: UserProjectCreateManyJobPositionInputEnvelope
+    set?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+    disconnect?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+    delete?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+    connect?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+    update?: UserProjectUpdateWithWhereUniqueWithoutJobPositionInput | UserProjectUpdateWithWhereUniqueWithoutJobPositionInput[]
+    updateMany?: UserProjectUpdateManyWithWhereWithoutJobPositionInput | UserProjectUpdateManyWithWhereWithoutJobPositionInput[]
+    deleteMany?: UserProjectScalarWhereInput | UserProjectScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutUserJobPositionInput = {
@@ -49449,6 +55448,24 @@ export namespace Prisma {
     connect?: ScriptWhereUniqueInput
   }
 
+  export type AnimationCreateNestedOneWithoutAssetInput = {
+    create?: XOR<AnimationCreateWithoutAssetInput, AnimationUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: AnimationCreateOrConnectWithoutAssetInput
+    connect?: AnimationWhereUniqueInput
+  }
+
+  export type FootageCreateNestedOneWithoutAssetInput = {
+    create?: XOR<FootageCreateWithoutAssetInput, FootageUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: FootageCreateOrConnectWithoutAssetInput
+    connect?: FootageWhereUniqueInput
+  }
+
+  export type EditedCreateNestedOneWithoutAssetInput = {
+    create?: XOR<EditedCreateWithoutAssetInput, EditedUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: EditedCreateOrConnectWithoutAssetInput
+    connect?: EditedWhereUniqueInput
+  }
+
   export type SoundCreateNestedOneWithoutAssetInput = {
     create?: XOR<SoundCreateWithoutAssetInput, SoundUncheckedCreateWithoutAssetInput>
     connectOrCreate?: SoundCreateOrConnectWithoutAssetInput
@@ -49467,10 +55484,35 @@ export namespace Prisma {
     connect?: DesignCategoryWhereUniqueInput
   }
 
+  export type TaskCreateNestedManyWithoutAssetInput = {
+    create?: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput> | TaskCreateWithoutAssetInput[] | TaskUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutAssetInput | TaskCreateOrConnectWithoutAssetInput[]
+    createMany?: TaskCreateManyAssetInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
   export type ScriptUncheckedCreateNestedOneWithoutAssetInput = {
     create?: XOR<ScriptCreateWithoutAssetInput, ScriptUncheckedCreateWithoutAssetInput>
     connectOrCreate?: ScriptCreateOrConnectWithoutAssetInput
     connect?: ScriptWhereUniqueInput
+  }
+
+  export type AnimationUncheckedCreateNestedOneWithoutAssetInput = {
+    create?: XOR<AnimationCreateWithoutAssetInput, AnimationUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: AnimationCreateOrConnectWithoutAssetInput
+    connect?: AnimationWhereUniqueInput
+  }
+
+  export type FootageUncheckedCreateNestedOneWithoutAssetInput = {
+    create?: XOR<FootageCreateWithoutAssetInput, FootageUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: FootageCreateOrConnectWithoutAssetInput
+    connect?: FootageWhereUniqueInput
+  }
+
+  export type EditedUncheckedCreateNestedOneWithoutAssetInput = {
+    create?: XOR<EditedCreateWithoutAssetInput, EditedUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: EditedCreateOrConnectWithoutAssetInput
+    connect?: EditedWhereUniqueInput
   }
 
   export type SoundUncheckedCreateNestedOneWithoutAssetInput = {
@@ -49489,6 +55531,13 @@ export namespace Prisma {
     create?: XOR<DesignCategoryCreateWithoutAssetInput, DesignCategoryUncheckedCreateWithoutAssetInput>
     connectOrCreate?: DesignCategoryCreateOrConnectWithoutAssetInput
     connect?: DesignCategoryWhereUniqueInput
+  }
+
+  export type TaskUncheckedCreateNestedManyWithoutAssetInput = {
+    create?: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput> | TaskCreateWithoutAssetInput[] | TaskUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutAssetInput | TaskCreateOrConnectWithoutAssetInput[]
+    createMany?: TaskCreateManyAssetInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
   }
 
   export type EnumAssetTypeFieldUpdateOperationsInput = {
@@ -49531,6 +55580,36 @@ export namespace Prisma {
     update?: XOR<XOR<ScriptUpdateToOneWithWhereWithoutAssetInput, ScriptUpdateWithoutAssetInput>, ScriptUncheckedUpdateWithoutAssetInput>
   }
 
+  export type AnimationUpdateOneWithoutAssetNestedInput = {
+    create?: XOR<AnimationCreateWithoutAssetInput, AnimationUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: AnimationCreateOrConnectWithoutAssetInput
+    upsert?: AnimationUpsertWithoutAssetInput
+    disconnect?: AnimationWhereInput | boolean
+    delete?: AnimationWhereInput | boolean
+    connect?: AnimationWhereUniqueInput
+    update?: XOR<XOR<AnimationUpdateToOneWithWhereWithoutAssetInput, AnimationUpdateWithoutAssetInput>, AnimationUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type FootageUpdateOneWithoutAssetNestedInput = {
+    create?: XOR<FootageCreateWithoutAssetInput, FootageUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: FootageCreateOrConnectWithoutAssetInput
+    upsert?: FootageUpsertWithoutAssetInput
+    disconnect?: FootageWhereInput | boolean
+    delete?: FootageWhereInput | boolean
+    connect?: FootageWhereUniqueInput
+    update?: XOR<XOR<FootageUpdateToOneWithWhereWithoutAssetInput, FootageUpdateWithoutAssetInput>, FootageUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type EditedUpdateOneWithoutAssetNestedInput = {
+    create?: XOR<EditedCreateWithoutAssetInput, EditedUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: EditedCreateOrConnectWithoutAssetInput
+    upsert?: EditedUpsertWithoutAssetInput
+    disconnect?: EditedWhereInput | boolean
+    delete?: EditedWhereInput | boolean
+    connect?: EditedWhereUniqueInput
+    update?: XOR<XOR<EditedUpdateToOneWithWhereWithoutAssetInput, EditedUpdateWithoutAssetInput>, EditedUncheckedUpdateWithoutAssetInput>
+  }
+
   export type SoundUpdateOneWithoutAssetNestedInput = {
     create?: XOR<SoundCreateWithoutAssetInput, SoundUncheckedCreateWithoutAssetInput>
     connectOrCreate?: SoundCreateOrConnectWithoutAssetInput
@@ -49561,6 +55640,20 @@ export namespace Prisma {
     update?: XOR<XOR<DesignCategoryUpdateToOneWithWhereWithoutAssetInput, DesignCategoryUpdateWithoutAssetInput>, DesignCategoryUncheckedUpdateWithoutAssetInput>
   }
 
+  export type TaskUpdateManyWithoutAssetNestedInput = {
+    create?: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput> | TaskCreateWithoutAssetInput[] | TaskUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutAssetInput | TaskCreateOrConnectWithoutAssetInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutAssetInput | TaskUpsertWithWhereUniqueWithoutAssetInput[]
+    createMany?: TaskCreateManyAssetInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutAssetInput | TaskUpdateWithWhereUniqueWithoutAssetInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutAssetInput | TaskUpdateManyWithWhereWithoutAssetInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
   export type ScriptUncheckedUpdateOneWithoutAssetNestedInput = {
     create?: XOR<ScriptCreateWithoutAssetInput, ScriptUncheckedCreateWithoutAssetInput>
     connectOrCreate?: ScriptCreateOrConnectWithoutAssetInput
@@ -49569,6 +55662,36 @@ export namespace Prisma {
     delete?: ScriptWhereInput | boolean
     connect?: ScriptWhereUniqueInput
     update?: XOR<XOR<ScriptUpdateToOneWithWhereWithoutAssetInput, ScriptUpdateWithoutAssetInput>, ScriptUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type AnimationUncheckedUpdateOneWithoutAssetNestedInput = {
+    create?: XOR<AnimationCreateWithoutAssetInput, AnimationUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: AnimationCreateOrConnectWithoutAssetInput
+    upsert?: AnimationUpsertWithoutAssetInput
+    disconnect?: AnimationWhereInput | boolean
+    delete?: AnimationWhereInput | boolean
+    connect?: AnimationWhereUniqueInput
+    update?: XOR<XOR<AnimationUpdateToOneWithWhereWithoutAssetInput, AnimationUpdateWithoutAssetInput>, AnimationUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type FootageUncheckedUpdateOneWithoutAssetNestedInput = {
+    create?: XOR<FootageCreateWithoutAssetInput, FootageUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: FootageCreateOrConnectWithoutAssetInput
+    upsert?: FootageUpsertWithoutAssetInput
+    disconnect?: FootageWhereInput | boolean
+    delete?: FootageWhereInput | boolean
+    connect?: FootageWhereUniqueInput
+    update?: XOR<XOR<FootageUpdateToOneWithWhereWithoutAssetInput, FootageUpdateWithoutAssetInput>, FootageUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type EditedUncheckedUpdateOneWithoutAssetNestedInput = {
+    create?: XOR<EditedCreateWithoutAssetInput, EditedUncheckedCreateWithoutAssetInput>
+    connectOrCreate?: EditedCreateOrConnectWithoutAssetInput
+    upsert?: EditedUpsertWithoutAssetInput
+    disconnect?: EditedWhereInput | boolean
+    delete?: EditedWhereInput | boolean
+    connect?: EditedWhereUniqueInput
+    update?: XOR<XOR<EditedUpdateToOneWithWhereWithoutAssetInput, EditedUpdateWithoutAssetInput>, EditedUncheckedUpdateWithoutAssetInput>
   }
 
   export type SoundUncheckedUpdateOneWithoutAssetNestedInput = {
@@ -49599,6 +55722,304 @@ export namespace Prisma {
     delete?: DesignCategoryWhereInput | boolean
     connect?: DesignCategoryWhereUniqueInput
     update?: XOR<XOR<DesignCategoryUpdateToOneWithWhereWithoutAssetInput, DesignCategoryUpdateWithoutAssetInput>, DesignCategoryUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type TaskUncheckedUpdateManyWithoutAssetNestedInput = {
+    create?: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput> | TaskCreateWithoutAssetInput[] | TaskUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutAssetInput | TaskCreateOrConnectWithoutAssetInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutAssetInput | TaskUpsertWithWhereUniqueWithoutAssetInput[]
+    createMany?: TaskCreateManyAssetInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutAssetInput | TaskUpdateWithWhereUniqueWithoutAssetInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutAssetInput | TaskUpdateManyWithWhereWithoutAssetInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type ProjectCreateNestedOneWithoutTasksInput = {
+    create?: XOR<ProjectCreateWithoutTasksInput, ProjectUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutTasksInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type AssetCreateNestedOneWithoutTasksInput = {
+    create?: XOR<AssetCreateWithoutTasksInput, AssetUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutTasksInput
+    connect?: AssetWhereUniqueInput
+  }
+
+  export type TaskCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<TaskCreateWithoutChildrenInput, TaskUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutChildrenInput
+    connect?: TaskWhereUniqueInput
+  }
+
+  export type TaskCreateNestedManyWithoutParentInput = {
+    create?: XOR<TaskCreateWithoutParentInput, TaskUncheckedCreateWithoutParentInput> | TaskCreateWithoutParentInput[] | TaskUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutParentInput | TaskCreateOrConnectWithoutParentInput[]
+    createMany?: TaskCreateManyParentInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type UserCreateNestedOneWithoutAssignedTasksInput = {
+    create?: XOR<UserCreateWithoutAssignedTasksInput, UserUncheckedCreateWithoutAssignedTasksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAssignedTasksInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCreatedTasksInput = {
+    create?: XOR<UserCreateWithoutCreatedTasksInput, UserUncheckedCreateWithoutCreatedTasksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreatedTasksInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type TaskDependencyCreateNestedManyWithoutSuccessorInput = {
+    create?: XOR<TaskDependencyCreateWithoutSuccessorInput, TaskDependencyUncheckedCreateWithoutSuccessorInput> | TaskDependencyCreateWithoutSuccessorInput[] | TaskDependencyUncheckedCreateWithoutSuccessorInput[]
+    connectOrCreate?: TaskDependencyCreateOrConnectWithoutSuccessorInput | TaskDependencyCreateOrConnectWithoutSuccessorInput[]
+    createMany?: TaskDependencyCreateManySuccessorInputEnvelope
+    connect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+  }
+
+  export type TaskDependencyCreateNestedManyWithoutPredecessorInput = {
+    create?: XOR<TaskDependencyCreateWithoutPredecessorInput, TaskDependencyUncheckedCreateWithoutPredecessorInput> | TaskDependencyCreateWithoutPredecessorInput[] | TaskDependencyUncheckedCreateWithoutPredecessorInput[]
+    connectOrCreate?: TaskDependencyCreateOrConnectWithoutPredecessorInput | TaskDependencyCreateOrConnectWithoutPredecessorInput[]
+    createMany?: TaskDependencyCreateManyPredecessorInputEnvelope
+    connect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+  }
+
+  export type TaskUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<TaskCreateWithoutParentInput, TaskUncheckedCreateWithoutParentInput> | TaskCreateWithoutParentInput[] | TaskUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutParentInput | TaskCreateOrConnectWithoutParentInput[]
+    createMany?: TaskCreateManyParentInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput = {
+    create?: XOR<TaskDependencyCreateWithoutSuccessorInput, TaskDependencyUncheckedCreateWithoutSuccessorInput> | TaskDependencyCreateWithoutSuccessorInput[] | TaskDependencyUncheckedCreateWithoutSuccessorInput[]
+    connectOrCreate?: TaskDependencyCreateOrConnectWithoutSuccessorInput | TaskDependencyCreateOrConnectWithoutSuccessorInput[]
+    createMany?: TaskDependencyCreateManySuccessorInputEnvelope
+    connect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+  }
+
+  export type TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput = {
+    create?: XOR<TaskDependencyCreateWithoutPredecessorInput, TaskDependencyUncheckedCreateWithoutPredecessorInput> | TaskDependencyCreateWithoutPredecessorInput[] | TaskDependencyUncheckedCreateWithoutPredecessorInput[]
+    connectOrCreate?: TaskDependencyCreateOrConnectWithoutPredecessorInput | TaskDependencyCreateOrConnectWithoutPredecessorInput[]
+    createMany?: TaskDependencyCreateManyPredecessorInputEnvelope
+    connect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+  }
+
+  export type EnumTaskKindFieldUpdateOperationsInput = {
+    set?: $Enums.TaskKind
+  }
+
+  export type EnumTaskStatusFieldUpdateOperationsInput = {
+    set?: $Enums.TaskStatus
+  }
+
+  export type NullableEnumTaskPriorityFieldUpdateOperationsInput = {
+    set?: $Enums.TaskPriority | null
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type ProjectUpdateOneRequiredWithoutTasksNestedInput = {
+    create?: XOR<ProjectCreateWithoutTasksInput, ProjectUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutTasksInput
+    upsert?: ProjectUpsertWithoutTasksInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutTasksInput, ProjectUpdateWithoutTasksInput>, ProjectUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type AssetUpdateOneWithoutTasksNestedInput = {
+    create?: XOR<AssetCreateWithoutTasksInput, AssetUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutTasksInput
+    upsert?: AssetUpsertWithoutTasksInput
+    disconnect?: AssetWhereInput | boolean
+    delete?: AssetWhereInput | boolean
+    connect?: AssetWhereUniqueInput
+    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutTasksInput, AssetUpdateWithoutTasksInput>, AssetUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type TaskUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<TaskCreateWithoutChildrenInput, TaskUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutChildrenInput
+    upsert?: TaskUpsertWithoutChildrenInput
+    disconnect?: TaskWhereInput | boolean
+    delete?: TaskWhereInput | boolean
+    connect?: TaskWhereUniqueInput
+    update?: XOR<XOR<TaskUpdateToOneWithWhereWithoutChildrenInput, TaskUpdateWithoutChildrenInput>, TaskUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type TaskUpdateManyWithoutParentNestedInput = {
+    create?: XOR<TaskCreateWithoutParentInput, TaskUncheckedCreateWithoutParentInput> | TaskCreateWithoutParentInput[] | TaskUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutParentInput | TaskCreateOrConnectWithoutParentInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutParentInput | TaskUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: TaskCreateManyParentInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutParentInput | TaskUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutParentInput | TaskUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type UserUpdateOneWithoutAssignedTasksNestedInput = {
+    create?: XOR<UserCreateWithoutAssignedTasksInput, UserUncheckedCreateWithoutAssignedTasksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAssignedTasksInput
+    upsert?: UserUpsertWithoutAssignedTasksInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAssignedTasksInput, UserUpdateWithoutAssignedTasksInput>, UserUncheckedUpdateWithoutAssignedTasksInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutCreatedTasksNestedInput = {
+    create?: XOR<UserCreateWithoutCreatedTasksInput, UserUncheckedCreateWithoutCreatedTasksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreatedTasksInput
+    upsert?: UserUpsertWithoutCreatedTasksInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreatedTasksInput, UserUpdateWithoutCreatedTasksInput>, UserUncheckedUpdateWithoutCreatedTasksInput>
+  }
+
+  export type TaskDependencyUpdateManyWithoutSuccessorNestedInput = {
+    create?: XOR<TaskDependencyCreateWithoutSuccessorInput, TaskDependencyUncheckedCreateWithoutSuccessorInput> | TaskDependencyCreateWithoutSuccessorInput[] | TaskDependencyUncheckedCreateWithoutSuccessorInput[]
+    connectOrCreate?: TaskDependencyCreateOrConnectWithoutSuccessorInput | TaskDependencyCreateOrConnectWithoutSuccessorInput[]
+    upsert?: TaskDependencyUpsertWithWhereUniqueWithoutSuccessorInput | TaskDependencyUpsertWithWhereUniqueWithoutSuccessorInput[]
+    createMany?: TaskDependencyCreateManySuccessorInputEnvelope
+    set?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    disconnect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    delete?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    connect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    update?: TaskDependencyUpdateWithWhereUniqueWithoutSuccessorInput | TaskDependencyUpdateWithWhereUniqueWithoutSuccessorInput[]
+    updateMany?: TaskDependencyUpdateManyWithWhereWithoutSuccessorInput | TaskDependencyUpdateManyWithWhereWithoutSuccessorInput[]
+    deleteMany?: TaskDependencyScalarWhereInput | TaskDependencyScalarWhereInput[]
+  }
+
+  export type TaskDependencyUpdateManyWithoutPredecessorNestedInput = {
+    create?: XOR<TaskDependencyCreateWithoutPredecessorInput, TaskDependencyUncheckedCreateWithoutPredecessorInput> | TaskDependencyCreateWithoutPredecessorInput[] | TaskDependencyUncheckedCreateWithoutPredecessorInput[]
+    connectOrCreate?: TaskDependencyCreateOrConnectWithoutPredecessorInput | TaskDependencyCreateOrConnectWithoutPredecessorInput[]
+    upsert?: TaskDependencyUpsertWithWhereUniqueWithoutPredecessorInput | TaskDependencyUpsertWithWhereUniqueWithoutPredecessorInput[]
+    createMany?: TaskDependencyCreateManyPredecessorInputEnvelope
+    set?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    disconnect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    delete?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    connect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    update?: TaskDependencyUpdateWithWhereUniqueWithoutPredecessorInput | TaskDependencyUpdateWithWhereUniqueWithoutPredecessorInput[]
+    updateMany?: TaskDependencyUpdateManyWithWhereWithoutPredecessorInput | TaskDependencyUpdateManyWithWhereWithoutPredecessorInput[]
+    deleteMany?: TaskDependencyScalarWhereInput | TaskDependencyScalarWhereInput[]
+  }
+
+  export type TaskUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<TaskCreateWithoutParentInput, TaskUncheckedCreateWithoutParentInput> | TaskCreateWithoutParentInput[] | TaskUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutParentInput | TaskCreateOrConnectWithoutParentInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutParentInput | TaskUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: TaskCreateManyParentInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutParentInput | TaskUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutParentInput | TaskUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput = {
+    create?: XOR<TaskDependencyCreateWithoutSuccessorInput, TaskDependencyUncheckedCreateWithoutSuccessorInput> | TaskDependencyCreateWithoutSuccessorInput[] | TaskDependencyUncheckedCreateWithoutSuccessorInput[]
+    connectOrCreate?: TaskDependencyCreateOrConnectWithoutSuccessorInput | TaskDependencyCreateOrConnectWithoutSuccessorInput[]
+    upsert?: TaskDependencyUpsertWithWhereUniqueWithoutSuccessorInput | TaskDependencyUpsertWithWhereUniqueWithoutSuccessorInput[]
+    createMany?: TaskDependencyCreateManySuccessorInputEnvelope
+    set?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    disconnect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    delete?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    connect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    update?: TaskDependencyUpdateWithWhereUniqueWithoutSuccessorInput | TaskDependencyUpdateWithWhereUniqueWithoutSuccessorInput[]
+    updateMany?: TaskDependencyUpdateManyWithWhereWithoutSuccessorInput | TaskDependencyUpdateManyWithWhereWithoutSuccessorInput[]
+    deleteMany?: TaskDependencyScalarWhereInput | TaskDependencyScalarWhereInput[]
+  }
+
+  export type TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput = {
+    create?: XOR<TaskDependencyCreateWithoutPredecessorInput, TaskDependencyUncheckedCreateWithoutPredecessorInput> | TaskDependencyCreateWithoutPredecessorInput[] | TaskDependencyUncheckedCreateWithoutPredecessorInput[]
+    connectOrCreate?: TaskDependencyCreateOrConnectWithoutPredecessorInput | TaskDependencyCreateOrConnectWithoutPredecessorInput[]
+    upsert?: TaskDependencyUpsertWithWhereUniqueWithoutPredecessorInput | TaskDependencyUpsertWithWhereUniqueWithoutPredecessorInput[]
+    createMany?: TaskDependencyCreateManyPredecessorInputEnvelope
+    set?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    disconnect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    delete?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    connect?: TaskDependencyWhereUniqueInput | TaskDependencyWhereUniqueInput[]
+    update?: TaskDependencyUpdateWithWhereUniqueWithoutPredecessorInput | TaskDependencyUpdateWithWhereUniqueWithoutPredecessorInput[]
+    updateMany?: TaskDependencyUpdateManyWithWhereWithoutPredecessorInput | TaskDependencyUpdateManyWithWhereWithoutPredecessorInput[]
+    deleteMany?: TaskDependencyScalarWhereInput | TaskDependencyScalarWhereInput[]
+  }
+
+  export type TaskCreateNestedOneWithoutBlocksInput = {
+    create?: XOR<TaskCreateWithoutBlocksInput, TaskUncheckedCreateWithoutBlocksInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutBlocksInput
+    connect?: TaskWhereUniqueInput
+  }
+
+  export type TaskCreateNestedOneWithoutDependsOnInput = {
+    create?: XOR<TaskCreateWithoutDependsOnInput, TaskUncheckedCreateWithoutDependsOnInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutDependsOnInput
+    connect?: TaskWhereUniqueInput
+  }
+
+  export type TaskUpdateOneRequiredWithoutBlocksNestedInput = {
+    create?: XOR<TaskCreateWithoutBlocksInput, TaskUncheckedCreateWithoutBlocksInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutBlocksInput
+    upsert?: TaskUpsertWithoutBlocksInput
+    connect?: TaskWhereUniqueInput
+    update?: XOR<XOR<TaskUpdateToOneWithWhereWithoutBlocksInput, TaskUpdateWithoutBlocksInput>, TaskUncheckedUpdateWithoutBlocksInput>
+  }
+
+  export type TaskUpdateOneRequiredWithoutDependsOnNestedInput = {
+    create?: XOR<TaskCreateWithoutDependsOnInput, TaskUncheckedCreateWithoutDependsOnInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutDependsOnInput
+    upsert?: TaskUpsertWithoutDependsOnInput
+    connect?: TaskWhereUniqueInput
+    update?: XOR<XOR<TaskUpdateToOneWithWhereWithoutDependsOnInput, TaskUpdateWithoutDependsOnInput>, TaskUncheckedUpdateWithoutDependsOnInput>
+  }
+
+  export type UserCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutSentNotificationsInput = {
+    create?: XOR<UserCreateWithoutSentNotificationsInput, UserUncheckedCreateWithoutSentNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSentNotificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumNotificationTypeFieldUpdateOperationsInput = {
+    set?: $Enums.NotificationType
+  }
+
+  export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    upsert?: UserUpsertWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsInput, UserUpdateWithoutNotificationsInput>, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateOneWithoutSentNotificationsNestedInput = {
+    create?: XOR<UserCreateWithoutSentNotificationsInput, UserUncheckedCreateWithoutSentNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSentNotificationsInput
+    upsert?: UserUpsertWithoutSentNotificationsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSentNotificationsInput, UserUpdateWithoutSentNotificationsInput>, UserUncheckedUpdateWithoutSentNotificationsInput>
   }
 
   export type AssetCreateNestedOneWithoutScriptInput = {
@@ -49955,6 +56376,12 @@ export namespace Prisma {
     connect?: AnimationStateWhereUniqueInput
   }
 
+  export type AssetCreateNestedOneWithoutAnimationInput = {
+    create?: XOR<AssetCreateWithoutAnimationInput, AssetUncheckedCreateWithoutAnimationInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutAnimationInput
+    connect?: AssetWhereUniqueInput
+  }
+
   export type AnimationVersionCreateNestedManyWithoutAnimationInput = {
     create?: XOR<AnimationVersionCreateWithoutAnimationInput, AnimationVersionUncheckedCreateWithoutAnimationInput> | AnimationVersionCreateWithoutAnimationInput[] | AnimationVersionUncheckedCreateWithoutAnimationInput[]
     connectOrCreate?: AnimationVersionCreateOrConnectWithoutAnimationInput | AnimationVersionCreateOrConnectWithoutAnimationInput[]
@@ -49969,14 +56396,22 @@ export namespace Prisma {
     connect?: AnimationVersionWhereUniqueInput | AnimationVersionWhereUniqueInput[]
   }
 
-  export type AnimationStateUpdateOneWithoutAnimationsNestedInput = {
+  export type AnimationStateUpdateOneRequiredWithoutAnimationsNestedInput = {
     create?: XOR<AnimationStateCreateWithoutAnimationsInput, AnimationStateUncheckedCreateWithoutAnimationsInput>
     connectOrCreate?: AnimationStateCreateOrConnectWithoutAnimationsInput
     upsert?: AnimationStateUpsertWithoutAnimationsInput
-    disconnect?: AnimationStateWhereInput | boolean
-    delete?: AnimationStateWhereInput | boolean
     connect?: AnimationStateWhereUniqueInput
     update?: XOR<XOR<AnimationStateUpdateToOneWithWhereWithoutAnimationsInput, AnimationStateUpdateWithoutAnimationsInput>, AnimationStateUncheckedUpdateWithoutAnimationsInput>
+  }
+
+  export type AssetUpdateOneWithoutAnimationNestedInput = {
+    create?: XOR<AssetCreateWithoutAnimationInput, AssetUncheckedCreateWithoutAnimationInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutAnimationInput
+    upsert?: AssetUpsertWithoutAnimationInput
+    disconnect?: AssetWhereInput | boolean
+    delete?: AssetWhereInput | boolean
+    connect?: AssetWhereUniqueInput
+    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutAnimationInput, AssetUpdateWithoutAnimationInput>, AssetUncheckedUpdateWithoutAnimationInput>
   }
 
   export type AnimationVersionUpdateManyWithoutAnimationNestedInput = {
@@ -50083,6 +56518,12 @@ export namespace Prisma {
     connect?: FootageStateWhereUniqueInput
   }
 
+  export type AssetCreateNestedOneWithoutFootageInput = {
+    create?: XOR<AssetCreateWithoutFootageInput, AssetUncheckedCreateWithoutFootageInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutFootageInput
+    connect?: AssetWhereUniqueInput
+  }
+
   export type FootageVersionCreateNestedManyWithoutFootageInput = {
     create?: XOR<FootageVersionCreateWithoutFootageInput, FootageVersionUncheckedCreateWithoutFootageInput> | FootageVersionCreateWithoutFootageInput[] | FootageVersionUncheckedCreateWithoutFootageInput[]
     connectOrCreate?: FootageVersionCreateOrConnectWithoutFootageInput | FootageVersionCreateOrConnectWithoutFootageInput[]
@@ -50105,6 +56546,16 @@ export namespace Prisma {
     delete?: FootageStateWhereInput | boolean
     connect?: FootageStateWhereUniqueInput
     update?: XOR<XOR<FootageStateUpdateToOneWithWhereWithoutFootageInput, FootageStateUpdateWithoutFootageInput>, FootageStateUncheckedUpdateWithoutFootageInput>
+  }
+
+  export type AssetUpdateOneWithoutFootageNestedInput = {
+    create?: XOR<AssetCreateWithoutFootageInput, AssetUncheckedCreateWithoutFootageInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutFootageInput
+    upsert?: AssetUpsertWithoutFootageInput
+    disconnect?: AssetWhereInput | boolean
+    delete?: AssetWhereInput | boolean
+    connect?: AssetWhereUniqueInput
+    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutFootageInput, AssetUpdateWithoutFootageInput>, AssetUncheckedUpdateWithoutFootageInput>
   }
 
   export type FootageVersionUpdateManyWithoutFootageNestedInput = {
@@ -50211,6 +56662,12 @@ export namespace Prisma {
     connect?: EditedStateWhereUniqueInput
   }
 
+  export type AssetCreateNestedOneWithoutEditedInput = {
+    create?: XOR<AssetCreateWithoutEditedInput, AssetUncheckedCreateWithoutEditedInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutEditedInput
+    connect?: AssetWhereUniqueInput
+  }
+
   export type EditedVersionCreateNestedManyWithoutEditedInput = {
     create?: XOR<EditedVersionCreateWithoutEditedInput, EditedVersionUncheckedCreateWithoutEditedInput> | EditedVersionCreateWithoutEditedInput[] | EditedVersionUncheckedCreateWithoutEditedInput[]
     connectOrCreate?: EditedVersionCreateOrConnectWithoutEditedInput | EditedVersionCreateOrConnectWithoutEditedInput[]
@@ -50233,6 +56690,16 @@ export namespace Prisma {
     delete?: EditedStateWhereInput | boolean
     connect?: EditedStateWhereUniqueInput
     update?: XOR<XOR<EditedStateUpdateToOneWithWhereWithoutEditedInput, EditedStateUpdateWithoutEditedInput>, EditedStateUncheckedUpdateWithoutEditedInput>
+  }
+
+  export type AssetUpdateOneWithoutEditedNestedInput = {
+    create?: XOR<AssetCreateWithoutEditedInput, AssetUncheckedCreateWithoutEditedInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutEditedInput
+    upsert?: AssetUpsertWithoutEditedInput
+    disconnect?: AssetWhereInput | boolean
+    delete?: AssetWhereInput | boolean
+    connect?: AssetWhereUniqueInput
+    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutEditedInput, AssetUpdateWithoutEditedInput>, AssetUncheckedUpdateWithoutEditedInput>
   }
 
   export type EditedVersionUpdateManyWithoutEditedNestedInput = {
@@ -50579,14 +57046,6 @@ export namespace Prisma {
     connect?: FrameWhereUniqueInput
   }
 
-  export type FloatFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type NullableEnumShotTypeFieldUpdateOperationsInput = {
     set?: $Enums.ShotType | null
   }
@@ -50899,6 +57358,90 @@ export namespace Prisma {
     _max?: NestedEnumAssetTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumTaskKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskKind | EnumTaskKindFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskKindFilter<$PrismaModel> | $Enums.TaskKind
+  }
+
+  export type NestedEnumTaskStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskStatus | EnumTaskStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskStatusFilter<$PrismaModel> | $Enums.TaskStatus
+  }
+
+  export type NestedEnumTaskPriorityNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskPriority | EnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumTaskPriorityNullableFilter<$PrismaModel> | $Enums.TaskPriority | null
+  }
+
+  export type NestedEnumTaskKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskKind | EnumTaskKindFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskKindWithAggregatesFilter<$PrismaModel> | $Enums.TaskKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskKindFilter<$PrismaModel>
+    _max?: NestedEnumTaskKindFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskStatus | EnumTaskStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel> | $Enums.TaskStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskStatusFilter<$PrismaModel>
+    _max?: NestedEnumTaskStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTaskPriorityNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskPriority | EnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumTaskPriorityNullableWithAggregatesFilter<$PrismaModel> | $Enums.TaskPriority | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumTaskPriorityNullableFilter<$PrismaModel>
+    _max?: NestedEnumTaskPriorityNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumNotificationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+  }
+
+  export type NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNotificationTypeFilter<$PrismaModel>
+    _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
+  }
+
   export type NestedEnumScriptStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.ScriptStatus | EnumScriptStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ScriptStatus[] | ListEnumScriptStatusFieldRefInput<$PrismaModel>
@@ -50951,22 +57494,6 @@ export namespace Prisma {
     in?: $Enums.CameraMovement[] | ListEnumCameraMovementFieldRefInput<$PrismaModel> | null
     notIn?: $Enums.CameraMovement[] | ListEnumCameraMovementFieldRefInput<$PrismaModel> | null
     not?: NestedEnumCameraMovementNullableFilter<$PrismaModel> | $Enums.CameraMovement | null
-  }
-
-  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type NestedEnumShotTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -51131,11 +57658,13 @@ export namespace Prisma {
   export type UserProjectCreateWithoutUserInput = {
     role: $Enums.ProjectRole
     joinedAt?: Date | string
+    jobPosition?: JobPositionCreateNestedOneWithoutUserprojectInput
     project: ProjectCreateNestedOneWithoutMembersInput
   }
 
   export type UserProjectUncheckedCreateWithoutUserInput = {
     projectId: string
+    jobPositionId?: string | null
     role: $Enums.ProjectRole
     joinedAt?: Date | string
   }
@@ -51173,14 +57702,20 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     project: ProjectCreateNestedOneWithoutAssetInput
     assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
     script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutCreatedByInput = {
@@ -51190,12 +57725,18 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutCreatedByInput = {
@@ -51213,14 +57754,20 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     project: ProjectCreateNestedOneWithoutAssetInput
     createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
     script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutAssignedToInput = {
@@ -51230,12 +57777,18 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutAssignedToInput = {
@@ -51245,6 +57798,194 @@ export namespace Prisma {
 
   export type AssetCreateManyAssignedToInputEnvelope = {
     data: AssetCreateManyAssignedToInput | AssetCreateManyAssignedToInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaskCreateWithoutAssigneeInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTasksInput
+    asset?: AssetCreateNestedOneWithoutTasksInput
+    parent?: TaskCreateNestedOneWithoutChildrenInput
+    children?: TaskCreateNestedManyWithoutParentInput
+    createdBy: UserCreateNestedOneWithoutCreatedTasksInput
+    dependsOn?: TaskDependencyCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUncheckedCreateWithoutAssigneeInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TaskUncheckedCreateNestedManyWithoutParentInput
+    dependsOn?: TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskCreateOrConnectWithoutAssigneeInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutAssigneeInput, TaskUncheckedCreateWithoutAssigneeInput>
+  }
+
+  export type TaskCreateManyAssigneeInputEnvelope = {
+    data: TaskCreateManyAssigneeInput | TaskCreateManyAssigneeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaskCreateWithoutCreatedByInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTasksInput
+    asset?: AssetCreateNestedOneWithoutTasksInput
+    parent?: TaskCreateNestedOneWithoutChildrenInput
+    children?: TaskCreateNestedManyWithoutParentInput
+    assignee?: UserCreateNestedOneWithoutAssignedTasksInput
+    dependsOn?: TaskDependencyCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TaskUncheckedCreateNestedManyWithoutParentInput
+    dependsOn?: TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskCreateOrConnectWithoutCreatedByInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutCreatedByInput, TaskUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type TaskCreateManyCreatedByInputEnvelope = {
+    data: TaskCreateManyCreatedByInput | TaskCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    actor?: UserCreateNestedOneWithoutSentNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    actorId?: string | null
+  }
+
+  export type NotificationCreateOrConnectWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationCreateManyUserInputEnvelope = {
+    data: NotificationCreateManyUserInput | NotificationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationCreateWithoutActorInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateWithoutActorInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    userId: string
+  }
+
+  export type NotificationCreateOrConnectWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput>
+  }
+
+  export type NotificationCreateManyActorInputEnvelope = {
+    data: NotificationCreateManyActorInput | NotificationCreateManyActorInput[]
     skipDuplicates?: boolean
   }
 
@@ -51388,6 +58129,7 @@ export namespace Prisma {
     NOT?: UserProjectScalarWhereInput | UserProjectScalarWhereInput[]
     userId?: StringFilter<"UserProject"> | string
     projectId?: StringFilter<"UserProject"> | string
+    jobPositionId?: StringNullableFilter<"UserProject"> | string | null
     role?: EnumProjectRoleFilter<"UserProject"> | $Enums.ProjectRole
     joinedAt?: DateTimeFilter<"UserProject"> | Date | string
   }
@@ -51443,6 +58185,8 @@ export namespace Prisma {
     type?: EnumAssetTypeFilter<"Asset"> | $Enums.AssetType
     title?: StringNullableFilter<"Asset"> | string | null
     status?: StringNullableFilter<"Asset"> | string | null
+    startDate?: DateTimeNullableFilter<"Asset"> | Date | string | null
+    endDate?: DateTimeNullableFilter<"Asset"> | Date | string | null
     createdAt?: DateTimeFilter<"Asset"> | Date | string
     updatedAt?: DateTimeFilter<"Asset"> | Date | string
   }
@@ -51463,6 +58207,112 @@ export namespace Prisma {
     data: XOR<AssetUpdateManyMutationInput, AssetUncheckedUpdateManyWithoutAssignedToInput>
   }
 
+  export type TaskUpsertWithWhereUniqueWithoutAssigneeInput = {
+    where: TaskWhereUniqueInput
+    update: XOR<TaskUpdateWithoutAssigneeInput, TaskUncheckedUpdateWithoutAssigneeInput>
+    create: XOR<TaskCreateWithoutAssigneeInput, TaskUncheckedCreateWithoutAssigneeInput>
+  }
+
+  export type TaskUpdateWithWhereUniqueWithoutAssigneeInput = {
+    where: TaskWhereUniqueInput
+    data: XOR<TaskUpdateWithoutAssigneeInput, TaskUncheckedUpdateWithoutAssigneeInput>
+  }
+
+  export type TaskUpdateManyWithWhereWithoutAssigneeInput = {
+    where: TaskScalarWhereInput
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutAssigneeInput>
+  }
+
+  export type TaskScalarWhereInput = {
+    AND?: TaskScalarWhereInput | TaskScalarWhereInput[]
+    OR?: TaskScalarWhereInput[]
+    NOT?: TaskScalarWhereInput | TaskScalarWhereInput[]
+    id?: StringFilter<"Task"> | string
+    title?: StringFilter<"Task"> | string
+    description?: StringNullableFilter<"Task"> | string | null
+    kind?: EnumTaskKindFilter<"Task"> | $Enums.TaskKind
+    status?: EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+    priority?: EnumTaskPriorityNullableFilter<"Task"> | $Enums.TaskPriority | null
+    progress?: IntFilter<"Task"> | number
+    progressMark?: IntNullableFilter<"Task"> | number | null
+    color?: StringNullableFilter<"Task"> | string | null
+    startDate?: DateTimeFilter<"Task"> | Date | string
+    endDate?: DateTimeFilter<"Task"> | Date | string
+    order?: FloatFilter<"Task"> | number
+    projectId?: StringFilter<"Task"> | string
+    assetId?: StringNullableFilter<"Task"> | string | null
+    parentId?: StringNullableFilter<"Task"> | string | null
+    assigneeId?: StringNullableFilter<"Task"> | string | null
+    createdById?: StringFilter<"Task"> | string
+    createdAt?: DateTimeFilter<"Task"> | Date | string
+    updatedAt?: DateTimeFilter<"Task"> | Date | string
+  }
+
+  export type TaskUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: TaskWhereUniqueInput
+    update: XOR<TaskUpdateWithoutCreatedByInput, TaskUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<TaskCreateWithoutCreatedByInput, TaskUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type TaskUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: TaskWhereUniqueInput
+    data: XOR<TaskUpdateWithoutCreatedByInput, TaskUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type TaskUpdateManyWithWhereWithoutCreatedByInput = {
+    where: TaskScalarWhereInput
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutUserInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type NotificationScalarWhereInput = {
+    AND?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    OR?: NotificationScalarWhereInput[]
+    NOT?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    title?: StringFilter<"Notification"> | string
+    body?: StringNullableFilter<"Notification"> | string | null
+    link?: StringNullableFilter<"Notification"> | string | null
+    taskId?: StringNullableFilter<"Notification"> | string | null
+    inviteId?: StringNullableFilter<"Notification"> | string | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    userId?: StringFilter<"Notification"> | string
+    actorId?: StringNullableFilter<"Notification"> | string | null
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutActorInput, NotificationUncheckedUpdateWithoutActorInput>
+    create: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutActorInput, NotificationUncheckedUpdateWithoutActorInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutActorInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutActorInput>
+  }
+
   export type UserCreateWithoutAccountsInput = {
     id?: string
     name?: string | null
@@ -51479,6 +58329,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
     createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -51497,6 +58351,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
     createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -51531,6 +58389,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -51549,6 +58411,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type UserCreateWithoutSessionsInput = {
@@ -51567,6 +58433,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
     createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -51585,6 +58455,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
     createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -51619,6 +58493,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -51637,6 +58515,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type UserCreateWithoutAuthenticatorInput = {
@@ -51655,6 +58537,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
     createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateWithoutAuthenticatorInput = {
@@ -51673,6 +58559,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
     createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserCreateOrConnectWithoutAuthenticatorInput = {
@@ -51707,6 +58597,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuthenticatorInput = {
@@ -51725,6 +58619,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type MembershipCreateWithoutOrganizationInput = {
@@ -51754,6 +58652,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     members?: UserProjectCreateNestedManyWithoutProjectInput
@@ -51762,6 +58661,7 @@ export namespace Prisma {
     animationState?: AnimationStateCreateNestedManyWithoutProjectInput
     footageState?: FootageStateCreateNestedManyWithoutProjectInput
     editedState?: EditedStateCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutOrganizationInput = {
@@ -51769,6 +58669,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     members?: UserProjectUncheckedCreateNestedManyWithoutProjectInput
@@ -51777,6 +58678,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedCreateNestedManyWithoutProjectInput
     footageState?: FootageStateUncheckedCreateNestedManyWithoutProjectInput
     editedState?: EditedStateUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutOrganizationInput = {
@@ -51854,6 +58756,7 @@ export namespace Prisma {
     name?: StringFilter<"Project"> | string
     description?: StringNullableFilter<"Project"> | string | null
     ownerId?: StringFilter<"Project"> | string
+    progress?: IntFilter<"Project"> | number
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
   }
@@ -51901,6 +58804,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
     createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateWithoutMembershipInput = {
@@ -51919,6 +58826,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
     createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserCreateOrConnectWithoutMembershipInput = {
@@ -51978,6 +58889,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMembershipInput = {
@@ -51996,6 +58911,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type OrganizationUpsertWithoutMembersInput = {
@@ -52113,11 +59032,13 @@ export namespace Prisma {
   export type UserProjectCreateWithoutProjectInput = {
     role: $Enums.ProjectRole
     joinedAt?: Date | string
+    jobPosition?: JobPositionCreateNestedOneWithoutUserprojectInput
     user: UserCreateNestedOneWithoutProjectMembersInput
   }
 
   export type UserProjectUncheckedCreateWithoutProjectInput = {
     userId: string
+    jobPositionId?: string | null
     role: $Enums.ProjectRole
     joinedAt?: Date | string
   }
@@ -52137,14 +59058,20 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
     assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
     script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutProjectInput = {
@@ -52154,12 +59081,18 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutProjectInput = {
@@ -52265,6 +59198,64 @@ export namespace Prisma {
 
   export type EditedStateCreateManyProjectInputEnvelope = {
     data: EditedStateCreateManyProjectInput | EditedStateCreateManyProjectInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaskCreateWithoutProjectInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    asset?: AssetCreateNestedOneWithoutTasksInput
+    parent?: TaskCreateNestedOneWithoutChildrenInput
+    children?: TaskCreateNestedManyWithoutParentInput
+    assignee?: UserCreateNestedOneWithoutAssignedTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedTasksInput
+    dependsOn?: TaskDependencyCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUncheckedCreateWithoutProjectInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TaskUncheckedCreateNestedManyWithoutParentInput
+    dependsOn?: TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskCreateOrConnectWithoutProjectInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutProjectInput, TaskUncheckedCreateWithoutProjectInput>
+  }
+
+  export type TaskCreateManyProjectInputEnvelope = {
+    data: TaskCreateManyProjectInput | TaskCreateManyProjectInput[]
     skipDuplicates?: boolean
   }
 
@@ -52434,6 +59425,39 @@ export namespace Prisma {
     projectId?: StringFilter<"EditedState"> | string
   }
 
+  export type TaskUpsertWithWhereUniqueWithoutProjectInput = {
+    where: TaskWhereUniqueInput
+    update: XOR<TaskUpdateWithoutProjectInput, TaskUncheckedUpdateWithoutProjectInput>
+    create: XOR<TaskCreateWithoutProjectInput, TaskUncheckedCreateWithoutProjectInput>
+  }
+
+  export type TaskUpdateWithWhereUniqueWithoutProjectInput = {
+    where: TaskWhereUniqueInput
+    data: XOR<TaskUpdateWithoutProjectInput, TaskUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type TaskUpdateManyWithWhereWithoutProjectInput = {
+    where: TaskScalarWhereInput
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type JobPositionCreateWithoutUserprojectInput = {
+    id?: string
+    name: string
+    members?: UserJobPositionCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionUncheckedCreateWithoutUserprojectInput = {
+    id?: string
+    name: string
+    members?: UserJobPositionUncheckedCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionCreateOrConnectWithoutUserprojectInput = {
+    where: JobPositionWhereUniqueInput
+    create: XOR<JobPositionCreateWithoutUserprojectInput, JobPositionUncheckedCreateWithoutUserprojectInput>
+  }
+
   export type UserCreateWithoutProjectMembersInput = {
     id?: string
     name?: string | null
@@ -52450,6 +59474,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
     createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateWithoutProjectMembersInput = {
@@ -52468,6 +59496,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
     createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserCreateOrConnectWithoutProjectMembersInput = {
@@ -52480,6 +59512,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutProjectsInput
@@ -52488,6 +59521,7 @@ export namespace Prisma {
     animationState?: AnimationStateCreateNestedManyWithoutProjectInput
     footageState?: FootageStateCreateNestedManyWithoutProjectInput
     editedState?: EditedStateCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutMembersInput = {
@@ -52496,6 +59530,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     asset?: AssetUncheckedCreateNestedManyWithoutProjectInput
@@ -52503,11 +59538,35 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedCreateNestedManyWithoutProjectInput
     footageState?: FootageStateUncheckedCreateNestedManyWithoutProjectInput
     editedState?: EditedStateUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutMembersInput = {
     where: ProjectWhereUniqueInput
     create: XOR<ProjectCreateWithoutMembersInput, ProjectUncheckedCreateWithoutMembersInput>
+  }
+
+  export type JobPositionUpsertWithoutUserprojectInput = {
+    update: XOR<JobPositionUpdateWithoutUserprojectInput, JobPositionUncheckedUpdateWithoutUserprojectInput>
+    create: XOR<JobPositionCreateWithoutUserprojectInput, JobPositionUncheckedCreateWithoutUserprojectInput>
+    where?: JobPositionWhereInput
+  }
+
+  export type JobPositionUpdateToOneWithWhereWithoutUserprojectInput = {
+    where?: JobPositionWhereInput
+    data: XOR<JobPositionUpdateWithoutUserprojectInput, JobPositionUncheckedUpdateWithoutUserprojectInput>
+  }
+
+  export type JobPositionUpdateWithoutUserprojectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    members?: UserJobPositionUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type JobPositionUncheckedUpdateWithoutUserprojectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    members?: UserJobPositionUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type UserUpsertWithoutProjectMembersInput = {
@@ -52537,6 +59596,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectMembersInput = {
@@ -52555,6 +59618,10 @@ export namespace Prisma {
     userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type ProjectUpsertWithoutMembersInput = {
@@ -52573,6 +59640,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutProjectsNestedInput
@@ -52581,6 +59649,7 @@ export namespace Prisma {
     animationState?: AnimationStateUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutMembersInput = {
@@ -52589,6 +59658,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     asset?: AssetUncheckedUpdateManyWithoutProjectNestedInput
@@ -52596,6 +59666,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUncheckedUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type UserJobPositionCreateWithoutJobPositionInput = {
@@ -52616,6 +59687,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type UserProjectCreateWithoutJobPositionInput = {
+    role: $Enums.ProjectRole
+    joinedAt?: Date | string
+    user: UserCreateNestedOneWithoutProjectMembersInput
+    project: ProjectCreateNestedOneWithoutMembersInput
+  }
+
+  export type UserProjectUncheckedCreateWithoutJobPositionInput = {
+    userId: string
+    projectId: string
+    role: $Enums.ProjectRole
+    joinedAt?: Date | string
+  }
+
+  export type UserProjectCreateOrConnectWithoutJobPositionInput = {
+    where: UserProjectWhereUniqueInput
+    create: XOR<UserProjectCreateWithoutJobPositionInput, UserProjectUncheckedCreateWithoutJobPositionInput>
+  }
+
+  export type UserProjectCreateManyJobPositionInputEnvelope = {
+    data: UserProjectCreateManyJobPositionInput | UserProjectCreateManyJobPositionInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserJobPositionUpsertWithWhereUniqueWithoutJobPositionInput = {
     where: UserJobPositionWhereUniqueInput
     update: XOR<UserJobPositionUpdateWithoutJobPositionInput, UserJobPositionUncheckedUpdateWithoutJobPositionInput>
@@ -52630,6 +59725,22 @@ export namespace Prisma {
   export type UserJobPositionUpdateManyWithWhereWithoutJobPositionInput = {
     where: UserJobPositionScalarWhereInput
     data: XOR<UserJobPositionUpdateManyMutationInput, UserJobPositionUncheckedUpdateManyWithoutJobPositionInput>
+  }
+
+  export type UserProjectUpsertWithWhereUniqueWithoutJobPositionInput = {
+    where: UserProjectWhereUniqueInput
+    update: XOR<UserProjectUpdateWithoutJobPositionInput, UserProjectUncheckedUpdateWithoutJobPositionInput>
+    create: XOR<UserProjectCreateWithoutJobPositionInput, UserProjectUncheckedCreateWithoutJobPositionInput>
+  }
+
+  export type UserProjectUpdateWithWhereUniqueWithoutJobPositionInput = {
+    where: UserProjectWhereUniqueInput
+    data: XOR<UserProjectUpdateWithoutJobPositionInput, UserProjectUncheckedUpdateWithoutJobPositionInput>
+  }
+
+  export type UserProjectUpdateManyWithWhereWithoutJobPositionInput = {
+    where: UserProjectScalarWhereInput
+    data: XOR<UserProjectUpdateManyMutationInput, UserProjectUncheckedUpdateManyWithoutJobPositionInput>
   }
 
   export type UserCreateWithoutUserJobPositionInput = {
@@ -52648,6 +59759,10 @@ export namespace Prisma {
     projectMembers?: UserProjectCreateNestedManyWithoutUserInput
     createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateWithoutUserJobPositionInput = {
@@ -52666,6 +59781,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUncheckedCreateNestedManyWithoutUserInput
     createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
     assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserCreateOrConnectWithoutUserJobPositionInput = {
@@ -52676,11 +59795,13 @@ export namespace Prisma {
   export type JobPositionCreateWithoutMembersInput = {
     id?: string
     name: string
+    userproject?: UserProjectCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateWithoutMembersInput = {
     id?: string
     name: string
+    userproject?: UserProjectUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionCreateOrConnectWithoutMembersInput = {
@@ -52715,6 +59836,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUserJobPositionInput = {
@@ -52733,6 +59858,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUncheckedUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type JobPositionUpsertWithoutMembersInput = {
@@ -52749,11 +59878,13 @@ export namespace Prisma {
   export type JobPositionUpdateWithoutMembersInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    userproject?: UserProjectUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateWithoutMembersInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    userproject?: UserProjectUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type ProjectCreateWithoutAssetInput = {
@@ -52761,6 +59892,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutProjectsInput
@@ -52769,6 +59901,7 @@ export namespace Prisma {
     animationState?: AnimationStateCreateNestedManyWithoutProjectInput
     footageState?: FootageStateCreateNestedManyWithoutProjectInput
     editedState?: EditedStateCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutAssetInput = {
@@ -52777,6 +59910,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     members?: UserProjectUncheckedCreateNestedManyWithoutProjectInput
@@ -52784,6 +59918,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedCreateNestedManyWithoutProjectInput
     footageState?: FootageStateUncheckedCreateNestedManyWithoutProjectInput
     editedState?: EditedStateUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutAssetInput = {
@@ -52807,6 +59942,10 @@ export namespace Prisma {
     projectMembers?: UserProjectCreateNestedManyWithoutUserInput
     userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
     assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateWithoutCreatedAssetsInput = {
@@ -52825,6 +59964,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUncheckedCreateNestedManyWithoutUserInput
     userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
     assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserCreateOrConnectWithoutCreatedAssetsInput = {
@@ -52848,6 +59991,10 @@ export namespace Prisma {
     projectMembers?: UserProjectCreateNestedManyWithoutUserInput
     userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
     createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
   }
 
   export type UserUncheckedCreateWithoutAssignedAssetsInput = {
@@ -52866,6 +60013,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUncheckedCreateNestedManyWithoutUserInput
     userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
     createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
   }
 
   export type UserCreateOrConnectWithoutAssignedAssetsInput = {
@@ -52904,6 +60055,87 @@ export namespace Prisma {
   export type ScriptCreateOrConnectWithoutAssetInput = {
     where: ScriptWhereUniqueInput
     create: XOR<ScriptCreateWithoutAssetInput, ScriptUncheckedCreateWithoutAssetInput>
+  }
+
+  export type AnimationCreateWithoutAssetInput = {
+    id?: string
+    title: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approved?: boolean
+    description?: string | null
+    state: AnimationStateCreateNestedOneWithoutAnimationsInput
+    AnimationVersions?: AnimationVersionCreateNestedManyWithoutAnimationInput
+  }
+
+  export type AnimationUncheckedCreateWithoutAssetInput = {
+    id?: string
+    title: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approved?: boolean
+    description?: string | null
+    stateId: string
+    AnimationVersions?: AnimationVersionUncheckedCreateNestedManyWithoutAnimationInput
+  }
+
+  export type AnimationCreateOrConnectWithoutAssetInput = {
+    where: AnimationWhereUniqueInput
+    create: XOR<AnimationCreateWithoutAssetInput, AnimationUncheckedCreateWithoutAssetInput>
+  }
+
+  export type FootageCreateWithoutAssetInput = {
+    id?: string
+    title: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approved?: boolean
+    description?: string | null
+    state?: FootageStateCreateNestedOneWithoutFootageInput
+    FootageVersions?: FootageVersionCreateNestedManyWithoutFootageInput
+  }
+
+  export type FootageUncheckedCreateWithoutAssetInput = {
+    id?: string
+    title: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approved?: boolean
+    description?: string | null
+    stateId?: string | null
+    FootageVersions?: FootageVersionUncheckedCreateNestedManyWithoutFootageInput
+  }
+
+  export type FootageCreateOrConnectWithoutAssetInput = {
+    where: FootageWhereUniqueInput
+    create: XOR<FootageCreateWithoutAssetInput, FootageUncheckedCreateWithoutAssetInput>
+  }
+
+  export type EditedCreateWithoutAssetInput = {
+    id?: string
+    title: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approved?: boolean
+    description?: string | null
+    state?: EditedStateCreateNestedOneWithoutEditedInput
+    EditedVersions?: EditedVersionCreateNestedManyWithoutEditedInput
+  }
+
+  export type EditedUncheckedCreateWithoutAssetInput = {
+    id?: string
+    title: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approved?: boolean
+    description?: string | null
+    stateId?: string | null
+    EditedVersions?: EditedVersionUncheckedCreateNestedManyWithoutEditedInput
+  }
+
+  export type EditedCreateOrConnectWithoutAssetInput = {
+    where: EditedWhereUniqueInput
+    create: XOR<EditedCreateWithoutAssetInput, EditedUncheckedCreateWithoutAssetInput>
   }
 
   export type SoundCreateWithoutAssetInput = {
@@ -52973,6 +60205,64 @@ export namespace Prisma {
     create: XOR<DesignCategoryCreateWithoutAssetInput, DesignCategoryUncheckedCreateWithoutAssetInput>
   }
 
+  export type TaskCreateWithoutAssetInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTasksInput
+    parent?: TaskCreateNestedOneWithoutChildrenInput
+    children?: TaskCreateNestedManyWithoutParentInput
+    assignee?: UserCreateNestedOneWithoutAssignedTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedTasksInput
+    dependsOn?: TaskDependencyCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUncheckedCreateWithoutAssetInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TaskUncheckedCreateNestedManyWithoutParentInput
+    dependsOn?: TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskCreateOrConnectWithoutAssetInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput>
+  }
+
+  export type TaskCreateManyAssetInputEnvelope = {
+    data: TaskCreateManyAssetInput | TaskCreateManyAssetInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProjectUpsertWithoutAssetInput = {
     update: XOR<ProjectUpdateWithoutAssetInput, ProjectUncheckedUpdateWithoutAssetInput>
     create: XOR<ProjectCreateWithoutAssetInput, ProjectUncheckedCreateWithoutAssetInput>
@@ -52989,6 +60279,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutProjectsNestedInput
@@ -52997,6 +60288,7 @@ export namespace Prisma {
     animationState?: AnimationStateUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutAssetInput = {
@@ -53005,6 +60297,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: UserProjectUncheckedUpdateManyWithoutProjectNestedInput
@@ -53012,6 +60305,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUncheckedUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type UserUpsertWithoutCreatedAssetsInput = {
@@ -53041,6 +60335,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUpdateManyWithoutUserNestedInput
     userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
     assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedAssetsInput = {
@@ -53059,6 +60357,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUncheckedUpdateManyWithoutUserNestedInput
     userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
     assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type UserUpsertWithoutAssignedAssetsInput = {
@@ -53088,6 +60390,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUpdateManyWithoutUserNestedInput
     userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssignedAssetsInput = {
@@ -53106,6 +60412,10 @@ export namespace Prisma {
     projectMembers?: UserProjectUncheckedUpdateManyWithoutUserNestedInput
     userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
     createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
   }
 
   export type ScriptUpsertWithoutAssetInput = {
@@ -53145,6 +60455,105 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     scenes?: SceneUncheckedUpdateManyWithoutScriptNestedInput
     storyboard?: StoryboardUncheckedUpdateManyWithoutScriptNestedInput
+  }
+
+  export type AnimationUpsertWithoutAssetInput = {
+    update: XOR<AnimationUpdateWithoutAssetInput, AnimationUncheckedUpdateWithoutAssetInput>
+    create: XOR<AnimationCreateWithoutAssetInput, AnimationUncheckedCreateWithoutAssetInput>
+    where?: AnimationWhereInput
+  }
+
+  export type AnimationUpdateToOneWithWhereWithoutAssetInput = {
+    where?: AnimationWhereInput
+    data: XOR<AnimationUpdateWithoutAssetInput, AnimationUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type AnimationUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approved?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: AnimationStateUpdateOneRequiredWithoutAnimationsNestedInput
+    AnimationVersions?: AnimationVersionUpdateManyWithoutAnimationNestedInput
+  }
+
+  export type AnimationUncheckedUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approved?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    stateId?: StringFieldUpdateOperationsInput | string
+    AnimationVersions?: AnimationVersionUncheckedUpdateManyWithoutAnimationNestedInput
+  }
+
+  export type FootageUpsertWithoutAssetInput = {
+    update: XOR<FootageUpdateWithoutAssetInput, FootageUncheckedUpdateWithoutAssetInput>
+    create: XOR<FootageCreateWithoutAssetInput, FootageUncheckedCreateWithoutAssetInput>
+    where?: FootageWhereInput
+  }
+
+  export type FootageUpdateToOneWithWhereWithoutAssetInput = {
+    where?: FootageWhereInput
+    data: XOR<FootageUpdateWithoutAssetInput, FootageUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type FootageUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approved?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: FootageStateUpdateOneWithoutFootageNestedInput
+    FootageVersions?: FootageVersionUpdateManyWithoutFootageNestedInput
+  }
+
+  export type FootageUncheckedUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approved?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    stateId?: NullableStringFieldUpdateOperationsInput | string | null
+    FootageVersions?: FootageVersionUncheckedUpdateManyWithoutFootageNestedInput
+  }
+
+  export type EditedUpsertWithoutAssetInput = {
+    update: XOR<EditedUpdateWithoutAssetInput, EditedUncheckedUpdateWithoutAssetInput>
+    create: XOR<EditedCreateWithoutAssetInput, EditedUncheckedCreateWithoutAssetInput>
+    where?: EditedWhereInput
+  }
+
+  export type EditedUpdateToOneWithWhereWithoutAssetInput = {
+    where?: EditedWhereInput
+    data: XOR<EditedUpdateWithoutAssetInput, EditedUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type EditedUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approved?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: EditedStateUpdateOneWithoutEditedNestedInput
+    EditedVersions?: EditedVersionUpdateManyWithoutEditedNestedInput
+  }
+
+  export type EditedUncheckedUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approved?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    stateId?: NullableStringFieldUpdateOperationsInput | string | null
+    EditedVersions?: EditedVersionUncheckedUpdateManyWithoutEditedNestedInput
   }
 
   export type SoundUpsertWithoutAssetInput = {
@@ -53232,19 +60641,1132 @@ export namespace Prisma {
     designs?: DesignSubClassUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
-  export type AssetCreateWithoutScriptInput = {
+  export type TaskUpsertWithWhereUniqueWithoutAssetInput = {
+    where: TaskWhereUniqueInput
+    update: XOR<TaskUpdateWithoutAssetInput, TaskUncheckedUpdateWithoutAssetInput>
+    create: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput>
+  }
+
+  export type TaskUpdateWithWhereUniqueWithoutAssetInput = {
+    where: TaskWhereUniqueInput
+    data: XOR<TaskUpdateWithoutAssetInput, TaskUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type TaskUpdateManyWithWhereWithoutAssetInput = {
+    where: TaskScalarWhereInput
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutAssetInput>
+  }
+
+  export type ProjectCreateWithoutTasksInput = {
+    id?: string
+    name: string
+    description?: string | null
+    ownerId: string
+    progress?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutProjectsInput
+    members?: UserProjectCreateNestedManyWithoutProjectInput
+    asset?: AssetCreateNestedManyWithoutProjectInput
+    soundFolder?: SoundFolderCreateNestedManyWithoutProjectInput
+    animationState?: AnimationStateCreateNestedManyWithoutProjectInput
+    footageState?: FootageStateCreateNestedManyWithoutProjectInput
+    editedState?: EditedStateCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutTasksInput = {
+    id?: string
+    organizationId: string
+    name: string
+    description?: string | null
+    ownerId: string
+    progress?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    members?: UserProjectUncheckedCreateNestedManyWithoutProjectInput
+    asset?: AssetUncheckedCreateNestedManyWithoutProjectInput
+    soundFolder?: SoundFolderUncheckedCreateNestedManyWithoutProjectInput
+    animationState?: AnimationStateUncheckedCreateNestedManyWithoutProjectInput
+    footageState?: FootageStateUncheckedCreateNestedManyWithoutProjectInput
+    editedState?: EditedStateUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutTasksInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutTasksInput, ProjectUncheckedCreateWithoutTasksInput>
+  }
+
+  export type AssetCreateWithoutTasksInput = {
     id?: string
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     project: ProjectCreateNestedOneWithoutAssetInput
     createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
     assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
+    script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+  }
+
+  export type AssetUncheckedCreateWithoutTasksInput = {
+    id?: string
+    projectId: string
+    createdById: string
+    assignedToId?: string | null
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
+    sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+  }
+
+  export type AssetCreateOrConnectWithoutTasksInput = {
+    where: AssetWhereUniqueInput
+    create: XOR<AssetCreateWithoutTasksInput, AssetUncheckedCreateWithoutTasksInput>
+  }
+
+  export type TaskCreateWithoutChildrenInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTasksInput
+    asset?: AssetCreateNestedOneWithoutTasksInput
+    parent?: TaskCreateNestedOneWithoutChildrenInput
+    assignee?: UserCreateNestedOneWithoutAssignedTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedTasksInput
+    dependsOn?: TaskDependencyCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUncheckedCreateWithoutChildrenInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    dependsOn?: TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskCreateOrConnectWithoutChildrenInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutChildrenInput, TaskUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type TaskCreateWithoutParentInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTasksInput
+    asset?: AssetCreateNestedOneWithoutTasksInput
+    children?: TaskCreateNestedManyWithoutParentInput
+    assignee?: UserCreateNestedOneWithoutAssignedTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedTasksInput
+    dependsOn?: TaskDependencyCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUncheckedCreateWithoutParentInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TaskUncheckedCreateNestedManyWithoutParentInput
+    dependsOn?: TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+    blocks?: TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskCreateOrConnectWithoutParentInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutParentInput, TaskUncheckedCreateWithoutParentInput>
+  }
+
+  export type TaskCreateManyParentInputEnvelope = {
+    data: TaskCreateManyParentInput | TaskCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserCreateWithoutAssignedTasksInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorCreateNestedManyWithoutUserInput
+    membership?: MembershipCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
+    createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+  }
+
+  export type UserUncheckedCreateWithoutAssignedTasksInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorUncheckedCreateNestedManyWithoutUserInput
+    membership?: MembershipUncheckedCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectUncheckedCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
+    createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+  }
+
+  export type UserCreateOrConnectWithoutAssignedTasksInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAssignedTasksInput, UserUncheckedCreateWithoutAssignedTasksInput>
+  }
+
+  export type UserCreateWithoutCreatedTasksInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorCreateNestedManyWithoutUserInput
+    membership?: MembershipCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
+    createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+  }
+
+  export type UserUncheckedCreateWithoutCreatedTasksInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorUncheckedCreateNestedManyWithoutUserInput
+    membership?: MembershipUncheckedCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectUncheckedCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
+    createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+  }
+
+  export type UserCreateOrConnectWithoutCreatedTasksInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCreatedTasksInput, UserUncheckedCreateWithoutCreatedTasksInput>
+  }
+
+  export type TaskDependencyCreateWithoutSuccessorInput = {
+    id?: string
+    predecessor: TaskCreateNestedOneWithoutBlocksInput
+  }
+
+  export type TaskDependencyUncheckedCreateWithoutSuccessorInput = {
+    id?: string
+    predecessorId: string
+  }
+
+  export type TaskDependencyCreateOrConnectWithoutSuccessorInput = {
+    where: TaskDependencyWhereUniqueInput
+    create: XOR<TaskDependencyCreateWithoutSuccessorInput, TaskDependencyUncheckedCreateWithoutSuccessorInput>
+  }
+
+  export type TaskDependencyCreateManySuccessorInputEnvelope = {
+    data: TaskDependencyCreateManySuccessorInput | TaskDependencyCreateManySuccessorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaskDependencyCreateWithoutPredecessorInput = {
+    id?: string
+    successor: TaskCreateNestedOneWithoutDependsOnInput
+  }
+
+  export type TaskDependencyUncheckedCreateWithoutPredecessorInput = {
+    id?: string
+    successorId: string
+  }
+
+  export type TaskDependencyCreateOrConnectWithoutPredecessorInput = {
+    where: TaskDependencyWhereUniqueInput
+    create: XOR<TaskDependencyCreateWithoutPredecessorInput, TaskDependencyUncheckedCreateWithoutPredecessorInput>
+  }
+
+  export type TaskDependencyCreateManyPredecessorInputEnvelope = {
+    data: TaskDependencyCreateManyPredecessorInput | TaskDependencyCreateManyPredecessorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProjectUpsertWithoutTasksInput = {
+    update: XOR<ProjectUpdateWithoutTasksInput, ProjectUncheckedUpdateWithoutTasksInput>
+    create: XOR<ProjectCreateWithoutTasksInput, ProjectUncheckedCreateWithoutTasksInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutTasksInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutTasksInput, ProjectUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type ProjectUpdateWithoutTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutProjectsNestedInput
+    members?: UserProjectUpdateManyWithoutProjectNestedInput
+    asset?: AssetUpdateManyWithoutProjectNestedInput
+    soundFolder?: SoundFolderUpdateManyWithoutProjectNestedInput
+    animationState?: AnimationStateUpdateManyWithoutProjectNestedInput
+    footageState?: FootageStateUpdateManyWithoutProjectNestedInput
+    editedState?: EditedStateUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    members?: UserProjectUncheckedUpdateManyWithoutProjectNestedInput
+    asset?: AssetUncheckedUpdateManyWithoutProjectNestedInput
+    soundFolder?: SoundFolderUncheckedUpdateManyWithoutProjectNestedInput
+    animationState?: AnimationStateUncheckedUpdateManyWithoutProjectNestedInput
+    footageState?: FootageStateUncheckedUpdateManyWithoutProjectNestedInput
+    editedState?: EditedStateUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type AssetUpsertWithoutTasksInput = {
+    update: XOR<AssetUpdateWithoutTasksInput, AssetUncheckedUpdateWithoutTasksInput>
+    create: XOR<AssetCreateWithoutTasksInput, AssetUncheckedCreateWithoutTasksInput>
+    where?: AssetWhereInput
+  }
+
+  export type AssetUpdateToOneWithWhereWithoutTasksInput = {
+    where?: AssetWhereInput
+    data: XOR<AssetUpdateWithoutTasksInput, AssetUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type AssetUpdateWithoutTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
+    assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
+    script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+  }
+
+  export type AssetUncheckedUpdateWithoutTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+  }
+
+  export type TaskUpsertWithoutChildrenInput = {
+    update: XOR<TaskUpdateWithoutChildrenInput, TaskUncheckedUpdateWithoutChildrenInput>
+    create: XOR<TaskCreateWithoutChildrenInput, TaskUncheckedCreateWithoutChildrenInput>
+    where?: TaskWhereInput
+  }
+
+  export type TaskUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: TaskWhereInput
+    data: XOR<TaskUpdateWithoutChildrenInput, TaskUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type TaskUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    asset?: AssetUpdateOneWithoutTasksNestedInput
+    parent?: TaskUpdateOneWithoutChildrenNestedInput
+    assignee?: UserUpdateOneWithoutAssignedTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+    dependsOn?: TaskDependencyUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dependsOn?: TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUpsertWithWhereUniqueWithoutParentInput = {
+    where: TaskWhereUniqueInput
+    update: XOR<TaskUpdateWithoutParentInput, TaskUncheckedUpdateWithoutParentInput>
+    create: XOR<TaskCreateWithoutParentInput, TaskUncheckedCreateWithoutParentInput>
+  }
+
+  export type TaskUpdateWithWhereUniqueWithoutParentInput = {
+    where: TaskWhereUniqueInput
+    data: XOR<TaskUpdateWithoutParentInput, TaskUncheckedUpdateWithoutParentInput>
+  }
+
+  export type TaskUpdateManyWithWhereWithoutParentInput = {
+    where: TaskScalarWhereInput
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type UserUpsertWithoutAssignedTasksInput = {
+    update: XOR<UserUpdateWithoutAssignedTasksInput, UserUncheckedUpdateWithoutAssignedTasksInput>
+    create: XOR<UserCreateWithoutAssignedTasksInput, UserUncheckedCreateWithoutAssignedTasksInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAssignedTasksInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAssignedTasksInput, UserUncheckedUpdateWithoutAssignedTasksInput>
+  }
+
+  export type UserUpdateWithoutAssignedTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUpdateManyWithoutUserNestedInput
+    membership?: MembershipUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAssignedTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUncheckedUpdateManyWithoutUserNestedInput
+    membership?: MembershipUncheckedUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUncheckedUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+  }
+
+  export type UserUpsertWithoutCreatedTasksInput = {
+    update: XOR<UserUpdateWithoutCreatedTasksInput, UserUncheckedUpdateWithoutCreatedTasksInput>
+    create: XOR<UserCreateWithoutCreatedTasksInput, UserUncheckedCreateWithoutCreatedTasksInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCreatedTasksInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCreatedTasksInput, UserUncheckedUpdateWithoutCreatedTasksInput>
+  }
+
+  export type UserUpdateWithoutCreatedTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUpdateManyWithoutUserNestedInput
+    membership?: MembershipUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCreatedTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUncheckedUpdateManyWithoutUserNestedInput
+    membership?: MembershipUncheckedUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUncheckedUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+  }
+
+  export type TaskDependencyUpsertWithWhereUniqueWithoutSuccessorInput = {
+    where: TaskDependencyWhereUniqueInput
+    update: XOR<TaskDependencyUpdateWithoutSuccessorInput, TaskDependencyUncheckedUpdateWithoutSuccessorInput>
+    create: XOR<TaskDependencyCreateWithoutSuccessorInput, TaskDependencyUncheckedCreateWithoutSuccessorInput>
+  }
+
+  export type TaskDependencyUpdateWithWhereUniqueWithoutSuccessorInput = {
+    where: TaskDependencyWhereUniqueInput
+    data: XOR<TaskDependencyUpdateWithoutSuccessorInput, TaskDependencyUncheckedUpdateWithoutSuccessorInput>
+  }
+
+  export type TaskDependencyUpdateManyWithWhereWithoutSuccessorInput = {
+    where: TaskDependencyScalarWhereInput
+    data: XOR<TaskDependencyUpdateManyMutationInput, TaskDependencyUncheckedUpdateManyWithoutSuccessorInput>
+  }
+
+  export type TaskDependencyScalarWhereInput = {
+    AND?: TaskDependencyScalarWhereInput | TaskDependencyScalarWhereInput[]
+    OR?: TaskDependencyScalarWhereInput[]
+    NOT?: TaskDependencyScalarWhereInput | TaskDependencyScalarWhereInput[]
+    id?: StringFilter<"TaskDependency"> | string
+    predecessorId?: StringFilter<"TaskDependency"> | string
+    successorId?: StringFilter<"TaskDependency"> | string
+  }
+
+  export type TaskDependencyUpsertWithWhereUniqueWithoutPredecessorInput = {
+    where: TaskDependencyWhereUniqueInput
+    update: XOR<TaskDependencyUpdateWithoutPredecessorInput, TaskDependencyUncheckedUpdateWithoutPredecessorInput>
+    create: XOR<TaskDependencyCreateWithoutPredecessorInput, TaskDependencyUncheckedCreateWithoutPredecessorInput>
+  }
+
+  export type TaskDependencyUpdateWithWhereUniqueWithoutPredecessorInput = {
+    where: TaskDependencyWhereUniqueInput
+    data: XOR<TaskDependencyUpdateWithoutPredecessorInput, TaskDependencyUncheckedUpdateWithoutPredecessorInput>
+  }
+
+  export type TaskDependencyUpdateManyWithWhereWithoutPredecessorInput = {
+    where: TaskDependencyScalarWhereInput
+    data: XOR<TaskDependencyUpdateManyMutationInput, TaskDependencyUncheckedUpdateManyWithoutPredecessorInput>
+  }
+
+  export type TaskCreateWithoutBlocksInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTasksInput
+    asset?: AssetCreateNestedOneWithoutTasksInput
+    parent?: TaskCreateNestedOneWithoutChildrenInput
+    children?: TaskCreateNestedManyWithoutParentInput
+    assignee?: UserCreateNestedOneWithoutAssignedTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedTasksInput
+    dependsOn?: TaskDependencyCreateNestedManyWithoutSuccessorInput
+  }
+
+  export type TaskUncheckedCreateWithoutBlocksInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TaskUncheckedCreateNestedManyWithoutParentInput
+    dependsOn?: TaskDependencyUncheckedCreateNestedManyWithoutSuccessorInput
+  }
+
+  export type TaskCreateOrConnectWithoutBlocksInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutBlocksInput, TaskUncheckedCreateWithoutBlocksInput>
+  }
+
+  export type TaskCreateWithoutDependsOnInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTasksInput
+    asset?: AssetCreateNestedOneWithoutTasksInput
+    parent?: TaskCreateNestedOneWithoutChildrenInput
+    children?: TaskCreateNestedManyWithoutParentInput
+    assignee?: UserCreateNestedOneWithoutAssignedTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedTasksInput
+    blocks?: TaskDependencyCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskUncheckedCreateWithoutDependsOnInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: TaskUncheckedCreateNestedManyWithoutParentInput
+    blocks?: TaskDependencyUncheckedCreateNestedManyWithoutPredecessorInput
+  }
+
+  export type TaskCreateOrConnectWithoutDependsOnInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutDependsOnInput, TaskUncheckedCreateWithoutDependsOnInput>
+  }
+
+  export type TaskUpsertWithoutBlocksInput = {
+    update: XOR<TaskUpdateWithoutBlocksInput, TaskUncheckedUpdateWithoutBlocksInput>
+    create: XOR<TaskCreateWithoutBlocksInput, TaskUncheckedCreateWithoutBlocksInput>
+    where?: TaskWhereInput
+  }
+
+  export type TaskUpdateToOneWithWhereWithoutBlocksInput = {
+    where?: TaskWhereInput
+    data: XOR<TaskUpdateWithoutBlocksInput, TaskUncheckedUpdateWithoutBlocksInput>
+  }
+
+  export type TaskUpdateWithoutBlocksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    asset?: AssetUpdateOneWithoutTasksNestedInput
+    parent?: TaskUpdateOneWithoutChildrenNestedInput
+    children?: TaskUpdateManyWithoutParentNestedInput
+    assignee?: UserUpdateOneWithoutAssignedTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+    dependsOn?: TaskDependencyUpdateManyWithoutSuccessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutBlocksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TaskUncheckedUpdateManyWithoutParentNestedInput
+    dependsOn?: TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+  }
+
+  export type TaskUpsertWithoutDependsOnInput = {
+    update: XOR<TaskUpdateWithoutDependsOnInput, TaskUncheckedUpdateWithoutDependsOnInput>
+    create: XOR<TaskCreateWithoutDependsOnInput, TaskUncheckedCreateWithoutDependsOnInput>
+    where?: TaskWhereInput
+  }
+
+  export type TaskUpdateToOneWithWhereWithoutDependsOnInput = {
+    where?: TaskWhereInput
+    data: XOR<TaskUpdateWithoutDependsOnInput, TaskUncheckedUpdateWithoutDependsOnInput>
+  }
+
+  export type TaskUpdateWithoutDependsOnInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    asset?: AssetUpdateOneWithoutTasksNestedInput
+    parent?: TaskUpdateOneWithoutChildrenNestedInput
+    children?: TaskUpdateManyWithoutParentNestedInput
+    assignee?: UserUpdateOneWithoutAssignedTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+    blocks?: TaskDependencyUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutDependsOnInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TaskUncheckedUpdateManyWithoutParentNestedInput
+    blocks?: TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type UserCreateWithoutNotificationsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorCreateNestedManyWithoutUserInput
+    membership?: MembershipCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
+    createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorUncheckedCreateNestedManyWithoutUserInput
+    membership?: MembershipUncheckedCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectUncheckedCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
+    createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type UserCreateWithoutSentNotificationsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorCreateNestedManyWithoutUserInput
+    membership?: MembershipCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
+    createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSentNotificationsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorUncheckedCreateNestedManyWithoutUserInput
+    membership?: MembershipUncheckedCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectUncheckedCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
+    createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSentNotificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSentNotificationsInput, UserUncheckedCreateWithoutSentNotificationsInput>
+  }
+
+  export type UserUpsertWithoutNotificationsInput = {
+    update: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUpdateManyWithoutUserNestedInput
+    membership?: MembershipUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUncheckedUpdateManyWithoutUserNestedInput
+    membership?: MembershipUncheckedUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUncheckedUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+  }
+
+  export type UserUpsertWithoutSentNotificationsInput = {
+    update: XOR<UserUpdateWithoutSentNotificationsInput, UserUncheckedUpdateWithoutSentNotificationsInput>
+    create: XOR<UserCreateWithoutSentNotificationsInput, UserUncheckedCreateWithoutSentNotificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSentNotificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSentNotificationsInput, UserUncheckedUpdateWithoutSentNotificationsInput>
+  }
+
+  export type UserUpdateWithoutSentNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUpdateManyWithoutUserNestedInput
+    membership?: MembershipUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSentNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUncheckedUpdateManyWithoutUserNestedInput
+    membership?: MembershipUncheckedUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUncheckedUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type AssetCreateWithoutScriptInput = {
+    id?: string
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutAssetInput
+    createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
+    assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
+    sound?: SoundCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutScriptInput = {
@@ -53255,11 +61777,17 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutScriptInput = {
@@ -53337,14 +61865,20 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
     createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
     assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutScriptInput = {
@@ -53355,11 +61889,17 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type SceneUpsertWithWhereUniqueWithoutScriptInput = {
@@ -53565,14 +62105,20 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     project: ProjectCreateNestedOneWithoutAssetInput
     createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
     assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
     script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutDesignCategoryInput = {
@@ -53583,11 +62129,17 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutDesignCategoryInput = {
@@ -53637,14 +62189,20 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
     createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
     assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
     script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutDesignCategoryInput = {
@@ -53655,11 +62213,17 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type DesignSubClassUpsertWithWhereUniqueWithoutCategoryInput = {
@@ -53844,6 +62408,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutProjectsInput
@@ -53852,6 +62417,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderCreateNestedManyWithoutProjectInput
     footageState?: FootageStateCreateNestedManyWithoutProjectInput
     editedState?: EditedStateCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutAnimationStateInput = {
@@ -53860,6 +62426,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     members?: UserProjectUncheckedCreateNestedManyWithoutProjectInput
@@ -53867,6 +62434,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUncheckedCreateNestedManyWithoutProjectInput
     footageState?: FootageStateUncheckedCreateNestedManyWithoutProjectInput
     editedState?: EditedStateUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutAnimationStateInput = {
@@ -53881,6 +62449,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
+    asset?: AssetCreateNestedOneWithoutAnimationInput
     AnimationVersions?: AnimationVersionCreateNestedManyWithoutAnimationInput
   }
 
@@ -53891,6 +62460,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
+    assetId?: string | null
     AnimationVersions?: AnimationVersionUncheckedCreateNestedManyWithoutAnimationInput
   }
 
@@ -53920,6 +62490,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutProjectsNestedInput
@@ -53928,6 +62499,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutAnimationStateInput = {
@@ -53936,6 +62508,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: UserProjectUncheckedUpdateManyWithoutProjectNestedInput
@@ -53943,6 +62516,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUncheckedUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUncheckedUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type AnimationUpsertWithWhereUniqueWithoutStateInput = {
@@ -53971,7 +62545,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Animation"> | Date | string
     approved?: BoolFilter<"Animation"> | boolean
     description?: StringNullableFilter<"Animation"> | string | null
-    stateId?: StringNullableFilter<"Animation"> | string | null
+    stateId?: StringFilter<"Animation"> | string
+    assetId?: StringNullableFilter<"Animation"> | string | null
   }
 
   export type AnimationStateCreateWithoutAnimationsInput = {
@@ -53989,6 +62564,53 @@ export namespace Prisma {
   export type AnimationStateCreateOrConnectWithoutAnimationsInput = {
     where: AnimationStateWhereUniqueInput
     create: XOR<AnimationStateCreateWithoutAnimationsInput, AnimationStateUncheckedCreateWithoutAnimationsInput>
+  }
+
+  export type AssetCreateWithoutAnimationInput = {
+    id?: string
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutAssetInput
+    createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
+    assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
+    script?: ScriptCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
+    sound?: SoundCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
+  }
+
+  export type AssetUncheckedCreateWithoutAnimationInput = {
+    id?: string
+    projectId: string
+    createdById: string
+    assignedToId?: string | null
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
+    sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
+  }
+
+  export type AssetCreateOrConnectWithoutAnimationInput = {
+    where: AssetWhereUniqueInput
+    create: XOR<AssetCreateWithoutAnimationInput, AssetUncheckedCreateWithoutAnimationInput>
   }
 
   export type AnimationVersionCreateWithoutAnimationInput = {
@@ -54044,6 +62666,59 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type AssetUpsertWithoutAnimationInput = {
+    update: XOR<AssetUpdateWithoutAnimationInput, AssetUncheckedUpdateWithoutAnimationInput>
+    create: XOR<AssetCreateWithoutAnimationInput, AssetUncheckedCreateWithoutAnimationInput>
+    where?: AssetWhereInput
+  }
+
+  export type AssetUpdateToOneWithWhereWithoutAnimationInput = {
+    where?: AssetWhereInput
+    data: XOR<AssetUpdateWithoutAnimationInput, AssetUncheckedUpdateWithoutAnimationInput>
+  }
+
+  export type AssetUpdateWithoutAnimationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
+    assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
+    script?: ScriptUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
+  }
+
+  export type AssetUncheckedUpdateWithoutAnimationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
+  }
+
   export type AnimationVersionUpsertWithWhereUniqueWithoutAnimationInput = {
     where: AnimationVersionWhereUniqueInput
     update: XOR<AnimationVersionUpdateWithoutAnimationInput, AnimationVersionUncheckedUpdateWithoutAnimationInput>
@@ -54081,7 +62756,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    state?: AnimationStateCreateNestedOneWithoutAnimationsInput
+    state: AnimationStateCreateNestedOneWithoutAnimationsInput
+    asset?: AssetCreateNestedOneWithoutAnimationInput
   }
 
   export type AnimationUncheckedCreateWithoutAnimationVersionsInput = {
@@ -54091,7 +62767,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    stateId?: string | null
+    stateId: string
+    assetId?: string | null
   }
 
   export type AnimationCreateOrConnectWithoutAnimationVersionsInput = {
@@ -54117,7 +62794,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: AnimationStateUpdateOneWithoutAnimationsNestedInput
+    state?: AnimationStateUpdateOneRequiredWithoutAnimationsNestedInput
+    asset?: AssetUpdateOneWithoutAnimationNestedInput
   }
 
   export type AnimationUncheckedUpdateWithoutAnimationVersionsInput = {
@@ -54127,7 +62805,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    stateId?: NullableStringFieldUpdateOperationsInput | string | null
+    stateId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProjectCreateWithoutFootageStateInput = {
@@ -54135,6 +62814,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutProjectsInput
@@ -54143,6 +62823,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderCreateNestedManyWithoutProjectInput
     animationState?: AnimationStateCreateNestedManyWithoutProjectInput
     editedState?: EditedStateCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutFootageStateInput = {
@@ -54151,6 +62832,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     members?: UserProjectUncheckedCreateNestedManyWithoutProjectInput
@@ -54158,6 +62840,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUncheckedCreateNestedManyWithoutProjectInput
     animationState?: AnimationStateUncheckedCreateNestedManyWithoutProjectInput
     editedState?: EditedStateUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutFootageStateInput = {
@@ -54172,6 +62855,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
+    asset?: AssetCreateNestedOneWithoutFootageInput
     FootageVersions?: FootageVersionCreateNestedManyWithoutFootageInput
   }
 
@@ -54182,6 +62866,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
+    assetId?: string | null
     FootageVersions?: FootageVersionUncheckedCreateNestedManyWithoutFootageInput
   }
 
@@ -54211,6 +62896,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutProjectsNestedInput
@@ -54219,6 +62905,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUpdateManyWithoutProjectNestedInput
     animationState?: AnimationStateUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutFootageStateInput = {
@@ -54227,6 +62914,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: UserProjectUncheckedUpdateManyWithoutProjectNestedInput
@@ -54234,6 +62922,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUncheckedUpdateManyWithoutProjectNestedInput
     animationState?: AnimationStateUncheckedUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type FootageUpsertWithWhereUniqueWithoutStateInput = {
@@ -54263,6 +62952,7 @@ export namespace Prisma {
     approved?: BoolFilter<"Footage"> | boolean
     description?: StringNullableFilter<"Footage"> | string | null
     stateId?: StringNullableFilter<"Footage"> | string | null
+    assetId?: StringNullableFilter<"Footage"> | string | null
   }
 
   export type FootageStateCreateWithoutFootageInput = {
@@ -54280,6 +62970,53 @@ export namespace Prisma {
   export type FootageStateCreateOrConnectWithoutFootageInput = {
     where: FootageStateWhereUniqueInput
     create: XOR<FootageStateCreateWithoutFootageInput, FootageStateUncheckedCreateWithoutFootageInput>
+  }
+
+  export type AssetCreateWithoutFootageInput = {
+    id?: string
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutAssetInput
+    createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
+    assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
+    script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
+    sound?: SoundCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
+  }
+
+  export type AssetUncheckedCreateWithoutFootageInput = {
+    id?: string
+    projectId: string
+    createdById: string
+    assignedToId?: string | null
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
+    sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
+  }
+
+  export type AssetCreateOrConnectWithoutFootageInput = {
+    where: AssetWhereUniqueInput
+    create: XOR<AssetCreateWithoutFootageInput, AssetUncheckedCreateWithoutFootageInput>
   }
 
   export type FootageVersionCreateWithoutFootageInput = {
@@ -54335,6 +63072,59 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type AssetUpsertWithoutFootageInput = {
+    update: XOR<AssetUpdateWithoutFootageInput, AssetUncheckedUpdateWithoutFootageInput>
+    create: XOR<AssetCreateWithoutFootageInput, AssetUncheckedCreateWithoutFootageInput>
+    where?: AssetWhereInput
+  }
+
+  export type AssetUpdateToOneWithWhereWithoutFootageInput = {
+    where?: AssetWhereInput
+    data: XOR<AssetUpdateWithoutFootageInput, AssetUncheckedUpdateWithoutFootageInput>
+  }
+
+  export type AssetUpdateWithoutFootageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
+    assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
+    script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
+  }
+
+  export type AssetUncheckedUpdateWithoutFootageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
+  }
+
   export type FootageVersionUpsertWithWhereUniqueWithoutFootageInput = {
     where: FootageVersionWhereUniqueInput
     update: XOR<FootageVersionUpdateWithoutFootageInput, FootageVersionUncheckedUpdateWithoutFootageInput>
@@ -54373,6 +63163,7 @@ export namespace Prisma {
     approved?: boolean
     description?: string | null
     state?: FootageStateCreateNestedOneWithoutFootageInput
+    asset?: AssetCreateNestedOneWithoutFootageInput
   }
 
   export type FootageUncheckedCreateWithoutFootageVersionsInput = {
@@ -54383,6 +63174,7 @@ export namespace Prisma {
     approved?: boolean
     description?: string | null
     stateId?: string | null
+    assetId?: string | null
   }
 
   export type FootageCreateOrConnectWithoutFootageVersionsInput = {
@@ -54409,6 +63201,7 @@ export namespace Prisma {
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
     state?: FootageStateUpdateOneWithoutFootageNestedInput
+    asset?: AssetUpdateOneWithoutFootageNestedInput
   }
 
   export type FootageUncheckedUpdateWithoutFootageVersionsInput = {
@@ -54419,6 +63212,7 @@ export namespace Prisma {
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
     stateId?: NullableStringFieldUpdateOperationsInput | string | null
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProjectCreateWithoutEditedStateInput = {
@@ -54426,6 +63220,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutProjectsInput
@@ -54434,6 +63229,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderCreateNestedManyWithoutProjectInput
     animationState?: AnimationStateCreateNestedManyWithoutProjectInput
     footageState?: FootageStateCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutEditedStateInput = {
@@ -54442,6 +63238,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     members?: UserProjectUncheckedCreateNestedManyWithoutProjectInput
@@ -54449,6 +63246,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUncheckedCreateNestedManyWithoutProjectInput
     animationState?: AnimationStateUncheckedCreateNestedManyWithoutProjectInput
     footageState?: FootageStateUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutEditedStateInput = {
@@ -54463,7 +63261,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    status: string
+    asset?: AssetCreateNestedOneWithoutEditedInput
     EditedVersions?: EditedVersionCreateNestedManyWithoutEditedInput
   }
 
@@ -54474,7 +63272,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    status: string
+    assetId?: string | null
     EditedVersions?: EditedVersionUncheckedCreateNestedManyWithoutEditedInput
   }
 
@@ -54504,6 +63302,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutProjectsNestedInput
@@ -54512,6 +63311,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUpdateManyWithoutProjectNestedInput
     animationState?: AnimationStateUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutEditedStateInput = {
@@ -54520,6 +63320,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: UserProjectUncheckedUpdateManyWithoutProjectNestedInput
@@ -54527,6 +63328,7 @@ export namespace Prisma {
     soundFolder?: SoundFolderUncheckedUpdateManyWithoutProjectNestedInput
     animationState?: AnimationStateUncheckedUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type EditedUpsertWithWhereUniqueWithoutStateInput = {
@@ -54556,7 +63358,7 @@ export namespace Prisma {
     approved?: BoolFilter<"Edited"> | boolean
     description?: StringNullableFilter<"Edited"> | string | null
     stateId?: StringNullableFilter<"Edited"> | string | null
-    status?: StringFilter<"Edited"> | string
+    assetId?: StringNullableFilter<"Edited"> | string | null
   }
 
   export type EditedStateCreateWithoutEditedInput = {
@@ -54574,6 +63376,53 @@ export namespace Prisma {
   export type EditedStateCreateOrConnectWithoutEditedInput = {
     where: EditedStateWhereUniqueInput
     create: XOR<EditedStateCreateWithoutEditedInput, EditedStateUncheckedCreateWithoutEditedInput>
+  }
+
+  export type AssetCreateWithoutEditedInput = {
+    id?: string
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutAssetInput
+    createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
+    assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
+    script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    sound?: SoundCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
+  }
+
+  export type AssetUncheckedCreateWithoutEditedInput = {
+    id?: string
+    projectId: string
+    createdById: string
+    assignedToId?: string | null
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
+  }
+
+  export type AssetCreateOrConnectWithoutEditedInput = {
+    where: AssetWhereUniqueInput
+    create: XOR<AssetCreateWithoutEditedInput, AssetUncheckedCreateWithoutEditedInput>
   }
 
   export type EditedVersionCreateWithoutEditedInput = {
@@ -54629,6 +63478,59 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type AssetUpsertWithoutEditedInput = {
+    update: XOR<AssetUpdateWithoutEditedInput, AssetUncheckedUpdateWithoutEditedInput>
+    create: XOR<AssetCreateWithoutEditedInput, AssetUncheckedCreateWithoutEditedInput>
+    where?: AssetWhereInput
+  }
+
+  export type AssetUpdateToOneWithWhereWithoutEditedInput = {
+    where?: AssetWhereInput
+    data: XOR<AssetUpdateWithoutEditedInput, AssetUncheckedUpdateWithoutEditedInput>
+  }
+
+  export type AssetUpdateWithoutEditedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
+    assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
+    script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    sound?: SoundUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
+  }
+
+  export type AssetUncheckedUpdateWithoutEditedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
+  }
+
   export type EditedVersionUpsertWithWhereUniqueWithoutEditedInput = {
     where: EditedVersionWhereUniqueInput
     update: XOR<EditedVersionUpdateWithoutEditedInput, EditedVersionUncheckedUpdateWithoutEditedInput>
@@ -54666,8 +63568,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    status: string
     state?: EditedStateCreateNestedOneWithoutEditedInput
+    asset?: AssetCreateNestedOneWithoutEditedInput
   }
 
   export type EditedUncheckedCreateWithoutEditedVersionsInput = {
@@ -54678,7 +63580,7 @@ export namespace Prisma {
     approved?: boolean
     description?: string | null
     stateId?: string | null
-    status: string
+    assetId?: string | null
   }
 
   export type EditedCreateOrConnectWithoutEditedVersionsInput = {
@@ -54704,8 +63606,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
     state?: EditedStateUpdateOneWithoutEditedNestedInput
+    asset?: AssetUpdateOneWithoutEditedNestedInput
   }
 
   export type EditedUncheckedUpdateWithoutEditedVersionsInput = {
@@ -54716,7 +63618,7 @@ export namespace Prisma {
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
     stateId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProjectCreateWithoutSoundFolderInput = {
@@ -54724,6 +63626,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutProjectsInput
@@ -54732,6 +63635,7 @@ export namespace Prisma {
     animationState?: AnimationStateCreateNestedManyWithoutProjectInput
     footageState?: FootageStateCreateNestedManyWithoutProjectInput
     editedState?: EditedStateCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutSoundFolderInput = {
@@ -54740,6 +63644,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     members?: UserProjectUncheckedCreateNestedManyWithoutProjectInput
@@ -54747,6 +63652,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedCreateNestedManyWithoutProjectInput
     footageState?: FootageStateUncheckedCreateNestedManyWithoutProjectInput
     editedState?: EditedStateUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutSoundFolderInput = {
@@ -54853,6 +63759,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutProjectsNestedInput
@@ -54861,6 +63768,7 @@ export namespace Prisma {
     animationState?: AnimationStateUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutSoundFolderInput = {
@@ -54869,6 +63777,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: UserProjectUncheckedUpdateManyWithoutProjectNestedInput
@@ -54876,6 +63785,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUncheckedUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type SoundFolderUpsertWithoutSubFoldersInput = {
@@ -54958,14 +63868,20 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     project: ProjectCreateNestedOneWithoutAssetInput
     createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
     assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
     script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutSoundInput = {
@@ -54976,11 +63892,17 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutSoundInput = {
@@ -55061,14 +63983,20 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
     createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
     assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
     script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutSoundInput = {
@@ -55079,11 +64007,17 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type SoundFolderUpsertWithoutSoundsInput = {
@@ -55205,14 +64139,20 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     project: ProjectCreateNestedOneWithoutAssetInput
     createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
     assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
     script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutStoryboardInput = {
@@ -55223,11 +64163,17 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutStoryboardInput = {
@@ -55322,14 +64268,20 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
     createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
     assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
     script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutStoryboardInput = {
@@ -55340,11 +64292,17 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type ScriptUpsertWithoutStoryboardInput = {
@@ -55662,6 +64620,7 @@ export namespace Prisma {
 
   export type UserProjectCreateManyUserInput = {
     projectId: string
+    jobPositionId?: string | null
     role: $Enums.ProjectRole
     joinedAt?: Date | string
   }
@@ -55677,6 +64636,8 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55688,8 +64649,78 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type TaskCreateManyAssigneeInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskCreateManyCreatedByInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type NotificationCreateManyUserInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    actorId?: string | null
+  }
+
+  export type NotificationCreateManyActorInput = {
+    id?: string
+    type: $Enums.NotificationType
+    title: string
+    body?: string | null
+    link?: string | null
+    taskId?: string | null
+    inviteId?: string | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    userId: string
   }
 
   export type AccountUpdateWithoutUserInput = {
@@ -55809,17 +64840,20 @@ export namespace Prisma {
   export type UserProjectUpdateWithoutUserInput = {
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    jobPosition?: JobPositionUpdateOneWithoutUserprojectNestedInput
     project?: ProjectUpdateOneRequiredWithoutMembersNestedInput
   }
 
   export type UserProjectUncheckedUpdateWithoutUserInput = {
     projectId?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserProjectUncheckedUpdateManyWithoutUserInput = {
     projectId?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -55841,14 +64875,20 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
     assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
     script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutCreatedByInput = {
@@ -55858,12 +64898,18 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateManyWithoutCreatedByInput = {
@@ -55873,6 +64919,8 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -55882,14 +64930,20 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
     createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
     script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutAssignedToInput = {
@@ -55899,12 +64953,18 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateManyWithoutAssignedToInput = {
@@ -55914,8 +64974,226 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskUpdateWithoutAssigneeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    asset?: AssetUpdateOneWithoutTasksNestedInput
+    parent?: TaskUpdateOneWithoutChildrenNestedInput
+    children?: TaskUpdateManyWithoutParentNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+    dependsOn?: TaskDependencyUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutAssigneeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TaskUncheckedUpdateManyWithoutParentNestedInput
+    dependsOn?: TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateManyWithoutAssigneeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    asset?: AssetUpdateOneWithoutTasksNestedInput
+    parent?: TaskUpdateOneWithoutChildrenNestedInput
+    children?: TaskUpdateManyWithoutParentNestedInput
+    assignee?: UserUpdateOneWithoutAssignedTasksNestedInput
+    dependsOn?: TaskDependencyUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TaskUncheckedUpdateManyWithoutParentNestedInput
+    dependsOn?: TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    actor?: UserUpdateOneWithoutSentNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NotificationUpdateWithoutActorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateWithoutActorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutActorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    title?: StringFieldUpdateOperationsInput | string
+    body?: NullableStringFieldUpdateOperationsInput | string | null
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteId?: NullableStringFieldUpdateOperationsInput | string | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userId?: StringFieldUpdateOperationsInput | string
   }
 
   export type MembershipCreateManyOrganizationInput = {
@@ -55929,6 +65207,7 @@ export namespace Prisma {
     name: string
     description?: string | null
     ownerId: string
+    progress?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55963,6 +65242,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: UserProjectUpdateManyWithoutProjectNestedInput
@@ -55971,6 +65251,7 @@ export namespace Prisma {
     animationState?: AnimationStateUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutOrganizationInput = {
@@ -55978,6 +65259,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: UserProjectUncheckedUpdateManyWithoutProjectNestedInput
@@ -55986,6 +65268,7 @@ export namespace Prisma {
     animationState?: AnimationStateUncheckedUpdateManyWithoutProjectNestedInput
     footageState?: FootageStateUncheckedUpdateManyWithoutProjectNestedInput
     editedState?: EditedStateUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateManyWithoutOrganizationInput = {
@@ -55993,6 +65276,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ownerId?: StringFieldUpdateOperationsInput | string
+    progress?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -56020,6 +65304,7 @@ export namespace Prisma {
 
   export type UserProjectCreateManyProjectInput = {
     userId: string
+    jobPositionId?: string | null
     role: $Enums.ProjectRole
     joinedAt?: Date | string
   }
@@ -56031,6 +65316,8 @@ export namespace Prisma {
     type: $Enums.AssetType
     title?: string | null
     status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -56058,20 +65345,44 @@ export namespace Prisma {
     name: string
   }
 
+  export type TaskCreateManyProjectInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    assetId?: string | null
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type UserProjectUpdateWithoutProjectInput = {
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    jobPosition?: JobPositionUpdateOneWithoutUserprojectNestedInput
     user?: UserUpdateOneRequiredWithoutProjectMembersNestedInput
   }
 
   export type UserProjectUncheckedUpdateWithoutProjectInput = {
     userId?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserProjectUncheckedUpdateManyWithoutProjectInput = {
     userId?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -56081,14 +65392,20 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
     assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
     script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutProjectInput = {
@@ -56098,12 +65415,18 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateManyWithoutProjectInput = {
@@ -56113,6 +65436,8 @@ export namespace Prisma {
     type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
     title?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -56196,8 +65521,84 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
   }
 
+  export type TaskUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    asset?: AssetUpdateOneWithoutTasksNestedInput
+    parent?: TaskUpdateOneWithoutChildrenNestedInput
+    children?: TaskUpdateManyWithoutParentNestedInput
+    assignee?: UserUpdateOneWithoutAssignedTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+    dependsOn?: TaskDependencyUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TaskUncheckedUpdateManyWithoutParentNestedInput
+    dependsOn?: TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserJobPositionCreateManyJobPositionInput = {
     userId: string
+  }
+
+  export type UserProjectCreateManyJobPositionInput = {
+    userId: string
+    projectId: string
+    role: $Enums.ProjectRole
+    joinedAt?: Date | string
   }
 
   export type UserJobPositionUpdateWithoutJobPositionInput = {
@@ -56210,6 +65611,247 @@ export namespace Prisma {
 
   export type UserJobPositionUncheckedUpdateManyWithoutJobPositionInput = {
     userId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type UserProjectUpdateWithoutJobPositionInput = {
+    role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
+    joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutProjectMembersNestedInput
+    project?: ProjectUpdateOneRequiredWithoutMembersNestedInput
+  }
+
+  export type UserProjectUncheckedUpdateWithoutJobPositionInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
+    joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserProjectUncheckedUpdateManyWithoutJobPositionInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    role?: EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
+    joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskCreateManyAssetInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    parentId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    parent?: TaskUpdateOneWithoutChildrenNestedInput
+    children?: TaskUpdateManyWithoutParentNestedInput
+    assignee?: UserUpdateOneWithoutAssignedTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+    dependsOn?: TaskDependencyUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TaskUncheckedUpdateManyWithoutParentNestedInput
+    dependsOn?: TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateManyWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskCreateManyParentInput = {
+    id?: string
+    title: string
+    description?: string | null
+    kind?: $Enums.TaskKind
+    status?: $Enums.TaskStatus
+    priority?: $Enums.TaskPriority | null
+    progress?: number
+    progressMark?: number | null
+    color?: string | null
+    startDate: Date | string
+    endDate: Date | string
+    order?: number
+    projectId: string
+    assetId?: string | null
+    assigneeId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskDependencyCreateManySuccessorInput = {
+    id?: string
+    predecessorId: string
+  }
+
+  export type TaskDependencyCreateManyPredecessorInput = {
+    id?: string
+    successorId: string
+  }
+
+  export type TaskUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    asset?: AssetUpdateOneWithoutTasksNestedInput
+    children?: TaskUpdateManyWithoutParentNestedInput
+    assignee?: UserUpdateOneWithoutAssignedTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+    dependsOn?: TaskDependencyUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: TaskUncheckedUpdateManyWithoutParentNestedInput
+    dependsOn?: TaskDependencyUncheckedUpdateManyWithoutSuccessorNestedInput
+    blocks?: TaskDependencyUncheckedUpdateManyWithoutPredecessorNestedInput
+  }
+
+  export type TaskUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumTaskKindFieldUpdateOperationsInput | $Enums.TaskKind
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    priority?: NullableEnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority | null
+    progress?: IntFieldUpdateOperationsInput | number
+    progressMark?: NullableIntFieldUpdateOperationsInput | number | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: FloatFieldUpdateOperationsInput | number
+    projectId?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
+    assigneeId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDependencyUpdateWithoutSuccessorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    predecessor?: TaskUpdateOneRequiredWithoutBlocksNestedInput
+  }
+
+  export type TaskDependencyUncheckedUpdateWithoutSuccessorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    predecessorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TaskDependencyUncheckedUpdateManyWithoutSuccessorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    predecessorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TaskDependencyUpdateWithoutPredecessorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    successor?: TaskUpdateOneRequiredWithoutDependsOnNestedInput
+  }
+
+  export type TaskDependencyUncheckedUpdateWithoutPredecessorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    successorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TaskDependencyUncheckedUpdateManyWithoutPredecessorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    successorId?: StringFieldUpdateOperationsInput | string
   }
 
   export type SceneCreateManyScriptInput = {
@@ -56399,6 +66041,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
+    assetId?: string | null
   }
 
   export type AnimationUpdateWithoutStateInput = {
@@ -56408,6 +66051,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    asset?: AssetUpdateOneWithoutAnimationNestedInput
     AnimationVersions?: AnimationVersionUpdateManyWithoutAnimationNestedInput
   }
 
@@ -56418,6 +66062,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
     AnimationVersions?: AnimationVersionUncheckedUpdateManyWithoutAnimationNestedInput
   }
 
@@ -56428,6 +66073,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AnimationVersionCreateManyAnimationInput = {
@@ -56477,6 +66123,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
+    assetId?: string | null
   }
 
   export type FootageUpdateWithoutStateInput = {
@@ -56486,6 +66133,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    asset?: AssetUpdateOneWithoutFootageNestedInput
     FootageVersions?: FootageVersionUpdateManyWithoutFootageNestedInput
   }
 
@@ -56496,6 +66144,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
     FootageVersions?: FootageVersionUncheckedUpdateManyWithoutFootageNestedInput
   }
 
@@ -56506,6 +66155,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FootageVersionCreateManyFootageInput = {
@@ -56555,7 +66205,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     approved?: boolean
     description?: string | null
-    status: string
+    assetId?: string | null
   }
 
   export type EditedUpdateWithoutStateInput = {
@@ -56565,7 +66215,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
+    asset?: AssetUpdateOneWithoutEditedNestedInput
     EditedVersions?: EditedVersionUpdateManyWithoutEditedNestedInput
   }
 
@@ -56576,7 +66226,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
     EditedVersions?: EditedVersionUncheckedUpdateManyWithoutEditedNestedInput
   }
 
@@ -56587,7 +66237,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approved?: BoolFieldUpdateOperationsInput | boolean
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
+    assetId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type EditedVersionCreateManyEditedInput = {

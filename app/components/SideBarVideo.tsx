@@ -56,9 +56,10 @@ const SideBarVideo = ({
 
     const path = usePathname();
 
-    const projectPath = path.split("/")[3];
-    const pathType = path.split("/")[4];
-    const categoryPath = path.split("/")[5];
+    const org = path.split("/")[3];
+    const projectPath = path.split("/")[5];
+    const pathType = path.split("/")[6];
+    const categoryPath = path.split("/")[7];
 
     const handleClick = (id: string) => {
         setClick(id);
@@ -134,7 +135,7 @@ const SideBarVideo = ({
                                     <span
                                         className="px-3 truncate flex-1 min-w-0 hover:cursor-pointer"
                                         onClick={() => handleClick(item.id)}>
-                                            <Link href={`/auth/project/${projectPath}/${pathType}/${item.id}`} className="w-full h-full flex items-center">
+                                            <Link href={`/auth/org/${org}/project/${projectPath}/${pathType}/${item.id}`} className="w-full h-full flex items-center">
                                                 {item.name}
                                             </Link>
                                     </span>

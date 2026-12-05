@@ -9,10 +9,11 @@ import {
   updateOrgLogo,
   inviteMember,
   changeMemberRole,
-  removeMember,
   revokeInvite,
   deleteOrganization,
+  checkOrgAccess,
 } from "@/action/organization";
+// removeMember ไม่ต้อง import ที่หน้านี้แล้ว: RemoveMemberDialog เรียกเองข้างใน MembersRoles
 import GeneralSettings, { OrganizationGeneral } from "../../settingComponent/generalSettings";
 import MembersRoles, { Member, PendingInvite, Role } from "../../settingComponent/membersRoles";
 import ProjectsPanel, { OrgProject } from "../../settingComponent/projectsPanel";
@@ -62,6 +63,18 @@ const Page = () => {
     };
   }, [organizationId]);
 
+  // ดึงข้อมูลใหม่โดยไม่แสดง "Loading settings…" ทับทั้งหน้า
+  // ใช้หลังเหตุการณ์ที่กระทบหลายส่วน เช่น ลบสมาชิก (รายชื่อสมาชิก + เจ้าของโปรเจกต์เปลี่ยน)
+  // หรือเมื่อ server ปฏิเสธการเปลี่ยนที่เราอัปเดตหน้าจอล่วงหน้าไปแล้ว
+  const refreshSettings = async () => {
+    try {
+      const result = await getOrganizationSettings(organizationId);
+      setData(result);
+    } catch {
+      // ดึงไม่สำเร็จก็คงข้อมูลเดิมไว้
+    }
+  };
+
   if (loading) {
     return <div className="text-sm text-[#9b958c] p-6">Loading settings…</div>;
   }
@@ -72,10 +85,10 @@ const Page = () => {
 
   return (
     <div className="flex flex-col gap-5 p-6 w-full mx-auto">
-      <div className="mb-10"> 
+      <div className="mb-10">
         <Navbar />
       </div>
-    
+
       <GeneralSettings
         organization={data.general}
         onSave={async (values) => {
@@ -98,28 +111,53 @@ const Page = () => {
         pendingInvites={data.pendingInvites}
         currentUserId={user?.id ?? ""}
         onInvite={async (email, role) => {
+          // inviteMember ใหม่อ่านผู้เชิญจาก session ฝั่ง server จึงไม่ต้องส่ง userId แล้ว
           const result = await inviteMember(organizationId, email, role as Role);
+
+          if (result.error) {
+            alert(result.error); // เช่น ไม่มีสิทธิ์เชิญ / มีคำเชิญค้างอยู่แล้ว / เป็นสมาชิกอยู่แล้ว
+            return;
+          }
+
           if (result.invite) {
             setData((prev) =>
               prev
-                ? { ...prev, pendingInvites: [...prev.pendingInvites, { id: result.invite!.id, email, role }] }
+                ? {
+                    ...prev,
+                    pendingInvites: [
+                      ...prev.pendingInvites,
+                      // ใช้อีเมลและ role ที่ server บันทึกจริง (อีเมลถูกแปลงเป็นตัวพิมพ์เล็กแล้ว)
+                      { id: result.invite.id, email: result.invite.email, role: result.invite.role },
+                    ],
+                  }
                 : prev
             );
           }
         }}
         onChangeRole={async (memberId, role) => {
+          // อัปเดตหน้าจอก่อน แล้วค่อยบันทึก
           setData((prev) =>
             prev
               ? { ...prev, members: prev.members.map((m) => (m.id === memberId ? { ...m, role } : m)) }
               : prev
           );
-          await changeMemberRole(memberId, role as Role);
+
+          const result = await changeMemberRole(memberId, role as Role);
+
+          // server ปฏิเสธ (เช่น แก้ role ของ OWNER) -> แจ้งและย้อนกลับเป็นค่าจริง
+          if (result.error) {
+            alert(result.error);
+            await refreshSettings();
+          }
         }}
-        onRemoveMember={async (memberId) => {
-          setData((prev) =>
-            prev ? { ...prev, members: prev.members.filter((m) => m.id !== memberId) } : prev
-          );
-          await removeMember(memberId);
+        // ลบสมาชิกเสร็จแล้ว (ผ่าน dialog) -> ดึงข้อมูลใหม่ เพราะทั้งรายชื่อสมาชิกและเจ้าของโปรเจกต์อาจเปลี่ยน
+        onMemberRemoved={async () => {
+          const stillMember = await checkOrgAccess(organizationId);
+          if (!stillMember) {
+            router.replace("/auth/organizations");
+            return;
+          }
+          await refreshSettings();
         }}
         onRevokeInvite={async (inviteId) => {
           setData((prev) =>

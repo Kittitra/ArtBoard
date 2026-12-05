@@ -31,8 +31,7 @@ const page = () => {
 
     const path = usePathname();
     
-    const projectPath = path.split("/")[3];
-    const MoviePath = path.split("/")[5];
+    const projectPath = path.split("/")[5];
     
     const handleCreateNewVideoCategory = () => {
 

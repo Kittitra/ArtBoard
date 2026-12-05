@@ -43,6 +43,7 @@ export const ProjectSchema = z.object({
     ownerId: z.string().min(1, {
         message: "owner ID is required"
     }),
+    description: z.string().optional(),
 });
 
 export const OrganizationSchema = z.object({
@@ -128,6 +129,9 @@ export const VideoSchema = z.object({
     }),
     categoryId: z.string().min(1, {
         message: "Category ID is required"
+    }),
+    projectId: z.string().min(1, {
+        message: "Project ID is required"
     }),
     status: z.string().min(1, {
         message: "status is required"

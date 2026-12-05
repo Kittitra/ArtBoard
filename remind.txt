@@ -3,3 +3,11 @@ fixcode fetch from assetId in design 31/10/69
 fix path in stroryboard
 
 design function 
+
+owner ควรถูกสร้างพร้อมตอนสร้าง project ไหม
+หน้า dialog ตอนดูรายละเอียดจดหมาย
+ซ่อนหน้า project ก่อนจะถูกเพิ่มเป็นสมาชิก
+
+ทำ redirect ตอนออกจาก org
+มีแจ้งเตือนตอนเอาคนออก org
+ออก org ไม่ได้ถ้ายังไม่ได้

@@ -15,7 +15,7 @@ export const artworkRoute = "/auth/artwork";
 
 export const profileRoute = "/auth/profile";
 
-export const DEFAULT_LOGIN_REDIRECT = "/auth/organization"
+export const DEFAULT_LOGIN_REDIRECT = "/"
 
 export const LoggedInRoute = [
     "/auth/",

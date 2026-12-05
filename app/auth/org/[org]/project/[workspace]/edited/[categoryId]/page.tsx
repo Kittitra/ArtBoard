@@ -4,6 +4,7 @@ import { createNewVideo, createNewVideoCategory } from '@/action/video';
 import SideBarVideo from '@/app/components/SideBarVideo';
 import Animation from '@/app/components/workspace/animation/Animation';
 import Edited from '@/app/components/workspace/edited/Edited';
+import { EditedVersionLite, UserLite } from '@/app/components/workspace/edited/types';
 import Footage from '@/app/components/workspace/footage/Footage';
 import { getUserById } from '@/data/user';
 import { useCurrentUser } from '@/hooks/use-current-user';
@@ -21,14 +22,25 @@ interface FootageState {
 }
 
 interface FootageProps {
-    id: string
-    title: string
-    content: any
-    description: string
-    ownerId: string
-    stateId: string
-    createAt: string
-    status: string
+    id: string;
+    title: string;
+    description: string | null;
+    approved: boolean;
+    stateId: string | null;     // Edited.stateId เป็น optional ใน schema
+    createdAt: Date | string;
+    updatedAt: Date | string;
+
+    // มาจาก Asset (null ได้สำหรับแถวเก่าที่ยังไม่ backfill)
+    asset: {
+        id: string;
+        status: string | null;
+        createdBy: UserLite;
+        assignedTo: UserLite | null;
+    } | null;
+
+    // เอาแค่ version ล่าสุด 1 อัน (orderBy versionNumber desc, take 1)
+    EditedVersions: EditedVersionLite[];
+    _count: { EditedVersions: number };
 }
 
 // interface Users {
@@ -59,8 +71,9 @@ const page = () => {
 
     const path = usePathname();
     
-    const projectPath = path.split("/")[3];
-    const MoviePath = path.split("/")[5];
+    const org = path.split("/")[3];
+    const projectPath = path.split("/")[5];
+    const MoviePath = path.split("/")[7];
     
     const handleCreateNewVideoCategory = () => {
 
@@ -162,7 +175,7 @@ const page = () => {
                 data={editedCategories}
                 loading={loading}
             />
-            {users && <Edited data={edited} moviePath={MoviePath} projectId={projectPath} user={users} />}
+            {users && <Edited data={edited} orgPath={org} moviePath={MoviePath} projectId={projectPath} user={users} />}
         </div>
     )
 }

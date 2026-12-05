@@ -62,7 +62,7 @@ const page = () => {
     const path = usePathname();
     
     const projectPath = path.split("/")[3];
-    const MoviePath = path.split("/")[5];
+    const MoviePath = path.split("/")[7];
     const VersionPath = path.split("/")[6];
 
 

@@ -15,13 +15,34 @@ export const createProject = async (values: z.infer<typeof ProjectSchema>) => {
     return { error: "invalid field!" };
   }
 
-  const { name, orgId, ownerId } = validateFields.data;
+  const { name, orgId, ownerId, description } = validateFields.data;
 
-  const newProject = await db.project.create({
-    data: { name, organizationId: orgId, ownerId },
-  });
+  try {
+    // ผู้สร้างต้องเป็นสมาชิกขององค์กรนี้ก่อน
+    const orgMember = await db.membership.findUnique({
+      where: { userId_organizationId: { userId: ownerId, organizationId: orgId } },
+      select: { id: true },
+    });
+    if (!orgMember) return { error: "You are not a member of this organization." };
 
-  return { success: "Create Project Success", project: newProject };
+    const project = await db.project.create({
+      data: {
+        name,
+        description,
+        ownerId: ownerId,
+        organization: { connect: { id: orgId } },
+
+        // nested create: สร้างโปรเจกต์กับแถว UserProject พร้อมกัน สำเร็จหรือล้มเหลวด้วยกัน
+        members: { create: { userId: ownerId, role: "OWNER" } },
+      },
+      include: { members: true },
+    });
+
+    return { success: "Project created.", project };
+  } catch (error) {
+    console.log(error);
+    return { error: "Failed to create project." };
+  }
 };
 
 export const getProjectByOrgId = async (orgId: string) => {
@@ -41,16 +62,28 @@ export const getProjectByOrgId = async (orgId: string) => {
 
 export const getProjectsWithAccess = async (orgId: string, userId: string) => {
   try {
+    // ต้องเป็นสมาชิกขององค์กรนี้ก่อน ถึงจะเห็นรายการโปรเจกต์ (กันคนนอกส่ง orgId มาดูรายชื่อ)
+    // TODO: userId ควรมาจาก session ฝั่ง server ไม่ใช่ค่าที่ client ส่งมา
+    const orgMember = await db.membership.findUnique({
+      where: { userId_organizationId: { userId, organizationId: orgId } },
+      select: { id: true },
+    });
+    if (!orgMember) return [];
+
     const projects = await db.project.findMany({
       where: { organizationId: orgId },
+      orderBy: { createdAt: "desc" },
       include: {
-        members: { where: { userId }, select: { role: true } },
+        // เอาเฉพาะแถวของผู้ใช้คนนี้ -> members มีได้ 0 หรือ 1 แถว
+        members: { where: { userId }, select: { role: true, userId: true } },
       },
     });
- 
+
     return projects.map(({ members, ...project }) => ({
       ...project,
-      isMember: members.length > 0,
+      // เป็นสมาชิกโปรเจกต์ หรือเป็นผู้สร้าง (ownerId) ถือว่าเข้าถึงได้
+      isMember: members.some((item) => item.userId === userId) || project.ownerId === userId,
+      role: members[0]?.role ?? null,
     }));
   } catch (error) {
     console.log(error);

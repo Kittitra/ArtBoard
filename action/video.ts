@@ -87,14 +87,17 @@ export const createNewVideo = async (values: z.infer<typeof VideoSchema>, type: 
         return {error: "invalid field!"};
     }
 
-    const { title, userId, categoryId, status, description } = validateFields.data;
+    const { title, categoryId, status, description, projectId, userId } = validateFields.data;
 
     if(type === "animation") {
 
         const existingCategory = await db.animation.findFirst({
             where: {
                 title,
-                stateId: categoryId
+                stateId: categoryId,
+                asset: {
+                    projectId
+                }
             }
         });
 
@@ -105,7 +108,10 @@ export const createNewVideo = async (values: z.infer<typeof VideoSchema>, type: 
         const existingCategory = await db.footage.findFirst({
             where: {
                 title,
-                stateId: categoryId
+                stateId: categoryId,
+                asset: {
+                    projectId
+                }
             }
         });
 
@@ -116,7 +122,10 @@ export const createNewVideo = async (values: z.infer<typeof VideoSchema>, type: 
         const existingCategory = await db.edited.findFirst({
             where: {
                 title,
-                stateId: categoryId
+                stateId: categoryId,
+                asset: {
+                    projectId
+                }
             }
         });
 
@@ -131,35 +140,83 @@ export const createNewVideo = async (values: z.infer<typeof VideoSchema>, type: 
         const newVideo = await db.animation.create({
             data: {
                 title,
-                stateId: categoryId,
-                ownerId: userId,
-                status,
-                description
-            }
+                // stateId: categoryId,
+                // ownerId: userId,
+                // status,
+                description,
+                state: {
+                    connect: {
+                        id: categoryId
+                    }
+                },
+                 asset: {
+                    create: {
+                        projectId,
+                        createdById: userId,
+                        type: "ANIMATION",
+                        title,
+                        status,            // status ย้ายมาอยู่ที่ Asset แล้ว
+                        // assignedToId: ..., // ใส่ได้ถ้ามอบหมายตอนสร้าง
+                    },
+                },
+            },
+            include: { asset: true },
         });
 
         return {success: "Create Animation Category Success", animation: newVideo};
     }else if(type === "footage") {
-        const newVideo = await db.footage.create({
-            data: {
-                title,
-                stateId: categoryId,
-                ownerId: userId,
-                status,
-                description
-            }
-        });
+            const newVideo = await db.footage.create({
+                 data: {
+                    title,
+                    // stateId: categoryId,
+                    // ownerId: userId,
+                    // status,
+                    description,
+                    state: {
+                        connect: {
+                            id: categoryId
+                        }
+                    },
+                    asset: {
+                        create: {
+                            projectId,
+                            createdById: userId,
+                            type: "FOOTAGE",
+                            title,
+                            status,            // status ย้ายมาอยู่ที่ Asset แล้ว
+                            // assignedToId: ..., // ใส่ได้ถ้ามอบหมายตอนสร้าง
+                        },
+                    },
+                },
+                include: { asset: true },
+            });
 
         return {success: "Create Footage Category Success", footage: newVideo};
     }else if(type === "edited"){
         const newVideo = await db.edited.create({
             data: {
                 title,
-                stateId: categoryId,
-                ownerId: userId,
-                status,
-                description
-            }
+                // stateId: categoryId,
+                // ownerId: userId,
+                // status,
+                description,
+                state: {
+                    connect: {
+                        id: categoryId
+                    }
+                },
+                 asset: {
+                    create: {
+                        projectId,
+                        createdById: userId,
+                        type: "EDITED",
+                        title,
+                        status,            // status ย้ายมาอยู่ที่ Asset แล้ว
+                        // assignedToId: ..., // ใส่ได้ถ้ามอบหมายตอนสร้าง
+                    },
+                },
+            },
+            include: { asset: true },
         });
 
         return {success: "Create Edited Category Success", edited: newVideo};

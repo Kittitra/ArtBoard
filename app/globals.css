@@ -247,3 +247,13 @@ div[data-type="parenthetical"]::after {
     @apply bg-background text-foreground;
   }
 }
+
+.gantt-no-scrollbar * {
+    scrollbar-width: none;            /* Firefox */
+    -ms-overflow-style: none;         /* Edge เก่า */
+}
+.gantt-no-scrollbar *::-webkit-scrollbar {
+    display: none;                    /* Chrome, Edge, Safari */
+}
+
+.gantt-no-scrollbar *::-webkit-scrollbar:horizontal { display: none; }

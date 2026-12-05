@@ -26,6 +26,7 @@ type ProjectWithAccess = Project & { isMember: boolean }
 
 const page = (props: Props) => {
     const [name, setName] = React.useState("");
+    const [description, setDescription] = React.useState<string | undefined>("");
     const [isPending, startTransition] = useTransition();
     const [error, setError] = React.useState<string | undefined>("");
     const [success, setSuccess] = React.useState<string | undefined>("");
@@ -63,7 +64,8 @@ const page = (props: Props) => {
             createProject({
                 name,
                 orgId: orgPath,
-                ownerId: user?.id || ""
+                ownerId: user?.id || "",
+                description,
             })
             .then((data) => {
                 const newProject = data?.project;
@@ -136,6 +138,16 @@ const page = (props: Props) => {
                         disabled={isPending}
                     />
 
+                    <DialogDescription>
+                        Enter the title of your description.
+                    </DialogDescription>
+                    <Input
+                        placeholder="Project Description"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        disabled={isPending}
+                    />
+
                     {error && (
                         <span className="text-red-500 text-sm mt-1 block">
                             {error}
@@ -147,6 +159,7 @@ const page = (props: Props) => {
                     </DialogHeader>
                 </DialogContent>
             </Dialog>
+
             {loading ?
 
                 <div className="w-full max-w-sm rounded-md border border-white p-4">
@@ -166,23 +179,25 @@ const page = (props: Props) => {
 
             :
                 <>
-                    {project.map((items) => (
-                        <div key={items.id} className='w-64 h-42 bg-white rounded-lg flex flex-col justify-start items-start p-5 relative'>
-                            <Link
-                                href={`/auth/org/${orgPath}/project/${items.id}/script`}
-                                onClick={(e) => guardAccess(e, items)}
-                            >
-                                <span className='text-black hover:cursor-pointer'>{items.name}</span>
-                            </Link>
-                            <span className='text-gray-500 text-sm mt-22'>Create date: {new Date(items.createdAt).toLocaleDateString()}</span>
-                            <Link
-                                href={`/auth/org/${orgPath}/project/projectsetting/${items.id}`}
-                                onClick={(e) => guardAccess(e, items)}
-                            >
-                                <span className='absolute bottom-2 right-2 hover:cursor-pointer'>⚙️</span>
-                            </Link>
-                        </div>
-                    ))}
+                    {project.map((items) => {
+                            return (
+                                <div key={items.id} className='w-64 h-42 bg-white rounded-lg flex flex-col justify-start items-start p-5 relative'>
+                                    <Link
+                                        href={`/auth/org/${orgPath}/project/${items.id}/script`}
+                                        onClick={(e) => guardAccess(e, items)}
+                                    >
+                                        <span className='text-black hover:cursor-pointer'>{items.name}</span>
+                                    </Link>
+                                    <span className='text-gray-500 text-sm mt-22'>Create date: {new Date(items.createdAt).toLocaleDateString()}</span>
+                                    <Link
+                                        href={`/auth/org/${orgPath}/project/projectsetting/${items.id}`}
+                                        onClick={(e) => guardAccess(e, items)}
+                                    >
+                                        <span className='absolute bottom-2 right-2 hover:cursor-pointer'>⚙️</span>
+                                    </Link>
+                                </div>
+                            )
+                    })}
                 </>
             }
         </div>
@@ -194,14 +209,14 @@ const page = (props: Props) => {
         >
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>ยังไม่ได้รับคำเชิญ</DialogTitle>
+                    <DialogTitle>You haven't received an invitation yet.</DialogTitle>
                     <DialogDescription>
-                        คุณยังไม่ได้รับคำเชิญให้เข้าร่วม project &ldquo;{blockedProjectName}&rdquo;
-                        กรุณาติดต่อเจ้าของ project เพื่อขอเข้าร่วม
+                        you don't have the permision to enter project &ldquo;{blockedProjectName}&rdquo;
+                        
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <Button onClick={() => setBlockedProjectName(null)}>ตกลง</Button>
+                    <Button onClick={() => setBlockedProjectName(null)}>OK</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

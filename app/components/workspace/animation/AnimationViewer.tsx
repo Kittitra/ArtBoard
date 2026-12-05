@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import MuxPlayer from "@mux/mux-player-react";
+import { usePathname } from "next/navigation";
 
 interface Comment {
   id: string;
@@ -43,8 +44,6 @@ const AnimationViewer = ({ versions: initialVersions, comments, moviePath, anima
   const selectedVersion = versions.find((v) => v.id === selectedVersionId && v.animationId === moviePath) ?? null;
 
   const version = versions.filter((v) => v.animationId === moviePath);
-
-  console.log("version:", version);
 
   // --- Add Version handlers ---
   const handleOpenForm = () => {
@@ -108,6 +107,11 @@ const AnimationViewer = ({ versions: initialVersions, comments, moviePath, anima
     }
     setVersions(initialVersions);
   }, [initialVersions]);
+
+  const path = usePathname()
+   const pathname = path.split("/")[7];
+
+  // console.log("path: ", moviePath, " ", pathname)
 
   return (
     <div className="flex flex-row flex-1 h-screen bg-[#2b2b2b] text-black p-10">

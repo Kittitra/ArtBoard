@@ -62,7 +62,7 @@ interface Version {
 
 interface Props {
     versions:  Version[]
-    updateVersionData: (data: Version[]) => void
+    updateVersionData: (data: Version[], parentId?: string | null) => void
     parentBoardId?: string
 }
 
@@ -176,6 +176,8 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
             setAudios(loadedState.audios);
             setDraws(loadedState.draws);
             setImages(loadedState.images);
+            syncedRef.current = JSON.stringify(loadedState);
+            loadedRef.current = false;
             push(loadedState); // ← สำคัญ
         }
     }, [versions[0]?.id]);
@@ -378,14 +380,27 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
             resize: "none" as const,
         };
     };
+
+    const buildContent = () => ({
+        notes, links, board, arrows, headerTexts, colorCards, documents,
+        sketches, videos, comments, audios, groups, draws, images,
+    });
+
+    const syncedRef = useRef<string | null>(null);   // content ที่ parent มีแล้ว (โหลดมา/บันทึกแล้ว)
+    const loadedRef = useRef(false);                 // state โหลดเสร็จและตรงกับที่โหลดมาแล้วหรือยัง
+    const latestContentRef = useRef<any>(null);      // content ล่าสุดที่ commit แล้ว
+    const latestPropsRef = useRef({ versions, updateVersionData, parentBoardId });
+    latestPropsRef.current = { versions, updateVersionData, parentBoardId };
+
+
     
         const handleSaveVersion = (versionId: string) => {
+            const content = buildContent();
             const updated = versions.map((v) =>
-                v.id === versionId
-                    ? { ...v, content: { notes, links, board, arrows, headerTexts, colorCards, documents, sketches, videos, comments, audios, groups, draws, images } } // ← อัปเดต content 
-                    : v
+                v.id === versionId ? { ...v, content } : v
             );
-            updateVersionData(updated); // ← ส่งกลับไปหา parent
+            syncedRef.current = JSON.stringify(content);
+            updateVersionData(updated, parentBoardId ?? null);
         };
     
       const createNote = (noteData: Omit<NoteItem, 'id'>) => {
@@ -892,14 +907,40 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
     useEffect(() => {
         if (!versions[0]?.id) return;
 
+        const content = buildContent();
+        const json = JSON.stringify(content);
+
+        // ยังไม่ตรงกับที่โหลดมา = state ยังโหลดไม่เสร็จ ห้ามบันทึกค่าเริ่มต้นทับ
+        if (!loadedRef.current) {
+            if (json !== syncedRef.current) return;
+            loadedRef.current = true;
+        }
+
+        latestContentRef.current = content;
+
         const timeout = setTimeout(() => {
-            handleSaveVersion(versions[0].id);
+            if (json !== syncedRef.current) handleSaveVersion(versions[0].id);
         }, 3000);
-        
+
         return () => clearTimeout(timeout);
+    }, [notes, links, board, arrows, headerTexts, colorCards, documents, sketches, videos, audios, comments, groups, draws, images]);
 
-    }, [notes, links, board, arrows, headerTexts, colorCards, documents, sketches, videos, audios, comments, groups, draws, images]);  // ← ครบ
+    // ตอน unmount (เช่น กดเข้า board) ถ้ามีของที่ยังไม่ได้บันทึก ให้บันทึกทันที
+    useEffect(() => {
+        return () => {
+            const { versions, updateVersionData, parentBoardId } = latestPropsRef.current;
+            const id = versions[0]?.id;
+            const content = latestContentRef.current;
+            if (!id || !loadedRef.current || !content) return;
+            if (JSON.stringify(content) === syncedRef.current) return;
 
+            updateVersionData(
+                versions.map((v) => (v.id === id ? { ...v, content } : v)),
+                parentBoardId ?? null
+            );
+        };
+    }, []);
+    
     const allItems = [...notes, ...links, ...board, ...headerTexts, ...colorCards, ...documents, ...sketches, ...videos, ...comments, ...audios, ...groups, ...draws, ...images];
 
     // แก้ onConnectHead ให้ track การลาก

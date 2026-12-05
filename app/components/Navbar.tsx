@@ -13,27 +13,26 @@ import React, { useEffect, useState } from 'react'
 import { FaUser } from 'react-icons/fa'
 import { IoSettingsOutline } from 'react-icons/io5'
 import { MdNotificationsNone } from 'react-icons/md'
+import NotificationBell from './NotificationBell';
+import { Input } from '@/components/ui/input';
 
 const Navbar = () => {
     const [title, setTitle] = useState<string>("");
-    const [secondTitle, setSecondTitle] = useState<string>("");
+    const [job, setJob] = useState<string>("");
     const [projectData, setProjectData] = useState<any>(null);
     const user = useCurrentUser();
     const pathname = usePathname();
+    const [openDialog, setOpenDialog] = useState(false)
+    
 
     const SignOut = () => {
         signOut();
     }
 
-    const projectId = pathname.split("/")[3];
-    const workId = pathname.split("/")[5];
-    const pathnameWork = pathname.split("/")[4];
-
-    const pathName = () => {
-        if(pathnameWork === "script"){
-            // console.log(projectData);
-        }
-    }
+    const org = pathname.split("/")[3];
+    const projectId = pathname.split("/")[5];
+    const settingProjectId = pathname.split("/")[6];
+    const workId = pathname.split("/")[7];
 
     useEffect(() => {
         const fetchProject = async () => {
@@ -48,8 +47,12 @@ const Navbar = () => {
         };
         // console.log("projectId: ", projectId);
         fetchProject();
-        pathName();
-    }, [projectId, workId, pathnameWork]);
+    }, [projectId, workId]);
+
+    const isOrgId = org !== undefined
+    const isProjectId = settingProjectId !== undefined
+
+    console.log(job)
         
   return (
     <nav className='w-full bg-white h-fit px-5 py-2 text-black absolute top-0 left-0 z-10 shadow-md'>
@@ -60,6 +63,12 @@ const Navbar = () => {
                     <div className='bg-gray-600 rounded-full w-6 h-6'></div>
                 </Link>
 
+                {isProjectId ?
+                    <Link href={`/auth/org/${org}/project/`}> / PROJECT</Link>
+                : 
+                    <div></div>
+                }
+
                 {/* <Link href={`/auth/project/${pathname.split("/")[3]}`}> */}
                     <span>{title}
 
@@ -69,9 +78,10 @@ const Navbar = () => {
             </div>
 
             <div className='flex flex-row gap-5'>
-                <MdNotificationsNone size={27} className='text-gray-600' />
 
-                <DropdownMenu>
+                <NotificationBell />
+
+                <DropdownMenu> 
                 <DropdownMenuTrigger>
                     <IoSettingsOutline size={27} className='text-gray-600' />
                 </DropdownMenuTrigger>
@@ -87,12 +97,13 @@ const Navbar = () => {
                                     <Dialog>
                                         <DialogTrigger className='hover:cursor-pointer'>Setting</DialogTrigger>
                                         <DialogContent>
-                                            <DialogHeader>
-                                            <DialogTitle>Are you absolutely sure?</DialogTitle>
+                                            <DialogHeader className='flex-col gap-5'>
+                                            <DialogTitle>Job position</DialogTitle>
                                             <DialogDescription>
-                                                This action cannot be undone. This will permanently delete your account
-                                                and remove your data from our servers.
+                                                <Input value={job} onChange={((e) => setJob(e.target.value))} />
                                             </DialogDescription>
+                                            <DialogTitle>123</DialogTitle>
+
                                             </DialogHeader>
                                         </DialogContent>
                                     </Dialog>

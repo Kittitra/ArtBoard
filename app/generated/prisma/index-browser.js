@@ -201,6 +201,7 @@ exports.Prisma.ProjectScalarFieldEnum = {
   name: 'name',
   description: 'description',
   ownerId: 'ownerId',
+  progress: 'progress',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -208,6 +209,7 @@ exports.Prisma.ProjectScalarFieldEnum = {
 exports.Prisma.UserProjectScalarFieldEnum = {
   userId: 'userId',
   projectId: 'projectId',
+  jobPositionId: 'jobPositionId',
   role: 'role',
   joinedAt: 'joinedAt'
 };
@@ -230,8 +232,52 @@ exports.Prisma.AssetScalarFieldEnum = {
   type: 'type',
   title: 'title',
   status: 'status',
+  startDate: 'startDate',
+  endDate: 'endDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TaskScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  kind: 'kind',
+  status: 'status',
+  priority: 'priority',
+  progress: 'progress',
+  progressMark: 'progressMark',
+  color: 'color',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  order: 'order',
+  projectId: 'projectId',
+  assetId: 'assetId',
+  parentId: 'parentId',
+  assigneeId: 'assigneeId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TaskDependencyScalarFieldEnum = {
+  id: 'id',
+  predecessorId: 'predecessorId',
+  successorId: 'successorId'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  link: 'link',
+  taskId: 'taskId',
+  inviteId: 'inviteId',
+  readAt: 'readAt',
+  createdAt: 'createdAt',
+  userId: 'userId',
+  actorId: 'actorId'
 };
 
 exports.Prisma.ScriptScalarFieldEnum = {
@@ -293,7 +339,8 @@ exports.Prisma.AnimationScalarFieldEnum = {
   updatedAt: 'updatedAt',
   approved: 'approved',
   description: 'description',
-  stateId: 'stateId'
+  stateId: 'stateId',
+  assetId: 'assetId'
 };
 
 exports.Prisma.AnimationVersionScalarFieldEnum = {
@@ -320,7 +367,8 @@ exports.Prisma.FootageScalarFieldEnum = {
   updatedAt: 'updatedAt',
   approved: 'approved',
   description: 'description',
-  stateId: 'stateId'
+  stateId: 'stateId',
+  assetId: 'assetId'
 };
 
 exports.Prisma.FootageVersionScalarFieldEnum = {
@@ -348,7 +396,7 @@ exports.Prisma.EditedScalarFieldEnum = {
   approved: 'approved',
   description: 'description',
   stateId: 'stateId',
-  status: 'status'
+  assetId: 'assetId'
 };
 
 exports.Prisma.EditedVersionScalarFieldEnum = {
@@ -478,6 +526,30 @@ exports.AssetType = exports.$Enums.AssetType = {
   DESIGN: 'DESIGN'
 };
 
+exports.TaskKind = exports.$Enums.TaskKind = {
+  TASK: 'TASK',
+  MILESTONE: 'MILESTONE'
+};
+
+exports.TaskStatus = exports.$Enums.TaskStatus = {
+  TODO: 'TODO',
+  IN_PROGRESS: 'IN_PROGRESS',
+  IN_REVIEW: 'IN_REVIEW',
+  DONE: 'DONE'
+};
+
+exports.TaskPriority = exports.$Enums.TaskPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+};
+
+exports.NotificationType = exports.$Enums.NotificationType = {
+  TASK_ASSIGNED: 'TASK_ASSIGNED',
+  ORG_INVITE: 'ORG_INVITE'
+};
+
 exports.ScriptStatus = exports.$Enums.ScriptStatus = {
   DRAFT: 'DRAFT',
   IN_REVIEW: 'IN_REVIEW',
@@ -517,6 +589,9 @@ exports.Prisma.ModelName = {
   JobPosition: 'JobPosition',
   UserJobPosition: 'UserJobPosition',
   Asset: 'Asset',
+  Task: 'Task',
+  TaskDependency: 'TaskDependency',
+  Notification: 'Notification',
   Script: 'Script',
   Scene: 'Scene',
   DesignCategory: 'DesignCategory',

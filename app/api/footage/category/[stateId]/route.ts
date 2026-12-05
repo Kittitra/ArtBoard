@@ -10,17 +10,27 @@ export async function GET(
     // console.log("Received stateId: ", stateId); // ✅ ตรวจสอบค่า stateId ที่ได้รับจาก URL
   try {
     const footage = await db.footage.findMany({
-        where: {
-            stateId
+       where: { stateId },
+        orderBy: { createdAt: 'desc' },
+        include: {
+            asset: {
+                select: {
+                    id: true,
+                    status: true,
+                    createdBy: { select: { id: true, name: true, image: true } },
+                    assignedTo: { select: { id: true, name: true, image: true } },
+                },
+            },
+            FootageVersions: {
+                orderBy: { versionNumber: 'desc' },
+                take: 1,
+                select: {
+                    id: true, versionNumber: true, label: true,
+                    thumbnailUrl: true, muxPlaybackId: true, createdAt: true,
+                },
+            },
+            _count: { select: { FootageVersions: true } },
         },
-        // include: {
-        //     animations: {
-        //             select: {
-        //             id: true,
-        //             name: true,
-        //         }
-        //     }
-        // }
     })
 
     if (!footage) {

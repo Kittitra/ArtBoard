@@ -119,11 +119,32 @@ export const moveSoundFolder = async (folderId: string, newParentId?: string) =>
 };
 
 // sound ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export const createSound = async ({ 
+const getFolderProjectId = async (folderId: string): Promise<string | null> => {
+  let currentId: string | null = folderId;
+
+  for (let depth = 0; currentId && depth < 50; depth++) {
+    const folder: {
+      projectId: string | null;
+      parentFolderId: string | null;
+    } | null = await db.soundFolder.findUnique({
+      where: { id: currentId },
+      select: { projectId: true, parentFolderId: true },
+    });
+
+    if (!folder) return null;
+    if (folder.projectId) return folder.projectId;
+
+    currentId = folder.parentFolderId;
+  }
+
+  return null;
+};
+
+export const createSound = async ({
   title,
   projectId,
   folderId,
-  ownerId,
+  ownerId, // ควรมาจาก session ฝั่ง server ไม่ใช่ค่าจาก client
 }: {
   title: string;
   projectId: string;
@@ -131,23 +152,40 @@ export const createSound = async ({
   ownerId: string;
 }) => {
   try {
-    // เช็คว่า folder ที่จะเก็บ sound นี้มีจริงและอยู่ project เดียวกัน
+    // เช็คว่า folder มีจริงและอยู่ project เดียวกัน
     if (folderId) {
-      const parent = await db.soundFolder.findUnique({ where: { id: folderId } }); // ✅ เช็คตาราง soundFolder
-      if (!parent || parent.projectId !== projectId) {
-        return { error: "Invalid folder." }; // ปรับข้อความให้ตรงบริบทด้วย (ไม่ใช่ "parent folder" เพราะ sound ไม่มีลูก)
+      const folderProjectId = await getFolderProjectId(folderId);
+      if (folderProjectId !== projectId) {
+        return { error: 'Invalid folder.' };
       }
     }
 
     const sound = await db.sound.create({
-      data: { title, projectId, folderId, ownerId },
+      data: {
+        title,
+
+        // folder กับ asset ต้องใช้ relation ทั้งคู่ (connect / create)
+        // เพราะ FK ทั้งสองอยู่ที่ Sound ผสมกับ folderId ตรงๆ ไม่ได้
+        ...(folderId && { folder: { connect: { id: folderId } } }),
+
+        asset: {
+          create: {
+            projectId,
+            createdById: ownerId,
+            type: 'SOUND',
+            title,
+            // status: 'in-progress', // ใส่ถ้า sound ต้องมีสถานะด้วย
+          },
+        },
+      },
+      include: { asset: true },
     });
 
-    return { sound, success: "Sound created." };
+    return { sound, success: 'Sound created.' };
   } catch {
-    return { error: "Failed to create sound." };
+    return { error: 'Failed to create sound.' };
   }
-}
+};
 
 export const getSoundByParent = async (
   projectId: string,

@@ -118,7 +118,11 @@ const Home = () => {
   };
 
   // console.log("org: ", org)
+  const memberships = org.flatMap((o) =>
+    o.members.filter((m) => m.userId === user?.id)
+  );
 
+  // console.log(memberships)
 
   return (
     <div className="relative w-full flex flex-col h-screen overflow-x-hidden ">
@@ -158,19 +162,25 @@ const Home = () => {
                     </Link>
                   </span>
 
-                  <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <HiOutlineDotsVertical className="cursor-pointer" />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                      <DropdownMenuGroup>
-                        <Link href={`/auth/org//${item.id}/orgsetting`}>
-                          <DropdownMenuItem>Edit</DropdownMenuItem>
-                        </Link>
-                        <DropdownMenuItem className="text-destructive ">Delete</DropdownMenuItem>
-                      </DropdownMenuGroup>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  
+                  {memberships[0].role === "OWNER" && (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger>
+                          <HiOutlineDotsVertical className="cursor-pointer" />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                          <DropdownMenuGroup>
+                            <Link href={`/auth/org//${item.id}/orgsetting`}>
+                              <DropdownMenuItem>Edit</DropdownMenuItem>
+                            </Link>
+                            <DropdownMenuItem className="text-destructive ">Delete</DropdownMenuItem>
+                          </DropdownMenuGroup>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                  )}
+                    
+
+                  
 
                 </CardTitle>
               </CardHeader>

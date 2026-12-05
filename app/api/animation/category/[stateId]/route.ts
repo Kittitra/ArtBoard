@@ -10,18 +10,28 @@ export async function GET(
     // console.log("Received projectId: ", projectId); // ✅ ตรวจสอบค่า projectId ที่ได้รับจาก URL
   try {
     const animation = await db.animation.findMany({
-        where: {
-            stateId
+        where: { stateId },
+        orderBy: { createdAt: 'desc' },
+        include: {
+            asset: {
+                select: {
+                    id: true,
+                    status: true,
+                    createdBy: { select: { id: true, name: true, image: true } },
+                    assignedTo: { select: { id: true, name: true, image: true } },
+                },
+            },
+            AnimationVersions: {
+                orderBy: { versionNumber: 'desc' },
+                take: 1,
+                select: {
+                    id: true, versionNumber: true, label: true,
+                    thumbnailUrl: true, muxPlaybackId: true, createdAt: true,
+                },
+            },
+            _count: { select: { AnimationVersions: true } },
         },
-        // include: {
-        //     animations: {
-        //             select: {
-        //             id: true,
-        //             name: true,
-        //         }
-        //     }
-        // }
-    })
+    });
 
     if (!animation) {
       return Response.json({ error: "Animation not found" }, { status: 404 });

@@ -30,7 +30,10 @@ model User {
   userJobPosition    UserJobPosition[]
   createdAssets  Asset[] @relation("AssetCreatedBy")
   assignedAssets Asset[] @relation("AssetAssignedTo")
-  // tasks               Task[]
+  assignedTasks Task[] @relation("TaskAssignee")
+  createdTasks  Task[] @relation("TaskCreatedBy")
+  notifications     Notification[] @relation("NotificationRecipient")
+  sentNotifications Notification[] @relation("NotificationActor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -140,7 +143,7 @@ model Project {
   name           String
   description    String?
   ownerId         String
-
+  progress        Int @default(0)
   organization   Organization @relation(fields: [organizationId],references: [id])
 
   members UserProject[]
@@ -149,7 +152,7 @@ model Project {
   animationState   AnimationState[]
   footageState    FootageState[]
   editedState     EditedState[]
-  // tasks          Task[]
+  tasks Task[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -159,8 +162,10 @@ model UserProject {
   userId    String
   projectId String
 
-  role ProjectRole
+  jobPositionId String?
+  jobPosition   JobPosition? @relation(fields: [jobPositionId], references: [id], onDelete: SetNull)
 
+  role ProjectRole
   user    User    @relation(fields: [userId], references: [id])
   project Project @relation(fields: [projectId], references: [id])
 
@@ -181,9 +186,10 @@ enum ProjectRole {
 ///jobs-----------------------------------------------------------------------------------------------------------------------------------
 model JobPosition {
   id   String @id @default(cuid())
-  name String
+  name String @unique
 
   members UserJobPosition[]
+  userproject UserProject[]
 }
 
 model UserJobPosition {
@@ -228,6 +234,8 @@ model Asset {
   type        AssetType
   title       String?
   status      String?
+  startDate DateTime?
+  endDate   DateTime?
 
   project Project @relation(  fields: [projectId],  references: [id],  onDelete: Cascade)
 
@@ -239,14 +247,16 @@ model Asset {
   updatedAt   DateTime   @updatedAt
 
   script      Script?
-  // animation   Animation?
-  // footage     Footage?
-  // edited      Edited?
+  animation   Animation?
+  footage     Footage?
+  edited      Edited?
   sound       Sound?
   storyboard  Storyboard?
   designCategory DesignCategory?
 
-  @@index([projectId, type])
+  tasks Task[]
+
+  @@index([projectId, type, startDate])
 }
 
 enum AssetType {
@@ -257,6 +267,113 @@ enum AssetType {
   SOUND
   STORYBOARD
   DESIGN
+}
+//Task / Timeline-----------------------------------------------------------------------------------------------------------------------------------
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  IN_REVIEW
+  DONE
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TaskKind {
+  TASK        // งานที่มีช่วงเวลา (แท่งบน timeline)
+  MILESTONE   // เหตุการณ์สำคัญ เช่น วันส่งงาน วันถ่ายจริง
+}
+
+model Task {
+  id          String        @id @default(uuid())
+  title       String
+  description String?       @db.Text
+  kind        TaskKind      @default(TASK)
+  status      TaskStatus    @default(TODO)
+  priority    TaskPriority?
+  progress    Int           @default(0)   // 0-100 ความคืบหน้าของงานนี้เอง
+  progressMark Int?                       // ตำแหน่ง milestone บนแถบความคืบหน้ารวมของโปรเจกต์ 0-100 (ใช้กับ MILESTONE)
+  color       String?                      // ถ้าอยากกำหนดสีแท่งเอง
+
+  startDate   DateTime
+  endDate     DateTime
+  order       Float         @default(0)   // fractional index สำหรับเรียงลำดับ (เหมือน Shot.order)
+
+  projectId   String
+  project     Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  // ผูกกับ asset หรือไม่ผูกก็ได้ (null = งานอิสระ)
+  assetId     String?
+  asset       Asset?        @relation(fields: [assetId], references: [id], onDelete: SetNull)
+
+  // งานย่อย (ใช้จัดกลุ่มบน timeline ได้)
+  parentId    String?
+  parent      Task?         @relation("TaskTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children    Task[]        @relation("TaskTree")
+
+  assigneeId  String?
+  assignee    User?         @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  createdById String
+  createdBy   User          @relation("TaskCreatedBy", fields: [createdById], references: [id])
+
+  // ลำดับก่อนหลัง (เส้นเชื่อมบน Gantt)
+  dependsOn   TaskDependency[] @relation("DependencySuccessor")   // งานที่ต้องเสร็จก่อนงานนี้
+  blocks      TaskDependency[] @relation("DependencyPredecessor") // งานที่ต้องรองานนี้
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([projectId, startDate])
+  @@index([assetId])
+  @@index([assigneeId])
+  @@index([parentId])
+}
+
+model TaskDependency {
+  id            String @id @default(uuid())
+  predecessorId String
+  successorId   String
+
+  predecessor   Task   @relation("DependencyPredecessor", fields: [predecessorId], references: [id], onDelete: Cascade)
+  successor     Task   @relation("DependencySuccessor", fields: [successorId], references: [id], onDelete: Cascade)
+
+  @@unique([predecessorId, successorId])
+}
+
+
+//Notification-----------------------------------------------------------------------------------------------------------------------------------
+enum NotificationType {
+  TASK_ASSIGNED
+  ORG_INVITE
+  // เพิ่มชนิดอื่นได้ภายหลัง เช่น ASSET_ASSIGNED, TASK_DUE_SOON, COMMENT_MENTION
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  type      NotificationType
+
+  title     String                    // ข้อความหลัก เช่น "Tim assigned you a task"
+  body      String?                   // รายละเอียด เช่น "ถ่ายทำฉากที่ 3 · ชื่อโปรเจกต์"
+  link      String?                   // URL ที่จะพาไปเมื่อคลิก
+  taskId    String?                   // เก็บไว้เผื่อทำ deep link / ลบแจ้งเตือนเมื่องานถูกลบ
+  inviteId  String?                   // ใช้กับ ORG_INVITE: id ของ Invite ที่จะตอบรับ/ปฏิเสธ (ไม่ผูก relation เพราะ Invite ถูกลบเมื่อตอบแล้ว)
+
+  readAt    DateTime?                 // null = ยังไม่อ่าน
+  createdAt DateTime         @default(now())
+
+  userId    String                    // ผู้รับ
+  user      User             @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+
+  actorId   String?                   // ผู้ที่ทำให้เกิดการแจ้งเตือน (เช่นคนที่มอบหมายงาน)
+  actor     User?            @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([userId, readAt, createdAt])
+  @@index([inviteId])
 }
 
 //script-----------------------------------------------------------------------------------------------------------------------------------
@@ -322,7 +439,7 @@ model DesignSubClass {
   updatedAt   DateTime @updatedAt
 
   categoryId String?
-  category DesignCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  category DesignCategory? @relation(fields: [categoryId], references: [id], onDelete: Cascade) //setNull
   versions    DesignSubClassVersion[]
 }
 
@@ -334,7 +451,7 @@ model DesignSubClassVersion {
   updatedAt   DateTime @updatedAt
 
   DesignSubClassId String?
-  DesignSubClass DesignSubClass? @relation(fields: [DesignSubClassId], references: [id], onDelete: SetNull)
+  DesignSubClass DesignSubClass? @relation(fields: [DesignSubClassId], references: [id], onDelete: Cascade) //setNull
 }
 
 //Animation-----------------------------------------------------------------------------------------------------------------------------------
@@ -358,8 +475,12 @@ model Animation {
   approved    Boolean @default(false)
   description String?
 
-  stateId String?
-  state AnimationState? @relation(fields: [stateId], references: [id], onDelete: SetNull)
+  stateId String
+  state AnimationState @relation(fields: [stateId], references: [id], onDelete: Cascade)
+
+  assetId   String?  @unique
+  asset     Asset?   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
   AnimationVersions AnimationVersion[]
 }
 
@@ -398,7 +519,11 @@ model Footage {
 
   stateId String?
 
-  state FootageState? @relation(fields: [stateId], references: [id], onDelete: SetNull)
+  state FootageState? @relation(fields: [stateId], references: [id], onDelete: Cascade)
+
+  assetId   String?  @unique
+  asset     Asset?   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
   FootageVersions FootageVersion[]
 }
 
@@ -415,7 +540,7 @@ model FootageVersion {
   footage Footage @relation(fields: [footageId], references: [id], onDelete: Cascade)
 }
 
-//Footage-----------------------------------------------------------------------------------------------------------------------------------
+//Edited-----------------------------------------------------------------------------------------------------------------------------------
 model EditedState {
   id          String  @id @default(uuid())
   name       String
@@ -435,10 +560,14 @@ model Edited {
   approved    Boolean @default(false)
   description String?
 
-  stateId String?
-  status  String
 
-  state EditedState? @relation(fields: [stateId], references: [id], onDelete: SetNull)
+  stateId String?
+
+  state EditedState? @relation(fields: [stateId], references: [id], onDelete: Cascade)
+
+  assetId   String?  @unique
+  asset     Asset?   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
   EditedVersions EditedVersion[]
 }
 

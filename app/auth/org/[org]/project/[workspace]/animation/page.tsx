@@ -30,15 +30,14 @@ const page = () => {
 
     const path = usePathname();
     
-    const projectPath = path.split("/")[3];
-    const MoviePath = path.split("/")[5];
+    const projectPath = path.split("/")[5];
     
     const handleCreateNewVideoCategory = () => {
 
         if(!newCategoryName.trim()){
             setError("Category name is required");
             return;
-            }
+        }
 
             if(!user?.id) return;
 
@@ -93,7 +92,6 @@ const page = () => {
             setLoading(false);
         })
     }, [projectPath]);
-
 
     return (
         <div className='flex flex-row w-full min-h-screen bg-custom !p-0'>
