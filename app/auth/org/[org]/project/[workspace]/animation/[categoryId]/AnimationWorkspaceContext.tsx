@@ -17,6 +17,7 @@ export interface AnimationProps {
     stateId: string;
     createdAt: Date | string;
     updatedAt: Date | string;
+    assetId: string
 
     // มาจาก Asset (null ได้สำหรับแถวเก่าที่ยังไม่ backfill)
     asset: {

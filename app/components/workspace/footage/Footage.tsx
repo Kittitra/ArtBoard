@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { User } from '@/app/generated/prisma';
 import { createNewVideo } from '@/action/video';
 import FootageCard from './FootageCard';
-import { FootageItem, UserLite } from './types';
+import { FootageItem } from './types';
 
 interface Props {
     data: FootageItem[];
@@ -15,8 +15,7 @@ interface Props {
     projectId: string;
     orgPath: string;
     user: User;
-    members?: UserLite[];    // สมาชิกโปรเจกต์ สำหรับ assign
-    canManage?: boolean;     // approve / status / assign (ผูกกับ ProjectRole)
+    canManage?: boolean;     // approve (ผูกกับ ProjectRole)
 }
 
 const Footage = ({
@@ -25,7 +24,6 @@ const Footage = ({
     projectId,
     orgPath,
     user,
-    members = [],
     canManage = true,
 }: Props) => {
     const [step, setStep] = useState<'idle' | 'form'>('idle');
@@ -138,9 +136,9 @@ const Footage = ({
                 <FootageCard
                     key={item.id}
                     item={item}
-                    members={members}
                     canManage={canManage}
                     href={`/auth/org/${orgPath}/project/${projectId}/footages/${moviePath}/${item.id}`}
+                    calendarLink={`/auth/org/${orgPath}/project/projectsetting/${projectId}/calendar`}
                 />
             ))}
 

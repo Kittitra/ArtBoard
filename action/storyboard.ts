@@ -6,6 +6,7 @@ import  db  from "@/lib/db";
 import Mux from "@mux/mux-node";
 import { revalidatePath } from "next/cache";
 import { v2 as cloudinary } from "cloudinary"
+import { auth } from "@/auth";
 
 // import type { ShotType, CameraMovement } from "@prisma/client";
 
@@ -22,7 +23,7 @@ export const getStoryboardByProjectId = async (projectId: string) => {
 };
 
 export const createNewStoryboard = async ({
-  title,
+  title: rawTitle,
   projectId,
   ownerId,
 }: {
@@ -30,6 +31,9 @@ export const createNewStoryboard = async ({
   projectId: string;
   ownerId: string;
 }) => {
+  const title = (rawTitle ?? "").trim();
+  if (!title) return { error: "Storyboard title is required." };
+
   // เช็คชื่อซ้ำภายใน project เดียวกัน (ผ่าน asset เพราะ Storyboard ไม่มี projectId)
   const existingStoryboard = await db.storyboard.findFirst({
     where: { title, asset: { projectId } },
@@ -240,6 +244,130 @@ function uploadBufferToCloudinary(buffer: Buffer): Promise<{ secure_url: string 
     );
     stream.end(buffer);
   });
+}
+
+// ---------------------------------------------------------------------------
+// IMPORT PDF (1 หน้า = 1 shot)
+//   1) หน้าจอแปลงแต่ละหน้าเป็นรูป แล้วอัปโหลดตรงไป Cloudinary ด้วยลายเซ็นจาก getStoryboardUploadSignature
+//      (ไม่ส่งรูปผ่าน server action เพราะ body จำกัดที่ 1 MB)
+//   2) อัปโหลดครบแล้วจึงเรียก createStoryboardFromPdf สร้าง storyboard พร้อม shot ทั้งหมดในครั้งเดียว
+// ---------------------------------------------------------------------------
+
+const MAX_IMPORT_PAGES = 100; // ให้ตรงกับ MAX_PDF_PAGES ใน lib/import-storyboard-pdf.ts
+
+const importFolder = (projectId: string) => `storyboard-frames/${projectId}`;
+
+// ผู้ใช้จาก session + เข้าถึงโปรเจกต์นี้ได้ไหม (กติกาเดียวกับ action/comment.ts)
+const requireProjectAccess = async (projectId: string) => {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return { ok: false, error: "Please sign in again." } as const;
+
+  const project = await db.project.findUnique({
+    where: { id: projectId },
+    select: { organizationId: true },
+  });
+  if (!project) return { ok: false, error: "Project not found." } as const;
+
+  const [projectMember, orgMember] = await Promise.all([
+    db.userProject.findUnique({
+      where: { userId_projectId: { userId, projectId } },
+      select: { userId: true },
+    }),
+    db.membership.findUnique({
+      where: { userId_organizationId: { userId, organizationId: project.organizationId } },
+      select: { role: true },
+    }),
+  ]);
+
+  const allowed =
+    projectMember !== null || orgMember?.role === "OWNER" || orgMember?.role === "ADMIN";
+  if (!allowed) return { ok: false, error: "You don't have permission to import into this project." } as const;
+
+  return { ok: true, userId } as const;
+};
+
+export async function getStoryboardUploadSignature(projectId: string) {
+  const access = await requireProjectAccess(projectId);
+  if (!access.ok) return { error: access.error };
+
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  if (!cloudName || !apiKey || !apiSecret) return { error: "Image upload is not configured." };
+
+  const folder = importFolder(projectId);
+  const timestamp = Math.round(Date.now() / 1000);
+  const signature = cloudinary.utils.api_sign_request(
+    { allowed_formats: "jpg", folder, timestamp },
+    apiSecret
+  );
+
+  return { cloudName, apiKey, timestamp, signature, folder, allowedFormats: "jpg" };
+}
+
+export async function createStoryboardFromPdf(input: {
+  title: string;
+  projectId: string;
+  imageUrls: string[]; // เรียงตามหน้า PDF
+}) {
+  const title = (input.title ?? "").trim();
+  if (!title) return { error: "Storyboard title is required." };
+
+  const { projectId, imageUrls } = input;
+  if (!Array.isArray(imageUrls) || imageUrls.length === 0) return { error: "The PDF has no pages." };
+  if (imageUrls.length > MAX_IMPORT_PAGES) {
+    return { error: `You can import up to ${MAX_IMPORT_PAGES} pages.` };
+  }
+
+  const access = await requireProjectAccess(projectId);
+  if (!access.ok) return { error: access.error };
+
+  // รับเฉพาะรูปที่อัปโหลดเข้าโฟลเดอร์ของโปรเจกต์นี้บน Cloudinary ของเรา
+  const urlPrefix = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload/`;
+  const valid = imageUrls.every(
+    (url) =>
+      typeof url === "string" &&
+      url.startsWith(urlPrefix) &&
+      url.includes(`/${importFolder(projectId)}/`)
+  );
+  if (!valid) return { error: "Invalid image." };
+
+  try {
+    const existing = await db.storyboard.findFirst({
+      where: { title, asset: { projectId } },
+      select: { id: true },
+    });
+    if (existing) return { error: "Storyboard name already exists." };
+
+    const asset = await db.asset.create({
+      data: {
+        projectId,
+        createdById: access.userId,
+        type: "STORYBOARD",
+        title,
+        storyboard: {
+          create: {
+            title,
+            shots: {
+              create: imageUrls.map((imageAssetId, i) => ({
+                order: (i + 1) * ORDER_STEP,
+                shotType: "WIDE" as const,
+                cameraMovement: "STATIC" as const,
+                frame: { create: { imageAssetId } },
+              })),
+            },
+          },
+        },
+      },
+      include: { storyboard: true },
+    });
+
+    return { newStoryboard: asset.storyboard, success: "Storyboard imported successfully." };
+  } catch (err) {
+    console.error("createStoryboardFromPdf error:", err);
+    return { error: "Failed to import storyboard." };
+  }
 }
 
 // เรียกจาก client: ส่ง FormData ที่มี field "file"

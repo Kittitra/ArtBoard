@@ -3,9 +3,10 @@ import { NextRequest } from "next/server";
 
 export async function GET(
   req: NextRequest,
-  context: { params: Promise<{ editedId: string }> }
+  context: { params: Promise<{ versionId: string }> }
 ) {
-  const { editedId } = await context.params;
+  // โฟลเดอร์ชื่อ [versionId] แต่ค่าที่ส่งมาคือ id ของ edited
+  const { versionId: editedId } = await context.params;
     // console.log("context: ", context);
     // console.log("Received projectId: ", projectId); // ✅ ตรวจสอบค่า projectId ที่ได้รับจาก URL
   try {

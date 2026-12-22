@@ -257,17 +257,17 @@ export async function deleteOrganization(organizationId: string) {
 const requireOrgAdmin = async (organizationId: string) => {
   const session = await auth();
   const actorId = session?.user?.id;
-  if (!actorId) return { error: "Please sign in again." } as const;
+  if (!actorId) return { ok: false, error: "Please sign in again." } as const;
 
   const membership = await db.membership.findUnique({
     where: { userId_organizationId: { userId: actorId, organizationId } },
     select: { role: true },
   });
   if (!membership || (membership.role !== "OWNER" && membership.role !== "ADMIN")) {
-    return { error: "You don't have permission to do this." } as const;
+    return { ok: false, error: "You don't have permission to do this." } as const;
   }
 
-  return { actorId } as const;
+  return { ok: true, actorId } as const;
 };
 
 // เงื่อนไข "เป็นเจ้าของโปรเจกต์ใน organization นี้"
@@ -290,7 +290,7 @@ export async function getOwnedProjectsForMember(
   if (!membership) return { error: "Member not found." };
 
   const guard = await requireOrgAdmin(membership.organizationId);
-  if ("error" in guard) return { error: guard.error || ""};
+  if (!guard.ok) return { error: guard.error };
 
   const projects = await db.project.findMany({
     where: ownedProjectsWhere(membership.userId, membership.organizationId),
@@ -320,7 +320,7 @@ export async function transferProjectOwnership(
   if (!project) return { error: "Project not found." };
 
   const guard = await requireOrgAdmin(project.organizationId);
-  if ("error" in guard) return { error: guard.error || "" };
+  if (!guard.ok) return { error: guard.error };
 
   const isCurrentOwner = project.ownerId === fromUserId || project.members.length > 0;
   if (!isCurrentOwner) return { error: "This person no longer owns the project." };
@@ -364,7 +364,7 @@ export async function removeMember(
   if (!membership) return { error: "Member not found." };
 
   const guard = await requireOrgAdmin(membership.organizationId);
-  if ("error" in guard) return { error: guard.error || "" };
+  if (!guard.ok) return { error: guard.error };
 
   if (membership.role === "OWNER") {
     return { error: "The organization owner can't be removed." };

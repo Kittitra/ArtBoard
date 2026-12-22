@@ -40,11 +40,11 @@ export default function FootageVersionPage() {
     return (
         <FootageViewer
             versions={versions}
-            comments={[]}
             moviePath={footageId}
             user={user}
             animationTitle={footage.title} // ชื่อ prop เดิมของ FootageViewer
             loading={loading}
+            assetId={footage.assetId}
         />
     );
 }

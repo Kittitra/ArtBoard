@@ -1,26 +1,13 @@
 "use server";
 
 // วางที่ action/jobPosition.ts
-// ต้องมี field นี้ใน UserProject ก่อน (ตาม back-relation `userproject UserProject[]` ที่คุณเพิ่มใน JobPosition แล้ว):
-//
-//   model UserProject {
-//     ...
-//     jobPositionId String?
-//     jobPosition   JobPosition? @relation(fields: [jobPositionId], references: [id], onDelete: SetNull)
-//   }
-//
-// และ JobPosition ต้องมี field สำหรับตำแหน่งมาตรฐาน (name ต้อง @unique เพื่อให้เติมซ้ำได้อย่างปลอดภัย):
-//
-//   model JobPosition {
-//     id         String  @id @default(cuid())
-//     name       String  @unique
-//     department String?
-//     isDefault  Boolean @default(false)
-//     ...
-//   }
+// ตำแหน่งงานมี 2 ชนิด:
+//   - ตำแหน่งมาตรฐานของระบบ  (organizationId = null, isDefault = true)  ทุก organization เห็น
+//   - ตำแหน่งที่ organization สร้างเอง (organizationId = id ขององค์กร)  เห็นเฉพาะในองค์กรนั้น
 
 import db from "@/lib/db";
-import { DEFAULT_JOB_POSITIONS } from "@/lib/default-job-positions";
+import { DEFAULT_JOB_POSITIONS } from "@/lib/defaultJobPositions";
+import type { JobPositionOption, PersonnelData } from "@/lib/job-position-types";
 import { auth } from "@/auth"; // ปรับให้ตรงกับระบบ auth ของคุณ (ตัวอย่างนี้เดาตาม next-auth v5)
 
 type ActionResult = { success?: string; error?: string };
@@ -30,7 +17,12 @@ const MANAGER_PROJECT_ROLES = ["OWNER", "PRODUCER", "DIRECTOR"];
 
 // ---------- helper (ไม่ export: ฟังก์ชันที่ export จากไฟล์ "use server" จะกลายเป็น endpoint) ----------
 
-// เติมตำแหน่งมาตรฐานลงฐานข้อมูล (ไม่ซ้ำ: ตัวที่มีอยู่แล้วจะถูกข้าม) ทำครั้งเดียวต่อหนึ่ง process
+// เงื่อนไข "ตำแหน่งที่ organization นี้มองเห็น" = ของระบบ + ของ organization นี้เอง
+const visibleTo = (organizationId: string) => ({
+  OR: [{ organizationId: null }, { organizationId }],
+});
+
+// เติมตำแหน่งมาตรฐานลงฐานข้อมูล ทำครั้งเดียวต่อหนึ่ง process
 // เพิ่มชื่อใน DEFAULT_JOB_POSITIONS แล้ว deploy ใหม่ ตำแหน่งใหม่จะโผล่เองโดยไม่ต้อง migrate/seed
 let defaultsEnsured = false;
 
@@ -38,11 +30,28 @@ const ensureDefaultJobPositions = async () => {
   if (defaultsEnsured) return;
 
   const rows = DEFAULT_JOB_POSITIONS.flatMap((group) =>
-    group.names.map((name) => ({ name, department: group.department, isDefault: true })),
+    group.names.map((name) => ({
+      name,
+      department: group.department,
+      isDefault: true,
+      organizationId: null,
+    })),
   );
 
   try {
-    await db.jobPosition.createMany({ data: rows, skipDuplicates: true });
+    // @@unique([organizationId, name]) กันชื่อซ้ำของตำแหน่งระบบไม่ได้ (null สองค่าไม่ถือว่าเท่ากัน)
+    // จึงดึงที่มีอยู่แล้วมาเทียบเอง แล้วเติมเฉพาะที่ขาด
+    // (แนะนำให้เพิ่ม partial unique index ใน migration ด้วย ดู schema-jobposition.prisma)
+    const existing = await db.jobPosition.findMany({
+      where: { organizationId: null, name: { in: rows.map((r) => r.name) } },
+      select: { name: true },
+    });
+    const have = new Set(existing.map((e) => e.name));
+    const missing = rows.filter((r) => !have.has(r.name));
+
+    if (missing.length > 0) {
+      await db.jobPosition.createMany({ data: missing, skipDuplicates: true });
+    }
     defaultsEnsured = true;
   } catch {
     // เติมไม่สำเร็จก็ไม่ให้หน้าพัง ลองใหม่ในคำขอถัดไป
@@ -80,11 +89,13 @@ const getProjectAccess = async (projectId: string) => {
     orgMember?.role === "OWNER" ||
     orgMember?.role === "ADMIN";
 
-  return { ok: true, userId, canManage } as const;
+  return { ok: true, userId, canManage, organizationId: project.organizationId } as const;
 };
 
 // ---------- ข้อมูลที่หน้า settings ใช้ ----------
-export async function getProjectPersonnel(projectId: string) {
+export async function getProjectPersonnel(
+  projectId: string,
+): Promise<PersonnelData | { error: string }> {
   const access = await getProjectAccess(projectId);
   if (!access.ok) return { error: access.error };
 
@@ -101,17 +112,20 @@ export async function getProjectPersonnel(projectId: string) {
       },
       orderBy: { joinedAt: "asc" },
     }),
+    // เฉพาะตำแหน่งของระบบ + ของ organization นี้ (ของ organization อื่นไม่เห็น)
     db.jobPosition.findMany({
-      select: { id: true, name: true, department: true, isDefault: true },
+      where: visibleTo(access.organizationId),
+      select: { id: true, name: true, department: true, isDefault: true, organizationId: true },
     }),
   ]);
 
-  // ตำแหน่งมาตรฐานก่อน เรียงตามลำดับกลุ่มใน DEFAULT_JOB_POSITIONS แล้วตามชื่อ ตำแหน่งที่สร้างเองไว้ท้ายสุด
+  // เรียงตามลำดับกลุ่มใน DEFAULT_JOB_POSITIONS (ตำแหน่งที่ไม่มีกลุ่มไว้ท้ายสุด)
+  // ในกลุ่มเดียวกัน ตำแหน่งมาตรฐานก่อน แล้วตามชื่อ
   const departmentOrder = new Map(DEFAULT_JOB_POSITIONS.map((g, i): [string, number] => [g.department, i]));
   positions.sort(
     (a, b) =>
-      Number(b.isDefault) - Number(a.isDefault) ||
       (departmentOrder.get(a.department ?? "") ?? 99) - (departmentOrder.get(b.department ?? "") ?? 99) ||
+      Number(b.isDefault) - Number(a.isDefault) ||
       a.name.localeCompare(b.name),
   );
 
@@ -140,10 +154,11 @@ export async function setMemberJobPosition(
   if (!access.canManage) return { error: "You don't have permission to change job positions." };
 
   try {
-    // ต้องมีตำแหน่งนี้จริง
+    // ตำแหน่งต้องเป็นของระบบ หรือของ organization เดียวกับโปรเจกต์นี้เท่านั้น
+    // (กันการเอา id ของตำแหน่งขององค์กรอื่นมาตั้งให้คนในโปรเจกต์ตัวเอง)
     if (jobPositionId) {
-      const position = await db.jobPosition.findUnique({
-        where: { id: jobPositionId },
+      const position = await db.jobPosition.findFirst({
+        where: { id: jobPositionId, ...visibleTo(access.organizationId) },
         select: { id: true },
       });
       if (!position) return { error: "Job position not found." };
@@ -161,12 +176,12 @@ export async function setMemberJobPosition(
   }
 }
 
-// ---------- สร้างตำแหน่งงานใหม่ ----------
-// ตาราง JobPosition ในตอนนี้เป็นของส่วนกลาง ตำแหน่งที่สร้างจะเห็นในทุกโปรเจกต์/องค์กร
+// ---------- สร้างตำแหน่งงานใหม่ (เป็นของ organization ของโปรเจกต์นี้) ----------
 export async function createJobPosition(
   projectId: string,
   rawName: string,
-): Promise<{ position: { id: string; name: string } } | { error: string }> {
+  department: string | null = null, // กลุ่มของตำแหน่งใหม่ (ไม่เลือก = null แสดงในกลุ่ม "Custom")
+): Promise<{ position: JobPositionOption } | { error: string }> {
   const access = await getProjectAccess(projectId);
   if (!access.ok) return { error: access.error };
   if (!access.canManage) return { error: "You don't have permission to create job positions." };
@@ -175,17 +190,25 @@ export async function createJobPosition(
   if (!name) return { error: "Name is required." };
   if (name.length > 60) return { error: "Name is too long (max 60 characters)." };
 
+  // กลุ่มต้องเป็นหนึ่งในกลุ่มที่มีอยู่ ไม่รับข้อความอิสระ เพื่อไม่ให้เกิดกลุ่มสะกดต่างกันไปเรื่อยๆ
+  const validDepartments = DEFAULT_JOB_POSITIONS.map((g) => g.department);
+  if (department !== null && !validDepartments.includes(department)) {
+    return { error: "Invalid group." };
+  }
+
   try {
-    // ชื่อยังไม่ unique ใน schema จึงเช็กซ้ำแบบไม่สนตัวพิมพ์เล็ก/ใหญ่เอง ถ้ามีแล้วคืนอันเดิม
+    // เช็กชื่อซ้ำ (ไม่สนตัวพิมพ์เล็ก/ใหญ่) เฉพาะในชุดที่ผู้ใช้มองเห็น = ของระบบ + ขององค์กรนี้
+    // ชื่อซ้ำกับของ organization อื่นไม่เป็นไร เพราะแยกกันอยู่แล้ว
+    // ถ้ามีแล้วคืนอันเดิม (ไม่เปลี่ยนกลุ่มของตำแหน่งที่คนอื่นใช้อยู่)
     const existing = await db.jobPosition.findFirst({
-      where: { name: { equals: name, mode: "insensitive" } },
-      select: { id: true, name: true },
+      where: { name: { equals: name, mode: "insensitive" }, ...visibleTo(access.organizationId) },
+      select: { id: true, name: true, department: true, isDefault: true, organizationId: true },
     });
     if (existing) return { position: existing };
 
     const position = await db.jobPosition.create({
-      data: { name },
-      select: { id: true, name: true },
+      data: { name, department, isDefault: false, organizationId: access.organizationId },
+      select: { id: true, name: true, department: true, isDefault: true, organizationId: true },
     });
     return { position };
   } catch {

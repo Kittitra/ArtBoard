@@ -100,6 +100,7 @@ const page = (props: Props) => {
             // onSelect={(title) => setStoryboardName(title)} 
             storyboards={storyboard} 
             handleCreateNewStoryboard={handleCreateNewStoryboard} 
+            onStoryboardImported={(created) => setStoryboard((prev) => [created, ...prev])}
             projectPath={projectPath}
             pathType={pathType}
             boardPath={boardPath}

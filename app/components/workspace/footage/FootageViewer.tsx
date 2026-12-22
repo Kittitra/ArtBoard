@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Paperclip, ChevronDown, Plus, Scissors } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ChevronDown, Plus, Scissors } from "lucide-react";
 import { AnimationVersion, FootageVersion, User } from "@/app/generated/prisma";
 import VideoUploader from "../../drag/VideoUploader";
 import { createNewAnimationVersion, createNewFootageVersion } from "@/action/video";
@@ -9,27 +9,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import MuxPlayer from "@mux/mux-player-react";
+import CommentPanel from "../shared/CommentPanel";
 import { ensureMp4Rendition } from "@/action/ensure-mp4-rendittion";
 import VideoEditModal from "./VideoEditModel";
 
-interface Comment {
-  id: string;
-  author: string;
-  avatar?: string;
-  text: string;
-}
-
 interface Props {
   versions: FootageVersion[];
-  comments: Comment[];
   moviePath: string; // footageId
+  assetId: string | null | undefined; // Footage.assetId (null = แถวเก่าที่ยังไม่มี Asset จะคอมเมนต์ไม่ได้)
   user: User;
   animationTitle: string; // เพิ่ม prop สำหรับชื่อของ footage
   loading?: boolean; // เพิ่ม prop สำหรับสถานะการโหลด
 }
 
 
-const FootageViewer = ({ versions: initialVersions, comments, moviePath, animationTitle, loading }: Props) => {
+const FootageViewer = ({ versions: initialVersions, moviePath, assetId, animationTitle, loading }: Props) => {
   const [versions, setVersions] = useState<FootageVersion[]>(initialVersions);
   const [selectedVersionId, setSelectedVersionId] = useState(initialVersions[0]?.id ?? "");
   const [versionDropdownOpen, setVersionDropdownOpen] = useState(false);
@@ -38,9 +32,6 @@ const FootageViewer = ({ versions: initialVersions, comments, moviePath, animati
   const [step, setStep] = useState<"idle" | "form" | "upload">("idle");
   const [versionLabel, setVersionLabel] = useState("");
   const [labelError, setLabelError] = useState("");
-  const [commentText, setCommentText] = useState("");
-  const [attachment, setAttachment] = useState<File | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [isPreparingEdit, setIsPreparingEdit] = useState(false);
   const [mp4Filename, setMp4Filename] = useState("capped-1080p.mp4");
 
@@ -106,12 +97,6 @@ const FootageViewer = ({ versions: initialVersions, comments, moviePath, animati
     setVersions((prev) => [...prev, newVersion]);
     setSelectedVersionId(newVersion.id);
     setIsEditOpen(false);
-  };
-
-  const handleSend = () => {
-    if (!commentText.trim()) return;
-    setCommentText("");
-    setAttachment(null);
   };
 
   const handleOpenEdit = async () => {
@@ -242,60 +227,7 @@ const FootageViewer = ({ versions: initialVersions, comments, moviePath, animati
           )}
         </div>
 
-        {/* Comment Input */}
-        <div className="flex flex-col gap-2 p-4 border-b border-[#3a3a3a]">
-          <input
-            type="text"
-            value={commentText}
-            onChange={(e) => setCommentText(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSend()}
-            placeholder="Comment"
-            className="w-full bg-white text-black text-sm px-3 py-2 rounded-md outline-none"
-          />
-          <div className="flex items-center justify-between">
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-200"
-            >
-              <Paperclip size={13} />
-              <span>{attachment ? attachment.name : "attach_file"}</span>
-            </button>
-            <button
-              onClick={handleSend}
-              className="text-sm text-white bg-[#555] hover:bg-[#666] px-3 py-1 rounded-md"
-            >
-              Send
-            </button>
-          </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            className="hidden"
-            onChange={(e) => setAttachment(e.target.files?.[0] ?? null)}
-          />
-        </div>
-
-        {/* Comments List */}
-        <div className="flex flex-col gap-3 p-4 overflow-auto flex-1">
-          {comments.length === 0 && (
-            <p className="text-xs text-gray-500 text-center mt-4">No comments yet</p>
-          )}
-          {comments.map((c) => (
-            <div key={c.id} className="flex flex-col gap-1 bg-[#333] rounded-lg p-3">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-[#555] flex items-center justify-center text-xs font-semibold overflow-hidden">
-                  {c.avatar ? (
-                    <img src={c.avatar} alt={c.author} className="w-full h-full object-cover" />
-                  ) : (
-                    c.author[0]?.toUpperCase()
-                  )}
-                </div>
-                <span className="text-sm font-medium">{c.author}</span>
-              </div>
-              <p className="text-sm text-gray-300 ml-8">{c.text}</p>
-            </div>
-          ))}
-        </div>
+        <CommentPanel assetId={assetId} versionId={selectedVersion?.id ?? null} />
       </div>
 
       {/* Step 1: Form กรอก label */}

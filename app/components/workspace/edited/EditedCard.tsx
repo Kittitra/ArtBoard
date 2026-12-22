@@ -8,22 +8,16 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-    assignEdited,
-    setEditedApproved,
-    setEditedStatus,
-} from '@/action/editeditem';
-import { EditedItem, STATUS_OPTIONS, UserLite } from './types';
+import { setEditedApproved } from '@/action/editeditem';
+import { EditedItem, UserLite } from './types';
 
 interface Props {
     item: EditedItem;
     href: string;            // ลิงก์ไปหน้า viewer
-    members: UserLite[];     // สมาชิกโปรเจกต์ (UserProject -> user) สำหรับ assign
-    canManage?: boolean;     // approve / เปลี่ยน status / assign (ผูกกับ ProjectRole)
+    calendarLink: string;    // ลิงก์ไปหน้า schedule ของโปรเจกต์
+    canManage?: boolean;     // approve (ผูกกับ ProjectRole)
 }
 
 const UserAvatar = ({ user }: { user: UserLite }) =>
@@ -35,23 +29,17 @@ const UserAvatar = ({ user }: { user: UserLite }) =>
         </span>
     );
 
-const EditedCard = ({ item, href, members, canManage = true }: Props) => {
+const EditedCard = ({ item, href, calendarLink, canManage = true }: Props) => {
     const [approved, setApproved] = useState(item.approved);
-    const [status, setStatus] = useState(item.asset?.status ?? 'in-progress');
-    const [assignee, setAssignee] = useState<UserLite | null>(item.asset?.assignedTo ?? null);
     const [error, setError] = useState('');
     const [, startTransition] = useTransition();
 
-    const assetId = item.asset?.id;
     const latest = item.EditedVersions[0];
     const thumb =
         latest?.thumbnailUrl ??
         (latest?.muxPlaybackId
             ? `https://image.mux.com/${latest.muxPlaybackId}/thumbnail.jpg?width=480`
             : null);
-
-    const currentStatus = STATUS_OPTIONS.find((s) => s.value === status) ?? STATUS_OPTIONS[0];
-    const controlsDisabled = !canManage || !assetId;
 
     // optimistic update: เปลี่ยน UI ก่อน ถ้า server ตอบ error ค่อยย้อนกลับ
     const run = (
@@ -76,26 +64,6 @@ const EditedCard = ({ item, href, members, canManage = true }: Props) => {
             () => setApproved(next),
             () => setApproved(!next),
             () => setEditedApproved(item.id, next),
-        );
-    };
-
-    const changeStatus = (next: string) => {
-        if (!assetId || next === status) return;
-        const prev = status;
-        run(
-            () => setStatus(next),
-            () => setStatus(prev),
-            () => setEditedStatus(assetId, next),
-        );
-    };
-
-    const changeAssignee = (next: UserLite | null) => {
-        if (!assetId) return;
-        const prev = assignee;
-        run(
-            () => setAssignee(next),
-            () => setAssignee(prev),
-            () => assignEdited(assetId, next?.id ?? null),
         );
     };
 
@@ -143,57 +111,6 @@ const EditedCard = ({ item, href, members, canManage = true }: Props) => {
                     </div>
                 </div>
 
-                {/* Status (Asset.status) */}
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <button
-                            disabled={controlsDisabled}
-                            className={`text-xs px-3 py-1 rounded-full ${currentStatus.className} disabled:opacity-60`}
-                        >
-                            {currentStatus.label}
-                        </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        <DropdownMenuLabel>Status</DropdownMenuLabel>
-                        {STATUS_OPTIONS.map((s) => (
-                            <DropdownMenuItem key={s.value} onClick={() => changeStatus(s.value)}>
-                                {s.label}
-                            </DropdownMenuItem>
-                        ))}
-                    </DropdownMenuContent>
-                </DropdownMenu>
-
-                {/* Assignee (Asset.assignedTo) */}
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <button
-                            disabled={controlsDisabled}
-                            className="flex items-center gap-2 text-xs w-36 disabled:opacity-60"
-                        >
-                            {assignee ? (
-                                <>
-                                    <UserAvatar user={assignee} />
-                                    <span className="truncate">{assignee.name}</span>
-                                </>
-                            ) : (
-                                <span className="text-gray-400">Unassigned</span>
-                            )}
-                        </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        <DropdownMenuLabel>Assign to</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => changeAssignee(null)}>
-                            Unassigned
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        {members.map((m) => (
-                            <DropdownMenuItem key={m.id} onClick={() => changeAssignee(m)}>
-                                {m.name ?? m.id}
-                            </DropdownMenuItem>
-                        ))}
-                    </DropdownMenuContent>
-                </DropdownMenu>
-
                 {/* Approve (Edited.approved) */}
                 <Button
                     variant={approved ? 'default' : 'outline'}
@@ -212,6 +129,9 @@ const EditedCard = ({ item, href, members, canManage = true }: Props) => {
                     <DropdownMenuContent>
                         <Link href={href}>
                             <DropdownMenuItem>View</DropdownMenuItem>
+                        </Link>
+                        <Link href={calendarLink}>
+                            <DropdownMenuItem>Schedule</DropdownMenuItem>
                         </Link>
                     </DropdownMenuContent>
                 </DropdownMenu>

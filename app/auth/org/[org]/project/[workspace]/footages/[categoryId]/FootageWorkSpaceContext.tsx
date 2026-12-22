@@ -17,6 +17,7 @@ export interface FootageProps {
     stateId: string | null;     // Footage.stateId เป็น optional ใน schema
     createdAt: Date | string;
     updatedAt: Date | string;
+    assetId: string | null;     // ใช้โหลด/ส่งคอมเมนต์
 
     // มาจาก Asset (null ได้สำหรับแถวเก่าที่ยังไม่ backfill)
     asset: {

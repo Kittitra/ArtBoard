@@ -34,6 +34,7 @@ model User {
   createdTasks      Task[]            @relation("TaskCreatedBy")
   notifications     Notification[]    @relation("NotificationRecipient")
   sentNotifications Notification[]    @relation("NotificationActor")
+  comment           Comment[]         @relation("CommentAuthor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -97,15 +98,16 @@ model Authenticator {
 ///organization-----------------------------------------------------------------------------------------------------------------------------------
 
 model Organization {
-  id        String       @id @default(uuid())
-  name      String
+  id          String        @id @default(uuid())
+  name        String
   // slug      String       @unique
-  logoUrl   String?
-  timezone  String       @default("UTC")
-  members   Membership[]
-  projects  Project[]
-  invites   Invite[]
-  createdAt DateTime     @default(now())
+  logoUrl     String?
+  timezone    String        @default("UTC")
+  members     Membership[]
+  projects    Project[]
+  invites     Invite[]
+  jobposition JobPosition[]
+  createdAt   DateTime      @default(now())
 }
 
 model Membership {
@@ -185,14 +187,24 @@ enum ProjectRole {
 }
 
 ///jobs-----------------------------------------------------------------------------------------------------------------------------------
-model JobPosition {
-  id   String @id @default(cuid())
-  name String
 
-  members     UserJobPosition[]
-  userproject UserProject[]
+model JobPosition {
+  id         String  @id @default(cuid())
+  name       String // ชื่อตำแหน่ง ไม่ซ้ำกัน (แยกตัวพิมพ์เล็ก/ใหญ่ที่ระดับฐานข้อมูล จึงเช็กซ้ำแบบไม่สนตัวพิมพ์เพิ่มใน createJobPosition)
+  department String? // กลุ่มของตำแหน่งมาตรฐาน เช่น "3D & animation" (ตำแหน่งที่ผู้ใช้สร้างเองเป็น null)
+  isDefault  Boolean @default(false) // true = ตำแหน่งมาตรฐานของระบบ (เติมจาก lib/default-job-positions.ts)
+
+  organizationId String? // null = ตำแหน่งมาตรฐานของระบบ (ทุกองค์กรเห็น)
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  members     UserJobPosition[] // โปรไฟล์: ผู้ใช้คนนี้ทำตำแหน่งนี้ได้ (ติดตัวผู้ใช้ทุกที่)
+  userproject UserProject[] // ตำแหน่งที่ถูกกำหนดให้คนในโปรเจกต์หนึ่งๆ
+
+  @@unique([organizationId, name])
+  @@index([organizationId])
 }
 
+// โปรไฟล์ของผู้ใช้ (ไม่ผูกกับ organization หรือโปรเจกต์) ตอนนี้ UI ยังไม่ได้ใช้ตารางนี้
 model UserJobPosition {
   userId        String
   jobPositionId String
@@ -255,6 +267,7 @@ model Asset {
   sound          Sound?
   storyboard     Storyboard?
   designCategory DesignCategory?
+  comment        Comment[]
 
   tasks Task[]
 
@@ -269,6 +282,42 @@ enum AssetType {
   SOUND
   STORYBOARD
   DESIGN
+}
+
+//Comment---------------------------------------------------------------------------------------------------------------
+
+model Comment {
+  id        String   @id @default(uuid())
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  versionId String?
+  timecode  Float?
+
+  assetId  String
+  authorId String?
+  asset    Asset   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  author   User?   @relation("CommentAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  attachments CommentAttachment[]
+
+  @@index([assetId, versionId, createdAt])
+  @@index([authorId])
+}
+
+model CommentAttachment {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  commentId String
+  comment   Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  url      String // ที่อยู่รูป (secure_url)
+  publicId String // id บน storage ใช้ลบไฟล์จริงภายหลัง
+  width    Int?
+  height   Int?
+
+  @@index([commentId])
 }
 
 //Task / Timeline-----------------------------------------------------------------------------------------------------------------------------------
@@ -595,7 +644,7 @@ model SoundFolder {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  projectId String?  @unique
+  projectId String?
   project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   parentFolderId String?
@@ -603,6 +652,8 @@ model SoundFolder {
   subFolders     SoundFolder[] @relation("SoundFolderToSubFolders")
 
   sounds Sound[]
+
+  @@index([projectId, parentFolderId])
 }
 
 model Sound {

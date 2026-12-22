@@ -3,16 +3,17 @@ import { NextRequest } from "next/server";
 
 export async function GET(
   req: NextRequest,
-  context: { params: Promise<{ projectId: string; folderId?: string }> }
+  context: { params: Promise<{ projectId: string }> }
 ) {
-  const { projectId, folderId } = await context.params;
+  const { projectId } = await context.params;
+  const parentFolderId = req.nextUrl.searchParams.get("parentFolderId");
     // console.log("context: ", context);
     // console.log("Received projectId: ", projectId); // ✅ ตรวจสอบค่า projectId ที่ได้รับจาก URL
   try {
     const footageCategories = await db.soundFolder.findMany({
         where: {
             projectId,
-            folderId: folderId ?? null, // null = root level
+            parentFolderId: parentFolderId || null, // null = root level
         },
         // include: {
         //     animations: {

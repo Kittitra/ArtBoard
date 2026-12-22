@@ -9,11 +9,11 @@ type Props = {}
 
 const Sidebar = (props: Props) => {
 
-       const pathname = usePathname()
-       const org = pathname.split('/')[3]; // Get the third segment of the URL
-       const project = pathname.split('/')[5]; 
+    const pathname = usePathname()
+    const org = pathname.split('/')[3]; // Get the third segment of the URL
+    const project = pathname.split('/')[5]; 
 
-       const category = pathname.split('/')[6]; // Get the fourth segment of the URL
+    const category = pathname.split('/')[6]; // Get the fourth segment of the URL
 
     const arrIcon = [
         {

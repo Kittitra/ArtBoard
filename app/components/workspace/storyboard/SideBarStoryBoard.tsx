@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PiDotsThreeOutlineVerticalFill } from "react-icons/pi";
 import {
   DropdownMenu,
@@ -25,20 +25,22 @@ import { GoDotFill } from "react-icons/go";
 import { BsThreeDots } from "react-icons/bs";
 import { Storyboard } from "@/app/generated/prisma/edge";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { importStoryboardPdf } from "@/lib/import-storyboard-pdf";
 
 
 interface Props {
     // onSelect: (title: string) => void  // ✅ เพิ่ม callback
     storyboards: Storyboard[]
     handleCreateNewStoryboard: (storyboardName: string) => void
+    onStoryboardImported: (storyboard: Storyboard) => void
     boardPath?: string
     projectPath?: string
     orgPath?: string
     pathType?: string
 }
 
-const SideBardStoryBoard = ({ storyboards, handleCreateNewStoryboard, boardPath, projectPath, pathType, orgPath }: Props) => {
+const SideBardStoryBoard = ({ storyboards, handleCreateNewStoryboard, onStoryboardImported, boardPath, projectPath, pathType, orgPath }: Props) => {
     const [click, setClick] = useState(storyboards[0]?.title);
     const [dialogOpen, setDialogOpen] = useState(false);
     const [dialogDelete, setDialogDelete] = useState(false);
@@ -46,6 +48,12 @@ const SideBardStoryBoard = ({ storyboards, handleCreateNewStoryboard, boardPath,
     const [selectedItem, setSelectedItem] = useState<string | null>(null);
     const [dialogMethod, setDialogMethod] = useState("");
     const [storyboardName, setStoryboardName] = useState("");
+    const [titleError, setTitleError] = useState("");
+    const [importing, setImporting] = useState(false);
+    const [importProgress, setImportProgress] = useState("");
+    const pdfInputRef = useRef<HTMLInputElement>(null);
+
+    const router = useRouter();
 
 
 
@@ -72,15 +80,62 @@ const SideBardStoryBoard = ({ storyboards, handleCreateNewStoryboard, boardPath,
     }
 
     const handleAddNewCategory = () => {
+        setStoryboardName("");
+        setTitleError("");
         setDialogAddNew(true);
     }
 
+    // คืนชื่อที่ตัดช่องว่างแล้ว หรือ null ถ้าใช้ไม่ได้ (พร้อมแสดง error ใน dialog)
+    const validateTitle = () => {
+        const title = storyboardName.trim();
+        if (!title) {
+            setTitleError("Storyboard title is required");
+            return null;
+        }
+        if (storyboards.some((item) => item.title === title)) {
+            setTitleError("Storyboard name already exists");
+            return null;
+        }
+        setTitleError("");
+        return title;
+    }
+
     const createStoryboard = () => {
-        handleCreateNewStoryboard(storyboardName);
+        if (importing) return;
+        const title = validateTitle();
+        if (!title) return;
+        handleCreateNewStoryboard(title);
         setDialogAddNew(false);
     }
 
-    console.log("storyboard: ", storyboards)
+    // ต้องกรอกชื่อก่อนจึงจะเลือกไฟล์ PDF ได้
+    const handleImportClick = () => {
+        if (validateTitle()) pdfInputRef.current?.click();
+    }
+
+    const handleImportPdf = async (file: File | undefined) => {
+        const title = validateTitle();
+        if (!file || !title || !projectPath) return;
+
+        setImporting(true);
+        setImportProgress("Reading PDF...");
+        try {
+            const created = await importStoryboardPdf({
+                file,
+                title,
+                projectId: projectPath,
+                onProgress: (done, total) => setImportProgress(`Importing page ${done}/${total}...`),
+            });
+            onStoryboardImported(created);
+            setDialogAddNew(false);
+            router.push(`/auth/org/${orgPath}/project/${projectPath}/storyboard/${created.id}`);
+        } catch (e) {
+            setTitleError(e instanceof Error ? e.message : "Failed to import the PDF.");
+        } finally {
+            setImporting(false);
+            setImportProgress("");
+        }
+    }
 
     return (
         <>
@@ -156,7 +211,7 @@ const SideBardStoryBoard = ({ storyboards, handleCreateNewStoryboard, boardPath,
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={dialogAddNew} onOpenChange={setDialogAddNew}>
+            <Dialog open={dialogAddNew} onOpenChange={(open) => !importing && setDialogAddNew(open)}>
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle className="font-bold text-lg pb-3">
@@ -167,13 +222,32 @@ const SideBardStoryBoard = ({ storyboards, handleCreateNewStoryboard, boardPath,
                         <Input 
                             placeholder={"Storyboard title"} 
                             value={storyboardName}
-                            onChange={(e) => setStoryboardName(e.target.value)}
+                            onChange={(e) => {
+                                setStoryboardName(e.target.value);
+                                setTitleError("");
+                            }}
+                            onKeyDown={(e) => e.key === "Enter" && createStoryboard()}
+                            disabled={importing}
+                            aria-invalid={!!titleError}
                         />
-                        <Button className="btn-custom"  onClick={createStoryboard}>
+                        {titleError && <span className="text-red-500 text-xs">{titleError}</span>}
+                        <Button className="btn-custom" onClick={createStoryboard} disabled={importing}>
                             New
                         </Button>
 
-                        <Button className="btn-custom mt-5">Import PDF</Button>
+                        <Button className="btn-custom mt-5" onClick={handleImportClick} disabled={importing}>
+                            {importing ? importProgress : "Import PDF"}
+                        </Button>
+                        <input
+                            ref={pdfInputRef}
+                            type="file"
+                            accept="application/pdf,.pdf"
+                            className="hidden"
+                            onChange={(e) => {
+                                handleImportPdf(e.target.files?.[0]);
+                                e.target.value = ""; // เลือกไฟล์เดิมซ้ำได้อีกครั้ง
+                            }}
+                        />
                     </DialogDescription>
                 </DialogContent>
             </Dialog>

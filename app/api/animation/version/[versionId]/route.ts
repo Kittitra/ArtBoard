@@ -13,14 +13,9 @@ export async function GET(
         where: {
             animationId
         },
-        // include: {
-        //     animation: {
-        //         select: {
-        //             id: true,
-        //             name: true,
-        //         }
-        //     }
-        // }
+        include: {
+            animation: true
+        }
     })
 
     if (!animation) {

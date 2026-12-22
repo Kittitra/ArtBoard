@@ -216,7 +216,10 @@ exports.Prisma.UserProjectScalarFieldEnum = {
 
 exports.Prisma.JobPositionScalarFieldEnum = {
   id: 'id',
-  name: 'name'
+  name: 'name',
+  department: 'department',
+  isDefault: 'isDefault',
+  organizationId: 'organizationId'
 };
 
 exports.Prisma.UserJobPositionScalarFieldEnum = {
@@ -236,6 +239,27 @@ exports.Prisma.AssetScalarFieldEnum = {
   endDate: 'endDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CommentScalarFieldEnum = {
+  id: 'id',
+  body: 'body',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  versionId: 'versionId',
+  timecode: 'timecode',
+  assetId: 'assetId',
+  authorId: 'authorId'
+};
+
+exports.Prisma.CommentAttachmentScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  commentId: 'commentId',
+  url: 'url',
+  publicId: 'publicId',
+  width: 'width',
+  height: 'height'
 };
 
 exports.Prisma.TaskScalarFieldEnum = {
@@ -589,6 +613,8 @@ exports.Prisma.ModelName = {
   JobPosition: 'JobPosition',
   UserJobPosition: 'UserJobPosition',
   Asset: 'Asset',
+  Comment: 'Comment',
+  CommentAttachment: 'CommentAttachment',
   Task: 'Task',
   TaskDependency: 'TaskDependency',
   Notification: 'Notification',

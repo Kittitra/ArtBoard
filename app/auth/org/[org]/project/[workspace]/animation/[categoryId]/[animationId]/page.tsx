@@ -44,14 +44,16 @@ export default function AnimationVersionPage() {
 
     if (!user || !animation) return null;
 
+    // console.log(animation.assetId)
+
     return (
         <AnimationViewer
             versions={versions}
-            comments={[]}
             moviePath={animationId}
             user={user}
             animationTitle={animation.title}
             loading={loading}
+            assetId={animation.assetId}
         />
     );
 }

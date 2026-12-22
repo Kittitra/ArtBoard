@@ -77,9 +77,10 @@ const Page = () => {
   const user = useCurrentUser();
 
   // ✅ ดึงจาก params ตรงๆ แทนการ parse pathname
-  const params = useParams<{ workspace: string; soundpath?: string[] }>();
+  const params = useParams<{ org: string; workspace: string; soundpath?: string[] }>();
   const projectPath = params.workspace;
   const folderPath = params.soundpath ?? [];
+  const soundsPath = `/auth/org/${params.org}/project/${projectPath}/sounds`;
 
   // id ของ folder ปัจจุบันคือตัวสุดท้ายใน array, ถ้าไม่มี = root
   const currentFolderId = folderPath[folderPath.length - 1];
@@ -88,6 +89,7 @@ const Page = () => {
     setAleart(true);
     setTimeout(() => setAleart(false), 3000);
   };
+
 
   const handleCreateNewSoundFolder = () => {
     if (!newFolderName.trim()) {
@@ -104,7 +106,6 @@ const Page = () => {
         name: newFolderName,
         projectId: projectPath,
         parentFolderId: currentFolderId, // ✅ ใช้ folder ปัจจุบัน แทนการ fix เป็น undefined เสมอ
-        ownerId: user.id
       })
         .then((data) => {
           const newSoundFolder = data?.soundFolder;
@@ -113,9 +114,13 @@ const Page = () => {
           }
           setError(data?.error);
           setSuccess(data?.success);
+          console.log("createNewSoundFolder result:", data);
+
+          
         })
-        .catch(() => {
+        .catch((err) => {
           setError("Failed to create sound folder.");
+          console.log("error",err)
         })
         .finally(() => {
           setNewFolderName("");
@@ -375,7 +380,7 @@ const Page = () => {
         console.error("Error fetching sound folders:", error);
         setLoading(false);
       });
-  }, [projectPath, currentPathStack, newFolderName]); // ✅ refetch ทุกครั้งที่เปลี่ยน folder
+  }, [projectPath, currentFolderId, currentPathStack, newFolderName]); // ✅ refetch ทุกครั้งที่เปลี่ยน folder
 
   useEffect(() => {
     setLoading(true);
@@ -421,13 +426,13 @@ const Page = () => {
 
       {/* Breadcrumb */}
       <div className="flex flex-row items-center gap-2 px-10 py-5 text-white">
-        <Link href={`/auth/project/${projectPath}/sounds`}>Root</Link>
+        <Link href={soundsPath}>Root</Link>
         {folderPath.map((id, index) => {
           const pathUpToHere = folderPath.slice(0, index + 1).join('/');
           return (
             <span key={id} className="flex items-center gap-2">
               <span>/</span>
-              <Link href={`/auth/project/${projectPath}/sounds/${pathUpToHere}`}>
+              <Link href={`${soundsPath}/${pathUpToHere}`}>
                 {soundFolder?.name}
               </Link>
             </span>
@@ -448,7 +453,7 @@ const Page = () => {
           <div className="flex flex-row gap-15">
             {soundFolders.map((folder) => (
                 <div key={folder.id} className="flex flex-col items-center">
-                  <Link href={`/auth/project/${projectPath}/sounds/${[...folderPath, folder.id].join('/')}`}
+                  <Link href={`${soundsPath}/${[...folderPath, folder.id].join('/')}`}
                   className="flex flex-col justify-center items-center">
                     <ContextMenu >
                       <ContextMenuTrigger >

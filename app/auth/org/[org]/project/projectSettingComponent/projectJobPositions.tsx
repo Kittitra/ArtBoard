@@ -1,51 +1,13 @@
-"use client";
 
-// วางข้าง ProjectMembersRoles ในโฟลเดอร์ settingComponent ของหน้า projectsetting
-// (ปรับ path ของ SettingsSection ให้ตรงกับที่ ProjectMembersRoles ใช้อยู่)
-//
-// ตัวอย่างการใช้ในหน้า page (client):
-//
-//   const [data, setData] = useState<Awaited<ReturnType<typeof getProjectPersonnel>> | null>(null);
-//   useEffect(() => { getProjectPersonnel(projectId).then(setData); }, [projectId]);
-//   if (!data || "error" in data) return null;
-//
-//   <ProjectJobPositions
-//     members={data.members}
-//     positions={data.positions}
-//     canEdit={data.canManage}
-//     onChangePosition={async (userId, jobPositionId) => {
-//       const res = await setMemberJobPosition(projectId, userId, jobPositionId);
-//       if (res.error) return res;                       // component จะแสดง error และย้อนค่าให้เอง
-//       setData((prev) => prev && !("error" in prev)
-//         ? { ...prev, members: prev.members.map((m) => m.userId === userId ? { ...m, jobPositionId } : m) }
-//         : prev);
-//     }}
-//     onCreatePosition={async (name) => {
-//       const res = await createJobPosition(projectId, name);
-//       if ("error" in res) return res;
-//       setData((prev) => prev && !("error" in prev) && !prev.positions.some((p) => p.id === res.position.id)
-//         ? { ...prev, positions: [...prev.positions, res.position].sort((a, b) => a.name.localeCompare(b.name)) }
-//         : prev);
-//     }}
-//   />
-
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Loader2, Plus } from "lucide-react";
 import SettingsSection from "../../../settingComponent/settingsSection";
 
-export type JobPositionOption = {
-  id: string;
-  name: string;
-};
+import { DEFAULT_JOB_POSITIONS } from "@/lib/defaultJobPositions";
+import type { JobPositionOption, ProjectPersonnel } from "@/lib/job-position-types";
 
-export type ProjectPersonnel = {
-  userId: string;
-  name: string;
-  email: string;
-  avatarUrl: string | null;
-  role: string; // ProjectRole เช่น "OWNER", "DIRECTOR" (แสดงเป็นป้ายอย่างเดียว ไม่ได้แก้ที่นี่)
-  jobPositionId: string | null;
-};
+// ส่งต่อชนิดเดิมออกไป เพื่อให้ไฟล์อื่นที่ import จาก component นี้ยังใช้ได้
+export type { JobPositionOption, ProjectPersonnel, PersonnelData } from "@/lib/job-position-types";
 
 type ActionResult = { error?: string } | void;
 
@@ -56,7 +18,8 @@ type Props = {
   // คืน { error } เพื่อแจ้งว่าล้มเหลว (component จะแสดงข้อความและย้อนค่าให้)
   onChangePosition: (userId: string, jobPositionId: string | null) => Promise<ActionResult> | ActionResult;
   // ไม่ส่ง = ซ่อนฟอร์มสร้างตำแหน่งใหม่
-  onCreatePosition?: (name: string) => Promise<ActionResult> | ActionResult;
+  onCreatePosition?: (name: string, department: string | null) => Promise<ActionResult> | ActionResult;
+  orgId: string;
 };
 
 const ROLE_LABEL: Record<string, string> = {
@@ -79,13 +42,26 @@ export default function ProjectJobPositions({
   canEdit = true,
   onChangePosition,
   onCreatePosition,
+  orgId
 }: Props) {
   const [busyId, setBusyId] = useState<string | null>(null);
   // ค่าที่เลือกไว้ชั่วคราวระหว่างรอ server ตอบ จะได้ไม่เห็น select กระตุกกลับค่าเดิม
   const [pendingValue, setPendingValue] = useState<Record<string, string>>({});
   const [newName, setNewName] = useState("");
+  const [newDepartment, setNewDepartment] = useState(""); // "" = ไม่ระบุกลุ่ม
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState("");
+
+  // จัดกลุ่มตำแหน่งสำหรับ dropdown: ตำแหน่งมาตรฐานแยกตามกลุ่ม ส่วนที่สร้างเองรวมไว้ที่ "Custom"
+  // ลำดับกลุ่มเรียงตามลำดับที่ข้อมูลเข้ามา (server เรียงให้แล้ว)
+  const groupedPositions = useMemo(() => {
+    const groups = new Map<string, JobPositionOption[]>();
+    for (const p of positions) {
+      const label = p.department ?? "Custom";
+      groups.set(label, [...(groups.get(label) ?? []), p]);
+    }
+    return Array.from(groups, ([label, items]) => ({ label, items }));
+  }, [positions]);
 
   const positionName = (id: string | null) => positions.find((p) => p.id === id)?.name ?? null;
 
@@ -116,7 +92,7 @@ export default function ProjectJobPositions({
     setError("");
     setCreating(true);
     try {
-      unwrap(await onCreatePosition(name));
+      unwrap(await onCreatePosition(name, newDepartment || null));
       setNewName("");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to create the job position.");
@@ -141,6 +117,19 @@ export default function ProjectJobPositions({
             placeholder="New position, e.g. Sound designer"
             className="flex-1 bg-[#2c2a27] border border-[#322f2c] text-[#ece8e1] text-sm rounded-md px-3 py-2 placeholder:text-[#9b958c] focus-visible:outline-2 focus-visible:outline-[#e8a33d]"
           />
+          <select
+            value={newDepartment}
+            onChange={(e) => setNewDepartment(e.target.value)}
+            aria-label="Group of the new position"
+            className="bg-[#2c2a27] border border-[#322f2c] text-[#ece8e1] text-sm rounded-md px-3 py-2"
+          >
+            <option value="">No group</option>
+            {DEFAULT_JOB_POSITIONS.map((g) => (
+              <option key={g.department} value={g.department}>
+                {g.department}
+              </option>
+            ))}
+          </select>
           <button
             type="button"
             onClick={handleCreate}
@@ -152,14 +141,6 @@ export default function ProjectJobPositions({
           </button>
         </div>
       )}
-
-       <div className="flex flex-row w-full gap-2.5 ">
-            {positions.map((p) => (
-                <div key={p.id} className="bg-[#e8a33d] w-fit p-1 px-2 rounded-md mb-4">
-                    {p.name}
-                </div>
-            ))}
-       </div>
 
       {error && <p className="text-xs text-[#c1584a] mb-3">{error}</p>}
 
@@ -208,10 +189,18 @@ export default function ProjectJobPositions({
                       className="bg-[#2c2a27] border border-[#322f2c] text-[#ece8e1] text-xs rounded-md px-2.5 py-1.5 min-w-40 disabled:opacity-50"
                     >
                       <option value="">No position</option>
-                      {positions.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name}
-                        </option>
+                      {groupedPositions.map((group) => (
+                        <optgroup key={group.label} label={group.label}>
+                          {group.items.map((p) => {
+                            if(p.organizationId != null && p.organizationId == orgId || p.isDefault === true){
+                              return(
+                                <option key={p.id} value={p.id}>
+                                  {p.name}
+                                </option>
+                              )
+                            }
+                          })}
+                        </optgroup>
                       ))}
                     </select>
                   </div>

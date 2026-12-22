@@ -4,7 +4,6 @@ import { createNewVideoCategory } from '@/action/video';
 import SideBarVideo from '@/app/components/SideBarVideo';
 import { useCurrentUser } from '@/hooks/use-current-user';
 import { getEditedCategoriesByProjectId } from '@/lib/api/Edited';
-import { getFootageCategoriesByProjectId } from '@/lib/api/Footage';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useTransition } from 'react'
 
@@ -52,17 +51,17 @@ const page = () => {
                 type: "edited"
             })
             .then((data) => {
-                const newCategoryFootage = data?.footageCategory;
+                const newCategoryEdited = data?.editedCategory;
     
-                if (newCategoryFootage) {
-                    setEditedCategories((prev) => [newCategoryFootage, ...prev]); // 🔥 เพิ่มบนสุด
+                if (newCategoryEdited) {
+                    setEditedCategories((prev) => [newCategoryEdited, ...prev]); // 🔥 เพิ่มบนสุด
                 }
     
                 setError(data?.error);
                 setSuccess(data?.success);
             })
             .catch(() => {
-                setError("Failed to create footage category.");
+                setError("Failed to create edited category.");
             })
             .finally(() => {
                 setNewCategoryName("");
@@ -82,12 +81,12 @@ const page = () => {
     useEffect(() => {
         getEditedCategoriesByProjectId(projectPath)
         .then((categories) => {
-        //   console.log("Footage Categories:", categories);
+        //   console.log("Edited Categories:", categories);
             setEditedCategories(categories);
-            console.log("Footage Categories:", categories); // ✅ ตรวจสอบข้อมูลที่ได้รับจาก API
+            console.log("Edited Categories:", categories); // ✅ ตรวจสอบข้อมูลที่ได้รับจาก API
         })
         .catch((error) => {
-            console.error("Failed to fetch footage categories:", error);
+            console.error("Failed to fetch edited categories:", error);
         }).finally(() => {
             setLoading(false);
         })

@@ -52,3 +52,4 @@ export const DEFAULT_JOB_POSITIONS: { department: string; names: string[] }[] = 
     names: ["Sound Designer", "Sound Editor", "Foley Artist", "Composer", "Audio Mixer"],
   },
 ];
+

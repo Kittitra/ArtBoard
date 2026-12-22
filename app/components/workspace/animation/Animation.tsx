@@ -141,6 +141,7 @@ const Animation = ({
                     members={members}
                     canManage={canManage}
                     href={`/auth/org/${orgPath}/project/${projectId}/animation/${moviePath}/${item.id}`}
+                    calendarLink={`/auth/org/${orgPath}/project/projectsetting/${projectId}/calendar`}
                 />
             ))}
 

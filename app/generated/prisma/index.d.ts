@@ -65,7 +65,7 @@ export type Project = $Result.DefaultSelection<Prisma.$ProjectPayload>
 export type UserProject = $Result.DefaultSelection<Prisma.$UserProjectPayload>
 /**
  * Model JobPosition
- * jobs-----------------------------------------------------------------------------------------------------------------------------------
+ * 
  */
 export type JobPosition = $Result.DefaultSelection<Prisma.$JobPositionPayload>
 /**
@@ -78,6 +78,16 @@ export type UserJobPosition = $Result.DefaultSelection<Prisma.$UserJobPositionPa
  * 
  */
 export type Asset = $Result.DefaultSelection<Prisma.$AssetPayload>
+/**
+ * Model Comment
+ * 
+ */
+export type Comment = $Result.DefaultSelection<Prisma.$CommentPayload>
+/**
+ * Model CommentAttachment
+ * 
+ */
+export type CommentAttachment = $Result.DefaultSelection<Prisma.$CommentAttachmentPayload>
 /**
  * Model Task
  * 
@@ -589,6 +599,26 @@ export class PrismaClient<
     * ```
     */
   get asset(): Prisma.AssetDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.comment`: Exposes CRUD operations for the **Comment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Comments
+    * const comments = await prisma.comment.findMany()
+    * ```
+    */
+  get comment(): Prisma.CommentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.commentAttachment`: Exposes CRUD operations for the **CommentAttachment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommentAttachments
+    * const commentAttachments = await prisma.commentAttachment.findMany()
+    * ```
+    */
+  get commentAttachment(): Prisma.CommentAttachmentDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.task`: Exposes CRUD operations for the **Task** model.
@@ -1266,6 +1296,8 @@ export namespace Prisma {
     JobPosition: 'JobPosition',
     UserJobPosition: 'UserJobPosition',
     Asset: 'Asset',
+    Comment: 'Comment',
+    CommentAttachment: 'CommentAttachment',
     Task: 'Task',
     TaskDependency: 'TaskDependency',
     Notification: 'Notification',
@@ -1304,7 +1336,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "account" | "session" | "verificationToken" | "authenticator" | "organization" | "membership" | "invite" | "project" | "userProject" | "jobPosition" | "userJobPosition" | "asset" | "task" | "taskDependency" | "notification" | "script" | "scene" | "designCategory" | "designSubClass" | "designSubClassVersion" | "animationState" | "animation" | "animationVersion" | "footageState" | "footage" | "footageVersion" | "editedState" | "edited" | "editedVersion" | "soundFolder" | "sound" | "soundVersion" | "storyboard" | "shot" | "frame"
+      modelProps: "user" | "account" | "session" | "verificationToken" | "authenticator" | "organization" | "membership" | "invite" | "project" | "userProject" | "jobPosition" | "userJobPosition" | "asset" | "comment" | "commentAttachment" | "task" | "taskDependency" | "notification" | "script" | "scene" | "designCategory" | "designSubClass" | "designSubClassVersion" | "animationState" | "animation" | "animationVersion" | "footageState" | "footage" | "footageVersion" | "editedState" | "edited" | "editedVersion" | "soundFolder" | "sound" | "soundVersion" | "storyboard" | "shot" | "frame"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2267,6 +2299,154 @@ export namespace Prisma {
           count: {
             args: Prisma.AssetCountArgs<ExtArgs>
             result: $Utils.Optional<AssetCountAggregateOutputType> | number
+          }
+        }
+      }
+      Comment: {
+        payload: Prisma.$CommentPayload<ExtArgs>
+        fields: Prisma.CommentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>
+          }
+          findFirst: {
+            args: Prisma.CommentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>
+          }
+          findMany: {
+            args: Prisma.CommentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>[]
+          }
+          create: {
+            args: Prisma.CommentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>
+          }
+          createMany: {
+            args: Prisma.CommentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>[]
+          }
+          delete: {
+            args: Prisma.CommentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>
+          }
+          update: {
+            args: Prisma.CommentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentPayload>
+          }
+          aggregate: {
+            args: Prisma.CommentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateComment>
+          }
+          groupBy: {
+            args: Prisma.CommentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommentCountArgs<ExtArgs>
+            result: $Utils.Optional<CommentCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommentAttachment: {
+        payload: Prisma.$CommentAttachmentPayload<ExtArgs>
+        fields: Prisma.CommentAttachmentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommentAttachmentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommentAttachmentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>
+          }
+          findFirst: {
+            args: Prisma.CommentAttachmentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommentAttachmentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>
+          }
+          findMany: {
+            args: Prisma.CommentAttachmentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>[]
+          }
+          create: {
+            args: Prisma.CommentAttachmentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>
+          }
+          createMany: {
+            args: Prisma.CommentAttachmentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommentAttachmentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>[]
+          }
+          delete: {
+            args: Prisma.CommentAttachmentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>
+          }
+          update: {
+            args: Prisma.CommentAttachmentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommentAttachmentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommentAttachmentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommentAttachmentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommentAttachmentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommentAttachmentPayload>
+          }
+          aggregate: {
+            args: Prisma.CommentAttachmentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommentAttachment>
+          }
+          groupBy: {
+            args: Prisma.CommentAttachmentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommentAttachmentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommentAttachmentCountArgs<ExtArgs>
+            result: $Utils.Optional<CommentAttachmentCountAggregateOutputType> | number
           }
         }
       }
@@ -4093,6 +4273,8 @@ export namespace Prisma {
     jobPosition?: JobPositionOmit
     userJobPosition?: UserJobPositionOmit
     asset?: AssetOmit
+    comment?: CommentOmit
+    commentAttachment?: CommentAttachmentOmit
     task?: TaskOmit
     taskDependency?: TaskDependencyOmit
     notification?: NotificationOmit
@@ -4208,6 +4390,7 @@ export namespace Prisma {
     createdTasks: number
     notifications: number
     sentNotifications: number
+    comment: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4223,6 +4406,7 @@ export namespace Prisma {
     createdTasks?: boolean | UserCountOutputTypeCountCreatedTasksArgs
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
     sentNotifications?: boolean | UserCountOutputTypeCountSentNotificationsArgs
+    comment?: boolean | UserCountOutputTypeCountCommentArgs
   }
 
   // Custom InputTypes
@@ -4320,6 +4504,13 @@ export namespace Prisma {
     where?: NotificationWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCommentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommentWhereInput
+  }
+
 
   /**
    * Count Type OrganizationCountOutputType
@@ -4329,12 +4520,14 @@ export namespace Prisma {
     members: number
     projects: number
     invites: number
+    jobposition: number
   }
 
   export type OrganizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     members?: boolean | OrganizationCountOutputTypeCountMembersArgs
     projects?: boolean | OrganizationCountOutputTypeCountProjectsArgs
     invites?: boolean | OrganizationCountOutputTypeCountInvitesArgs
+    jobposition?: boolean | OrganizationCountOutputTypeCountJobpositionArgs
   }
 
   // Custom InputTypes
@@ -4367,6 +4560,13 @@ export namespace Prisma {
    */
   export type OrganizationCountOutputTypeCountInvitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InviteWhereInput
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountJobpositionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionWhereInput
   }
 
 
@@ -4500,10 +4700,12 @@ export namespace Prisma {
    */
 
   export type AssetCountOutputType = {
+    comment: number
     tasks: number
   }
 
   export type AssetCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | AssetCountOutputTypeCountCommentArgs
     tasks?: boolean | AssetCountOutputTypeCountTasksArgs
   }
 
@@ -4521,8 +4723,46 @@ export namespace Prisma {
   /**
    * AssetCountOutputType without action
    */
+  export type AssetCountOutputTypeCountCommentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommentWhereInput
+  }
+
+  /**
+   * AssetCountOutputType without action
+   */
   export type AssetCountOutputTypeCountTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TaskWhereInput
+  }
+
+
+  /**
+   * Count Type CommentCountOutputType
+   */
+
+  export type CommentCountOutputType = {
+    attachments: number
+  }
+
+  export type CommentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    attachments?: boolean | CommentCountOutputTypeCountAttachmentsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CommentCountOutputType without action
+   */
+  export type CommentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentCountOutputType
+     */
+    select?: CommentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CommentCountOutputType without action
+   */
+  export type CommentCountOutputTypeCountAttachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommentAttachmentWhereInput
   }
 
 
@@ -5200,6 +5440,7 @@ export namespace Prisma {
     createdTasks?: boolean | User$createdTasksArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     sentNotifications?: boolean | User$sentNotificationsArgs<ExtArgs>
+    comment?: boolean | User$commentArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5250,6 +5491,7 @@ export namespace Prisma {
     createdTasks?: boolean | User$createdTasksArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     sentNotifications?: boolean | User$sentNotificationsArgs<ExtArgs>
+    comment?: boolean | User$commentArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5270,6 +5512,7 @@ export namespace Prisma {
       createdTasks: Prisma.$TaskPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
       sentNotifications: Prisma.$NotificationPayload<ExtArgs>[]
+      comment: Prisma.$CommentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5686,6 +5929,7 @@ export namespace Prisma {
     createdTasks<T extends User$createdTasksArgs<ExtArgs> = {}>(args?: Subset<T, User$createdTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sentNotifications<T extends User$sentNotificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$sentNotificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    comment<T extends User$commentArgs<ExtArgs> = {}>(args?: Subset<T, User$commentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6396,6 +6640,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.comment
+   */
+  export type User$commentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    where?: CommentWhereInput
+    orderBy?: CommentOrderByWithRelationInput | CommentOrderByWithRelationInput[]
+    cursor?: CommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommentScalarFieldEnum | CommentScalarFieldEnum[]
   }
 
   /**
@@ -10938,6 +11206,7 @@ export namespace Prisma {
     members?: boolean | Organization$membersArgs<ExtArgs>
     projects?: boolean | Organization$projectsArgs<ExtArgs>
     invites?: boolean | Organization$invitesArgs<ExtArgs>
+    jobposition?: boolean | Organization$jobpositionArgs<ExtArgs>
     _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["organization"]>
 
@@ -10970,6 +11239,7 @@ export namespace Prisma {
     members?: boolean | Organization$membersArgs<ExtArgs>
     projects?: boolean | Organization$projectsArgs<ExtArgs>
     invites?: boolean | Organization$invitesArgs<ExtArgs>
+    jobposition?: boolean | Organization$jobpositionArgs<ExtArgs>
     _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -10981,6 +11251,7 @@ export namespace Prisma {
       members: Prisma.$MembershipPayload<ExtArgs>[]
       projects: Prisma.$ProjectPayload<ExtArgs>[]
       invites: Prisma.$InvitePayload<ExtArgs>[]
+      jobposition: Prisma.$JobPositionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -11385,6 +11656,7 @@ export namespace Prisma {
     members<T extends Organization$membersArgs<ExtArgs> = {}>(args?: Subset<T, Organization$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     projects<T extends Organization$projectsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invites<T extends Organization$invitesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$invitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    jobposition<T extends Organization$jobpositionArgs<ExtArgs> = {}>(args?: Subset<T, Organization$jobpositionArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11876,6 +12148,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InviteScalarFieldEnum | InviteScalarFieldEnum[]
+  }
+
+  /**
+   * Organization.jobposition
+   */
+  export type Organization$jobpositionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPosition
+     */
+    select?: JobPositionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPosition
+     */
+    omit?: JobPositionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionInclude<ExtArgs> | null
+    where?: JobPositionWhereInput
+    orderBy?: JobPositionOrderByWithRelationInput | JobPositionOrderByWithRelationInput[]
+    cursor?: JobPositionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JobPositionScalarFieldEnum | JobPositionScalarFieldEnum[]
   }
 
   /**
@@ -16443,16 +16739,25 @@ export namespace Prisma {
   export type JobPositionMinAggregateOutputType = {
     id: string | null
     name: string | null
+    department: string | null
+    isDefault: boolean | null
+    organizationId: string | null
   }
 
   export type JobPositionMaxAggregateOutputType = {
     id: string | null
     name: string | null
+    department: string | null
+    isDefault: boolean | null
+    organizationId: string | null
   }
 
   export type JobPositionCountAggregateOutputType = {
     id: number
     name: number
+    department: number
+    isDefault: number
+    organizationId: number
     _all: number
   }
 
@@ -16460,16 +16765,25 @@ export namespace Prisma {
   export type JobPositionMinAggregateInputType = {
     id?: true
     name?: true
+    department?: true
+    isDefault?: true
+    organizationId?: true
   }
 
   export type JobPositionMaxAggregateInputType = {
     id?: true
     name?: true
+    department?: true
+    isDefault?: true
+    organizationId?: true
   }
 
   export type JobPositionCountAggregateInputType = {
     id?: true
     name?: true
+    department?: true
+    isDefault?: true
+    organizationId?: true
     _all?: true
   }
 
@@ -16548,6 +16862,9 @@ export namespace Prisma {
   export type JobPositionGroupByOutputType = {
     id: string
     name: string
+    department: string | null
+    isDefault: boolean
+    organizationId: string | null
     _count: JobPositionCountAggregateOutputType | null
     _min: JobPositionMinAggregateOutputType | null
     _max: JobPositionMaxAggregateOutputType | null
@@ -16570,6 +16887,10 @@ export namespace Prisma {
   export type JobPositionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    department?: boolean
+    isDefault?: boolean
+    organizationId?: boolean
+    organization?: boolean | JobPosition$organizationArgs<ExtArgs>
     members?: boolean | JobPosition$membersArgs<ExtArgs>
     userproject?: boolean | JobPosition$userprojectArgs<ExtArgs>
     _count?: boolean | JobPositionCountOutputTypeDefaultArgs<ExtArgs>
@@ -16578,36 +16899,56 @@ export namespace Prisma {
   export type JobPositionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    department?: boolean
+    isDefault?: boolean
+    organizationId?: boolean
+    organization?: boolean | JobPosition$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["jobPosition"]>
 
   export type JobPositionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    department?: boolean
+    isDefault?: boolean
+    organizationId?: boolean
+    organization?: boolean | JobPosition$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["jobPosition"]>
 
   export type JobPositionSelectScalar = {
     id?: boolean
     name?: boolean
+    department?: boolean
+    isDefault?: boolean
+    organizationId?: boolean
   }
 
-  export type JobPositionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name", ExtArgs["result"]["jobPosition"]>
+  export type JobPositionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "department" | "isDefault" | "organizationId", ExtArgs["result"]["jobPosition"]>
   export type JobPositionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | JobPosition$organizationArgs<ExtArgs>
     members?: boolean | JobPosition$membersArgs<ExtArgs>
     userproject?: boolean | JobPosition$userprojectArgs<ExtArgs>
     _count?: boolean | JobPositionCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type JobPositionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type JobPositionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type JobPositionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | JobPosition$organizationArgs<ExtArgs>
+  }
+  export type JobPositionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | JobPosition$organizationArgs<ExtArgs>
+  }
 
   export type $JobPositionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "JobPosition"
     objects: {
+      organization: Prisma.$OrganizationPayload<ExtArgs> | null
       members: Prisma.$UserJobPositionPayload<ExtArgs>[]
       userproject: Prisma.$UserProjectPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
+      department: string | null
+      isDefault: boolean
+      organizationId: string | null
     }, ExtArgs["result"]["jobPosition"]>
     composites: {}
   }
@@ -17002,6 +17343,7 @@ export namespace Prisma {
    */
   export interface Prisma__JobPositionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends JobPosition$organizationArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$organizationArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     members<T extends JobPosition$membersArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserJobPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     userproject<T extends JobPosition$userprojectArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$userprojectArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -17035,6 +17377,9 @@ export namespace Prisma {
   interface JobPositionFieldRefs {
     readonly id: FieldRef<"JobPosition", 'String'>
     readonly name: FieldRef<"JobPosition", 'String'>
+    readonly department: FieldRef<"JobPosition", 'String'>
+    readonly isDefault: FieldRef<"JobPosition", 'Boolean'>
+    readonly organizationId: FieldRef<"JobPosition", 'String'>
   }
     
 
@@ -17284,6 +17629,10 @@ export namespace Prisma {
      */
     data: JobPositionCreateManyInput | JobPositionCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -17354,6 +17703,10 @@ export namespace Prisma {
      * Limit how many JobPositions to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -17420,6 +17773,25 @@ export namespace Prisma {
      * Limit how many JobPositions to delete.
      */
     limit?: number
+  }
+
+  /**
+   * JobPosition.organization
+   */
+  export type JobPosition$organizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Organization
+     */
+    select?: OrganizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Organization
+     */
+    omit?: OrganizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationInclude<ExtArgs> | null
+    where?: OrganizationWhereInput
   }
 
   /**
@@ -18738,6 +19110,7 @@ export namespace Prisma {
     sound?: boolean | Asset$soundArgs<ExtArgs>
     storyboard?: boolean | Asset$storyboardArgs<ExtArgs>
     designCategory?: boolean | Asset$designCategoryArgs<ExtArgs>
+    comment?: boolean | Asset$commentArgs<ExtArgs>
     tasks?: boolean | Asset$tasksArgs<ExtArgs>
     _count?: boolean | AssetCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["asset"]>
@@ -18802,6 +19175,7 @@ export namespace Prisma {
     sound?: boolean | Asset$soundArgs<ExtArgs>
     storyboard?: boolean | Asset$storyboardArgs<ExtArgs>
     designCategory?: boolean | Asset$designCategoryArgs<ExtArgs>
+    comment?: boolean | Asset$commentArgs<ExtArgs>
     tasks?: boolean | Asset$tasksArgs<ExtArgs>
     _count?: boolean | AssetCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -18829,6 +19203,7 @@ export namespace Prisma {
       sound: Prisma.$SoundPayload<ExtArgs> | null
       storyboard: Prisma.$StoryboardPayload<ExtArgs> | null
       designCategory: Prisma.$DesignCategoryPayload<ExtArgs> | null
+      comment: Prisma.$CommentPayload<ExtArgs>[]
       tasks: Prisma.$TaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -19247,6 +19622,7 @@ export namespace Prisma {
     sound<T extends Asset$soundArgs<ExtArgs> = {}>(args?: Subset<T, Asset$soundArgs<ExtArgs>>): Prisma__SoundClient<$Result.GetResult<Prisma.$SoundPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     storyboard<T extends Asset$storyboardArgs<ExtArgs> = {}>(args?: Subset<T, Asset$storyboardArgs<ExtArgs>>): Prisma__StoryboardClient<$Result.GetResult<Prisma.$StoryboardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     designCategory<T extends Asset$designCategoryArgs<ExtArgs> = {}>(args?: Subset<T, Asset$designCategoryArgs<ExtArgs>>): Prisma__DesignCategoryClient<$Result.GetResult<Prisma.$DesignCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    comment<T extends Asset$commentArgs<ExtArgs> = {}>(args?: Subset<T, Asset$commentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tasks<T extends Asset$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Asset$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -19836,6 +20212,30 @@ export namespace Prisma {
   }
 
   /**
+   * Asset.comment
+   */
+  export type Asset$commentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    where?: CommentWhereInput
+    orderBy?: CommentOrderByWithRelationInput | CommentOrderByWithRelationInput[]
+    cursor?: CommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommentScalarFieldEnum | CommentScalarFieldEnum[]
+  }
+
+  /**
    * Asset.tasks
    */
   export type Asset$tasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19875,6 +20275,2316 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AssetInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Comment
+   */
+
+  export type AggregateComment = {
+    _count: CommentCountAggregateOutputType | null
+    _avg: CommentAvgAggregateOutputType | null
+    _sum: CommentSumAggregateOutputType | null
+    _min: CommentMinAggregateOutputType | null
+    _max: CommentMaxAggregateOutputType | null
+  }
+
+  export type CommentAvgAggregateOutputType = {
+    timecode: number | null
+  }
+
+  export type CommentSumAggregateOutputType = {
+    timecode: number | null
+  }
+
+  export type CommentMinAggregateOutputType = {
+    id: string | null
+    body: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    versionId: string | null
+    timecode: number | null
+    assetId: string | null
+    authorId: string | null
+  }
+
+  export type CommentMaxAggregateOutputType = {
+    id: string | null
+    body: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    versionId: string | null
+    timecode: number | null
+    assetId: string | null
+    authorId: string | null
+  }
+
+  export type CommentCountAggregateOutputType = {
+    id: number
+    body: number
+    createdAt: number
+    updatedAt: number
+    versionId: number
+    timecode: number
+    assetId: number
+    authorId: number
+    _all: number
+  }
+
+
+  export type CommentAvgAggregateInputType = {
+    timecode?: true
+  }
+
+  export type CommentSumAggregateInputType = {
+    timecode?: true
+  }
+
+  export type CommentMinAggregateInputType = {
+    id?: true
+    body?: true
+    createdAt?: true
+    updatedAt?: true
+    versionId?: true
+    timecode?: true
+    assetId?: true
+    authorId?: true
+  }
+
+  export type CommentMaxAggregateInputType = {
+    id?: true
+    body?: true
+    createdAt?: true
+    updatedAt?: true
+    versionId?: true
+    timecode?: true
+    assetId?: true
+    authorId?: true
+  }
+
+  export type CommentCountAggregateInputType = {
+    id?: true
+    body?: true
+    createdAt?: true
+    updatedAt?: true
+    versionId?: true
+    timecode?: true
+    assetId?: true
+    authorId?: true
+    _all?: true
+  }
+
+  export type CommentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Comment to aggregate.
+     */
+    where?: CommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Comments to fetch.
+     */
+    orderBy?: CommentOrderByWithRelationInput | CommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Comments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Comments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Comments
+    **/
+    _count?: true | CommentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CommentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CommentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommentMaxAggregateInputType
+  }
+
+  export type GetCommentAggregateType<T extends CommentAggregateArgs> = {
+        [P in keyof T & keyof AggregateComment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateComment[P]>
+      : GetScalarType<T[P], AggregateComment[P]>
+  }
+
+
+
+
+  export type CommentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommentWhereInput
+    orderBy?: CommentOrderByWithAggregationInput | CommentOrderByWithAggregationInput[]
+    by: CommentScalarFieldEnum[] | CommentScalarFieldEnum
+    having?: CommentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommentCountAggregateInputType | true
+    _avg?: CommentAvgAggregateInputType
+    _sum?: CommentSumAggregateInputType
+    _min?: CommentMinAggregateInputType
+    _max?: CommentMaxAggregateInputType
+  }
+
+  export type CommentGroupByOutputType = {
+    id: string
+    body: string
+    createdAt: Date
+    updatedAt: Date
+    versionId: string | null
+    timecode: number | null
+    assetId: string
+    authorId: string | null
+    _count: CommentCountAggregateOutputType | null
+    _avg: CommentAvgAggregateOutputType | null
+    _sum: CommentSumAggregateOutputType | null
+    _min: CommentMinAggregateOutputType | null
+    _max: CommentMaxAggregateOutputType | null
+  }
+
+  type GetCommentGroupByPayload<T extends CommentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommentGroupByOutputType[P]>
+            : GetScalarType<T[P], CommentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    body?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    versionId?: boolean
+    timecode?: boolean
+    assetId?: boolean
+    authorId?: boolean
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    author?: boolean | Comment$authorArgs<ExtArgs>
+    attachments?: boolean | Comment$attachmentsArgs<ExtArgs>
+    _count?: boolean | CommentCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["comment"]>
+
+  export type CommentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    body?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    versionId?: boolean
+    timecode?: boolean
+    assetId?: boolean
+    authorId?: boolean
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    author?: boolean | Comment$authorArgs<ExtArgs>
+  }, ExtArgs["result"]["comment"]>
+
+  export type CommentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    body?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    versionId?: boolean
+    timecode?: boolean
+    assetId?: boolean
+    authorId?: boolean
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    author?: boolean | Comment$authorArgs<ExtArgs>
+  }, ExtArgs["result"]["comment"]>
+
+  export type CommentSelectScalar = {
+    id?: boolean
+    body?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    versionId?: boolean
+    timecode?: boolean
+    assetId?: boolean
+    authorId?: boolean
+  }
+
+  export type CommentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "body" | "createdAt" | "updatedAt" | "versionId" | "timecode" | "assetId" | "authorId", ExtArgs["result"]["comment"]>
+  export type CommentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    author?: boolean | Comment$authorArgs<ExtArgs>
+    attachments?: boolean | Comment$attachmentsArgs<ExtArgs>
+    _count?: boolean | CommentCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CommentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    author?: boolean | Comment$authorArgs<ExtArgs>
+  }
+  export type CommentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    author?: boolean | Comment$authorArgs<ExtArgs>
+  }
+
+  export type $CommentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Comment"
+    objects: {
+      asset: Prisma.$AssetPayload<ExtArgs>
+      author: Prisma.$UserPayload<ExtArgs> | null
+      attachments: Prisma.$CommentAttachmentPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      body: string
+      createdAt: Date
+      updatedAt: Date
+      versionId: string | null
+      timecode: number | null
+      assetId: string
+      authorId: string | null
+    }, ExtArgs["result"]["comment"]>
+    composites: {}
+  }
+
+  type CommentGetPayload<S extends boolean | null | undefined | CommentDefaultArgs> = $Result.GetResult<Prisma.$CommentPayload, S>
+
+  type CommentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommentCountAggregateInputType | true
+    }
+
+  export interface CommentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Comment'], meta: { name: 'Comment' } }
+    /**
+     * Find zero or one Comment that matches the filter.
+     * @param {CommentFindUniqueArgs} args - Arguments to find a Comment
+     * @example
+     * // Get one Comment
+     * const comment = await prisma.comment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommentFindUniqueArgs>(args: SelectSubset<T, CommentFindUniqueArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Comment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommentFindUniqueOrThrowArgs} args - Arguments to find a Comment
+     * @example
+     * // Get one Comment
+     * const comment = await prisma.comment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommentFindUniqueOrThrowArgs>(args: SelectSubset<T, CommentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Comment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentFindFirstArgs} args - Arguments to find a Comment
+     * @example
+     * // Get one Comment
+     * const comment = await prisma.comment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommentFindFirstArgs>(args?: SelectSubset<T, CommentFindFirstArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Comment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentFindFirstOrThrowArgs} args - Arguments to find a Comment
+     * @example
+     * // Get one Comment
+     * const comment = await prisma.comment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommentFindFirstOrThrowArgs>(args?: SelectSubset<T, CommentFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Comments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Comments
+     * const comments = await prisma.comment.findMany()
+     * 
+     * // Get first 10 Comments
+     * const comments = await prisma.comment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const commentWithIdOnly = await prisma.comment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommentFindManyArgs>(args?: SelectSubset<T, CommentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Comment.
+     * @param {CommentCreateArgs} args - Arguments to create a Comment.
+     * @example
+     * // Create one Comment
+     * const Comment = await prisma.comment.create({
+     *   data: {
+     *     // ... data to create a Comment
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommentCreateArgs>(args: SelectSubset<T, CommentCreateArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Comments.
+     * @param {CommentCreateManyArgs} args - Arguments to create many Comments.
+     * @example
+     * // Create many Comments
+     * const comment = await prisma.comment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommentCreateManyArgs>(args?: SelectSubset<T, CommentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Comments and returns the data saved in the database.
+     * @param {CommentCreateManyAndReturnArgs} args - Arguments to create many Comments.
+     * @example
+     * // Create many Comments
+     * const comment = await prisma.comment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Comments and only return the `id`
+     * const commentWithIdOnly = await prisma.comment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommentCreateManyAndReturnArgs>(args?: SelectSubset<T, CommentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Comment.
+     * @param {CommentDeleteArgs} args - Arguments to delete one Comment.
+     * @example
+     * // Delete one Comment
+     * const Comment = await prisma.comment.delete({
+     *   where: {
+     *     // ... filter to delete one Comment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommentDeleteArgs>(args: SelectSubset<T, CommentDeleteArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Comment.
+     * @param {CommentUpdateArgs} args - Arguments to update one Comment.
+     * @example
+     * // Update one Comment
+     * const comment = await prisma.comment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommentUpdateArgs>(args: SelectSubset<T, CommentUpdateArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Comments.
+     * @param {CommentDeleteManyArgs} args - Arguments to filter Comments to delete.
+     * @example
+     * // Delete a few Comments
+     * const { count } = await prisma.comment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommentDeleteManyArgs>(args?: SelectSubset<T, CommentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Comments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Comments
+     * const comment = await prisma.comment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommentUpdateManyArgs>(args: SelectSubset<T, CommentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Comments and returns the data updated in the database.
+     * @param {CommentUpdateManyAndReturnArgs} args - Arguments to update many Comments.
+     * @example
+     * // Update many Comments
+     * const comment = await prisma.comment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Comments and only return the `id`
+     * const commentWithIdOnly = await prisma.comment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommentUpdateManyAndReturnArgs>(args: SelectSubset<T, CommentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Comment.
+     * @param {CommentUpsertArgs} args - Arguments to update or create a Comment.
+     * @example
+     * // Update or create a Comment
+     * const comment = await prisma.comment.upsert({
+     *   create: {
+     *     // ... data to create a Comment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Comment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommentUpsertArgs>(args: SelectSubset<T, CommentUpsertArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Comments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentCountArgs} args - Arguments to filter Comments to count.
+     * @example
+     * // Count the number of Comments
+     * const count = await prisma.comment.count({
+     *   where: {
+     *     // ... the filter for the Comments we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommentCountArgs>(
+      args?: Subset<T, CommentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Comment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommentAggregateArgs>(args: Subset<T, CommentAggregateArgs>): Prisma.PrismaPromise<GetCommentAggregateType<T>>
+
+    /**
+     * Group by Comment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommentGroupByArgs['orderBy'] }
+        : { orderBy?: CommentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Comment model
+   */
+  readonly fields: CommentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Comment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    asset<T extends AssetDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AssetDefaultArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    author<T extends Comment$authorArgs<ExtArgs> = {}>(args?: Subset<T, Comment$authorArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    attachments<T extends Comment$attachmentsArgs<ExtArgs> = {}>(args?: Subset<T, Comment$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Comment model
+   */
+  interface CommentFieldRefs {
+    readonly id: FieldRef<"Comment", 'String'>
+    readonly body: FieldRef<"Comment", 'String'>
+    readonly createdAt: FieldRef<"Comment", 'DateTime'>
+    readonly updatedAt: FieldRef<"Comment", 'DateTime'>
+    readonly versionId: FieldRef<"Comment", 'String'>
+    readonly timecode: FieldRef<"Comment", 'Float'>
+    readonly assetId: FieldRef<"Comment", 'String'>
+    readonly authorId: FieldRef<"Comment", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Comment findUnique
+   */
+  export type CommentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * Filter, which Comment to fetch.
+     */
+    where: CommentWhereUniqueInput
+  }
+
+  /**
+   * Comment findUniqueOrThrow
+   */
+  export type CommentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * Filter, which Comment to fetch.
+     */
+    where: CommentWhereUniqueInput
+  }
+
+  /**
+   * Comment findFirst
+   */
+  export type CommentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * Filter, which Comment to fetch.
+     */
+    where?: CommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Comments to fetch.
+     */
+    orderBy?: CommentOrderByWithRelationInput | CommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Comments.
+     */
+    cursor?: CommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Comments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Comments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Comments.
+     */
+    distinct?: CommentScalarFieldEnum | CommentScalarFieldEnum[]
+  }
+
+  /**
+   * Comment findFirstOrThrow
+   */
+  export type CommentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * Filter, which Comment to fetch.
+     */
+    where?: CommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Comments to fetch.
+     */
+    orderBy?: CommentOrderByWithRelationInput | CommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Comments.
+     */
+    cursor?: CommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Comments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Comments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Comments.
+     */
+    distinct?: CommentScalarFieldEnum | CommentScalarFieldEnum[]
+  }
+
+  /**
+   * Comment findMany
+   */
+  export type CommentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * Filter, which Comments to fetch.
+     */
+    where?: CommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Comments to fetch.
+     */
+    orderBy?: CommentOrderByWithRelationInput | CommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Comments.
+     */
+    cursor?: CommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Comments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Comments.
+     */
+    skip?: number
+    distinct?: CommentScalarFieldEnum | CommentScalarFieldEnum[]
+  }
+
+  /**
+   * Comment create
+   */
+  export type CommentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Comment.
+     */
+    data: XOR<CommentCreateInput, CommentUncheckedCreateInput>
+  }
+
+  /**
+   * Comment createMany
+   */
+  export type CommentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Comments.
+     */
+    data: CommentCreateManyInput | CommentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Comment createManyAndReturn
+   */
+  export type CommentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * The data used to create many Comments.
+     */
+    data: CommentCreateManyInput | CommentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Comment update
+   */
+  export type CommentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Comment.
+     */
+    data: XOR<CommentUpdateInput, CommentUncheckedUpdateInput>
+    /**
+     * Choose, which Comment to update.
+     */
+    where: CommentWhereUniqueInput
+  }
+
+  /**
+   * Comment updateMany
+   */
+  export type CommentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Comments.
+     */
+    data: XOR<CommentUpdateManyMutationInput, CommentUncheckedUpdateManyInput>
+    /**
+     * Filter which Comments to update
+     */
+    where?: CommentWhereInput
+    /**
+     * Limit how many Comments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Comment updateManyAndReturn
+   */
+  export type CommentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * The data used to update Comments.
+     */
+    data: XOR<CommentUpdateManyMutationInput, CommentUncheckedUpdateManyInput>
+    /**
+     * Filter which Comments to update
+     */
+    where?: CommentWhereInput
+    /**
+     * Limit how many Comments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Comment upsert
+   */
+  export type CommentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Comment to update in case it exists.
+     */
+    where: CommentWhereUniqueInput
+    /**
+     * In case the Comment found by the `where` argument doesn't exist, create a new Comment with this data.
+     */
+    create: XOR<CommentCreateInput, CommentUncheckedCreateInput>
+    /**
+     * In case the Comment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommentUpdateInput, CommentUncheckedUpdateInput>
+  }
+
+  /**
+   * Comment delete
+   */
+  export type CommentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    /**
+     * Filter which Comment to delete.
+     */
+    where: CommentWhereUniqueInput
+  }
+
+  /**
+   * Comment deleteMany
+   */
+  export type CommentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Comments to delete
+     */
+    where?: CommentWhereInput
+    /**
+     * Limit how many Comments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Comment.author
+   */
+  export type Comment$authorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Comment.attachments
+   */
+  export type Comment$attachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    where?: CommentAttachmentWhereInput
+    orderBy?: CommentAttachmentOrderByWithRelationInput | CommentAttachmentOrderByWithRelationInput[]
+    cursor?: CommentAttachmentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommentAttachmentScalarFieldEnum | CommentAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * Comment without action
+   */
+  export type CommentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommentAttachment
+   */
+
+  export type AggregateCommentAttachment = {
+    _count: CommentAttachmentCountAggregateOutputType | null
+    _avg: CommentAttachmentAvgAggregateOutputType | null
+    _sum: CommentAttachmentSumAggregateOutputType | null
+    _min: CommentAttachmentMinAggregateOutputType | null
+    _max: CommentAttachmentMaxAggregateOutputType | null
+  }
+
+  export type CommentAttachmentAvgAggregateOutputType = {
+    width: number | null
+    height: number | null
+  }
+
+  export type CommentAttachmentSumAggregateOutputType = {
+    width: number | null
+    height: number | null
+  }
+
+  export type CommentAttachmentMinAggregateOutputType = {
+    id: string | null
+    createdAt: Date | null
+    commentId: string | null
+    url: string | null
+    publicId: string | null
+    width: number | null
+    height: number | null
+  }
+
+  export type CommentAttachmentMaxAggregateOutputType = {
+    id: string | null
+    createdAt: Date | null
+    commentId: string | null
+    url: string | null
+    publicId: string | null
+    width: number | null
+    height: number | null
+  }
+
+  export type CommentAttachmentCountAggregateOutputType = {
+    id: number
+    createdAt: number
+    commentId: number
+    url: number
+    publicId: number
+    width: number
+    height: number
+    _all: number
+  }
+
+
+  export type CommentAttachmentAvgAggregateInputType = {
+    width?: true
+    height?: true
+  }
+
+  export type CommentAttachmentSumAggregateInputType = {
+    width?: true
+    height?: true
+  }
+
+  export type CommentAttachmentMinAggregateInputType = {
+    id?: true
+    createdAt?: true
+    commentId?: true
+    url?: true
+    publicId?: true
+    width?: true
+    height?: true
+  }
+
+  export type CommentAttachmentMaxAggregateInputType = {
+    id?: true
+    createdAt?: true
+    commentId?: true
+    url?: true
+    publicId?: true
+    width?: true
+    height?: true
+  }
+
+  export type CommentAttachmentCountAggregateInputType = {
+    id?: true
+    createdAt?: true
+    commentId?: true
+    url?: true
+    publicId?: true
+    width?: true
+    height?: true
+    _all?: true
+  }
+
+  export type CommentAttachmentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommentAttachment to aggregate.
+     */
+    where?: CommentAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommentAttachments to fetch.
+     */
+    orderBy?: CommentAttachmentOrderByWithRelationInput | CommentAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommentAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommentAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommentAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommentAttachments
+    **/
+    _count?: true | CommentAttachmentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CommentAttachmentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CommentAttachmentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommentAttachmentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommentAttachmentMaxAggregateInputType
+  }
+
+  export type GetCommentAttachmentAggregateType<T extends CommentAttachmentAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommentAttachment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommentAttachment[P]>
+      : GetScalarType<T[P], AggregateCommentAttachment[P]>
+  }
+
+
+
+
+  export type CommentAttachmentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommentAttachmentWhereInput
+    orderBy?: CommentAttachmentOrderByWithAggregationInput | CommentAttachmentOrderByWithAggregationInput[]
+    by: CommentAttachmentScalarFieldEnum[] | CommentAttachmentScalarFieldEnum
+    having?: CommentAttachmentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommentAttachmentCountAggregateInputType | true
+    _avg?: CommentAttachmentAvgAggregateInputType
+    _sum?: CommentAttachmentSumAggregateInputType
+    _min?: CommentAttachmentMinAggregateInputType
+    _max?: CommentAttachmentMaxAggregateInputType
+  }
+
+  export type CommentAttachmentGroupByOutputType = {
+    id: string
+    createdAt: Date
+    commentId: string
+    url: string
+    publicId: string
+    width: number | null
+    height: number | null
+    _count: CommentAttachmentCountAggregateOutputType | null
+    _avg: CommentAttachmentAvgAggregateOutputType | null
+    _sum: CommentAttachmentSumAggregateOutputType | null
+    _min: CommentAttachmentMinAggregateOutputType | null
+    _max: CommentAttachmentMaxAggregateOutputType | null
+  }
+
+  type GetCommentAttachmentGroupByPayload<T extends CommentAttachmentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommentAttachmentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommentAttachmentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommentAttachmentGroupByOutputType[P]>
+            : GetScalarType<T[P], CommentAttachmentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommentAttachmentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    createdAt?: boolean
+    commentId?: boolean
+    url?: boolean
+    publicId?: boolean
+    width?: boolean
+    height?: boolean
+    comment?: boolean | CommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["commentAttachment"]>
+
+  export type CommentAttachmentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    createdAt?: boolean
+    commentId?: boolean
+    url?: boolean
+    publicId?: boolean
+    width?: boolean
+    height?: boolean
+    comment?: boolean | CommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["commentAttachment"]>
+
+  export type CommentAttachmentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    createdAt?: boolean
+    commentId?: boolean
+    url?: boolean
+    publicId?: boolean
+    width?: boolean
+    height?: boolean
+    comment?: boolean | CommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["commentAttachment"]>
+
+  export type CommentAttachmentSelectScalar = {
+    id?: boolean
+    createdAt?: boolean
+    commentId?: boolean
+    url?: boolean
+    publicId?: boolean
+    width?: boolean
+    height?: boolean
+  }
+
+  export type CommentAttachmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "commentId" | "url" | "publicId" | "width" | "height", ExtArgs["result"]["commentAttachment"]>
+  export type CommentAttachmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | CommentDefaultArgs<ExtArgs>
+  }
+  export type CommentAttachmentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | CommentDefaultArgs<ExtArgs>
+  }
+  export type CommentAttachmentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | CommentDefaultArgs<ExtArgs>
+  }
+
+  export type $CommentAttachmentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommentAttachment"
+    objects: {
+      comment: Prisma.$CommentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      createdAt: Date
+      commentId: string
+      url: string
+      publicId: string
+      width: number | null
+      height: number | null
+    }, ExtArgs["result"]["commentAttachment"]>
+    composites: {}
+  }
+
+  type CommentAttachmentGetPayload<S extends boolean | null | undefined | CommentAttachmentDefaultArgs> = $Result.GetResult<Prisma.$CommentAttachmentPayload, S>
+
+  type CommentAttachmentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommentAttachmentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommentAttachmentCountAggregateInputType | true
+    }
+
+  export interface CommentAttachmentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommentAttachment'], meta: { name: 'CommentAttachment' } }
+    /**
+     * Find zero or one CommentAttachment that matches the filter.
+     * @param {CommentAttachmentFindUniqueArgs} args - Arguments to find a CommentAttachment
+     * @example
+     * // Get one CommentAttachment
+     * const commentAttachment = await prisma.commentAttachment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommentAttachmentFindUniqueArgs>(args: SelectSubset<T, CommentAttachmentFindUniqueArgs<ExtArgs>>): Prisma__CommentAttachmentClient<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommentAttachment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommentAttachmentFindUniqueOrThrowArgs} args - Arguments to find a CommentAttachment
+     * @example
+     * // Get one CommentAttachment
+     * const commentAttachment = await prisma.commentAttachment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommentAttachmentFindUniqueOrThrowArgs>(args: SelectSubset<T, CommentAttachmentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommentAttachmentClient<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommentAttachment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentAttachmentFindFirstArgs} args - Arguments to find a CommentAttachment
+     * @example
+     * // Get one CommentAttachment
+     * const commentAttachment = await prisma.commentAttachment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommentAttachmentFindFirstArgs>(args?: SelectSubset<T, CommentAttachmentFindFirstArgs<ExtArgs>>): Prisma__CommentAttachmentClient<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommentAttachment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentAttachmentFindFirstOrThrowArgs} args - Arguments to find a CommentAttachment
+     * @example
+     * // Get one CommentAttachment
+     * const commentAttachment = await prisma.commentAttachment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommentAttachmentFindFirstOrThrowArgs>(args?: SelectSubset<T, CommentAttachmentFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommentAttachmentClient<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommentAttachments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentAttachmentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommentAttachments
+     * const commentAttachments = await prisma.commentAttachment.findMany()
+     * 
+     * // Get first 10 CommentAttachments
+     * const commentAttachments = await prisma.commentAttachment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const commentAttachmentWithIdOnly = await prisma.commentAttachment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommentAttachmentFindManyArgs>(args?: SelectSubset<T, CommentAttachmentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommentAttachment.
+     * @param {CommentAttachmentCreateArgs} args - Arguments to create a CommentAttachment.
+     * @example
+     * // Create one CommentAttachment
+     * const CommentAttachment = await prisma.commentAttachment.create({
+     *   data: {
+     *     // ... data to create a CommentAttachment
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommentAttachmentCreateArgs>(args: SelectSubset<T, CommentAttachmentCreateArgs<ExtArgs>>): Prisma__CommentAttachmentClient<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommentAttachments.
+     * @param {CommentAttachmentCreateManyArgs} args - Arguments to create many CommentAttachments.
+     * @example
+     * // Create many CommentAttachments
+     * const commentAttachment = await prisma.commentAttachment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommentAttachmentCreateManyArgs>(args?: SelectSubset<T, CommentAttachmentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommentAttachments and returns the data saved in the database.
+     * @param {CommentAttachmentCreateManyAndReturnArgs} args - Arguments to create many CommentAttachments.
+     * @example
+     * // Create many CommentAttachments
+     * const commentAttachment = await prisma.commentAttachment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommentAttachments and only return the `id`
+     * const commentAttachmentWithIdOnly = await prisma.commentAttachment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommentAttachmentCreateManyAndReturnArgs>(args?: SelectSubset<T, CommentAttachmentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommentAttachment.
+     * @param {CommentAttachmentDeleteArgs} args - Arguments to delete one CommentAttachment.
+     * @example
+     * // Delete one CommentAttachment
+     * const CommentAttachment = await prisma.commentAttachment.delete({
+     *   where: {
+     *     // ... filter to delete one CommentAttachment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommentAttachmentDeleteArgs>(args: SelectSubset<T, CommentAttachmentDeleteArgs<ExtArgs>>): Prisma__CommentAttachmentClient<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommentAttachment.
+     * @param {CommentAttachmentUpdateArgs} args - Arguments to update one CommentAttachment.
+     * @example
+     * // Update one CommentAttachment
+     * const commentAttachment = await prisma.commentAttachment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommentAttachmentUpdateArgs>(args: SelectSubset<T, CommentAttachmentUpdateArgs<ExtArgs>>): Prisma__CommentAttachmentClient<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommentAttachments.
+     * @param {CommentAttachmentDeleteManyArgs} args - Arguments to filter CommentAttachments to delete.
+     * @example
+     * // Delete a few CommentAttachments
+     * const { count } = await prisma.commentAttachment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommentAttachmentDeleteManyArgs>(args?: SelectSubset<T, CommentAttachmentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommentAttachments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentAttachmentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommentAttachments
+     * const commentAttachment = await prisma.commentAttachment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommentAttachmentUpdateManyArgs>(args: SelectSubset<T, CommentAttachmentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommentAttachments and returns the data updated in the database.
+     * @param {CommentAttachmentUpdateManyAndReturnArgs} args - Arguments to update many CommentAttachments.
+     * @example
+     * // Update many CommentAttachments
+     * const commentAttachment = await prisma.commentAttachment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommentAttachments and only return the `id`
+     * const commentAttachmentWithIdOnly = await prisma.commentAttachment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommentAttachmentUpdateManyAndReturnArgs>(args: SelectSubset<T, CommentAttachmentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommentAttachment.
+     * @param {CommentAttachmentUpsertArgs} args - Arguments to update or create a CommentAttachment.
+     * @example
+     * // Update or create a CommentAttachment
+     * const commentAttachment = await prisma.commentAttachment.upsert({
+     *   create: {
+     *     // ... data to create a CommentAttachment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommentAttachment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommentAttachmentUpsertArgs>(args: SelectSubset<T, CommentAttachmentUpsertArgs<ExtArgs>>): Prisma__CommentAttachmentClient<$Result.GetResult<Prisma.$CommentAttachmentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommentAttachments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentAttachmentCountArgs} args - Arguments to filter CommentAttachments to count.
+     * @example
+     * // Count the number of CommentAttachments
+     * const count = await prisma.commentAttachment.count({
+     *   where: {
+     *     // ... the filter for the CommentAttachments we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommentAttachmentCountArgs>(
+      args?: Subset<T, CommentAttachmentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommentAttachmentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommentAttachment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentAttachmentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommentAttachmentAggregateArgs>(args: Subset<T, CommentAttachmentAggregateArgs>): Prisma.PrismaPromise<GetCommentAttachmentAggregateType<T>>
+
+    /**
+     * Group by CommentAttachment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommentAttachmentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommentAttachmentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommentAttachmentGroupByArgs['orderBy'] }
+        : { orderBy?: CommentAttachmentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommentAttachmentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommentAttachmentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommentAttachment model
+   */
+  readonly fields: CommentAttachmentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommentAttachment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommentAttachmentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    comment<T extends CommentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CommentDefaultArgs<ExtArgs>>): Prisma__CommentClient<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommentAttachment model
+   */
+  interface CommentAttachmentFieldRefs {
+    readonly id: FieldRef<"CommentAttachment", 'String'>
+    readonly createdAt: FieldRef<"CommentAttachment", 'DateTime'>
+    readonly commentId: FieldRef<"CommentAttachment", 'String'>
+    readonly url: FieldRef<"CommentAttachment", 'String'>
+    readonly publicId: FieldRef<"CommentAttachment", 'String'>
+    readonly width: FieldRef<"CommentAttachment", 'Int'>
+    readonly height: FieldRef<"CommentAttachment", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommentAttachment findUnique
+   */
+  export type CommentAttachmentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommentAttachment to fetch.
+     */
+    where: CommentAttachmentWhereUniqueInput
+  }
+
+  /**
+   * CommentAttachment findUniqueOrThrow
+   */
+  export type CommentAttachmentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommentAttachment to fetch.
+     */
+    where: CommentAttachmentWhereUniqueInput
+  }
+
+  /**
+   * CommentAttachment findFirst
+   */
+  export type CommentAttachmentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommentAttachment to fetch.
+     */
+    where?: CommentAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommentAttachments to fetch.
+     */
+    orderBy?: CommentAttachmentOrderByWithRelationInput | CommentAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommentAttachments.
+     */
+    cursor?: CommentAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommentAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommentAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommentAttachments.
+     */
+    distinct?: CommentAttachmentScalarFieldEnum | CommentAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * CommentAttachment findFirstOrThrow
+   */
+  export type CommentAttachmentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommentAttachment to fetch.
+     */
+    where?: CommentAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommentAttachments to fetch.
+     */
+    orderBy?: CommentAttachmentOrderByWithRelationInput | CommentAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommentAttachments.
+     */
+    cursor?: CommentAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommentAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommentAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommentAttachments.
+     */
+    distinct?: CommentAttachmentScalarFieldEnum | CommentAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * CommentAttachment findMany
+   */
+  export type CommentAttachmentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommentAttachments to fetch.
+     */
+    where?: CommentAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommentAttachments to fetch.
+     */
+    orderBy?: CommentAttachmentOrderByWithRelationInput | CommentAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommentAttachments.
+     */
+    cursor?: CommentAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommentAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommentAttachments.
+     */
+    skip?: number
+    distinct?: CommentAttachmentScalarFieldEnum | CommentAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * CommentAttachment create
+   */
+  export type CommentAttachmentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommentAttachment.
+     */
+    data: XOR<CommentAttachmentCreateInput, CommentAttachmentUncheckedCreateInput>
+  }
+
+  /**
+   * CommentAttachment createMany
+   */
+  export type CommentAttachmentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommentAttachments.
+     */
+    data: CommentAttachmentCreateManyInput | CommentAttachmentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommentAttachment createManyAndReturn
+   */
+  export type CommentAttachmentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommentAttachments.
+     */
+    data: CommentAttachmentCreateManyInput | CommentAttachmentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommentAttachment update
+   */
+  export type CommentAttachmentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommentAttachment.
+     */
+    data: XOR<CommentAttachmentUpdateInput, CommentAttachmentUncheckedUpdateInput>
+    /**
+     * Choose, which CommentAttachment to update.
+     */
+    where: CommentAttachmentWhereUniqueInput
+  }
+
+  /**
+   * CommentAttachment updateMany
+   */
+  export type CommentAttachmentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommentAttachments.
+     */
+    data: XOR<CommentAttachmentUpdateManyMutationInput, CommentAttachmentUncheckedUpdateManyInput>
+    /**
+     * Filter which CommentAttachments to update
+     */
+    where?: CommentAttachmentWhereInput
+    /**
+     * Limit how many CommentAttachments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommentAttachment updateManyAndReturn
+   */
+  export type CommentAttachmentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * The data used to update CommentAttachments.
+     */
+    data: XOR<CommentAttachmentUpdateManyMutationInput, CommentAttachmentUncheckedUpdateManyInput>
+    /**
+     * Filter which CommentAttachments to update
+     */
+    where?: CommentAttachmentWhereInput
+    /**
+     * Limit how many CommentAttachments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommentAttachment upsert
+   */
+  export type CommentAttachmentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommentAttachment to update in case it exists.
+     */
+    where: CommentAttachmentWhereUniqueInput
+    /**
+     * In case the CommentAttachment found by the `where` argument doesn't exist, create a new CommentAttachment with this data.
+     */
+    create: XOR<CommentAttachmentCreateInput, CommentAttachmentUncheckedCreateInput>
+    /**
+     * In case the CommentAttachment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommentAttachmentUpdateInput, CommentAttachmentUncheckedUpdateInput>
+  }
+
+  /**
+   * CommentAttachment delete
+   */
+  export type CommentAttachmentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter which CommentAttachment to delete.
+     */
+    where: CommentAttachmentWhereUniqueInput
+  }
+
+  /**
+   * CommentAttachment deleteMany
+   */
+  export type CommentAttachmentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommentAttachments to delete
+     */
+    where?: CommentAttachmentWhereInput
+    /**
+     * Limit how many CommentAttachments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommentAttachment without action
+   */
+  export type CommentAttachmentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommentAttachment
+     */
+    select?: CommentAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommentAttachment
+     */
+    omit?: CommentAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentAttachmentInclude<ExtArgs> | null
   }
 
 
@@ -46317,7 +49027,10 @@ export namespace Prisma {
 
   export const JobPositionScalarFieldEnum: {
     id: 'id',
-    name: 'name'
+    name: 'name',
+    department: 'department',
+    isDefault: 'isDefault',
+    organizationId: 'organizationId'
   };
 
   export type JobPositionScalarFieldEnum = (typeof JobPositionScalarFieldEnum)[keyof typeof JobPositionScalarFieldEnum]
@@ -46346,6 +49059,33 @@ export namespace Prisma {
   };
 
   export type AssetScalarFieldEnum = (typeof AssetScalarFieldEnum)[keyof typeof AssetScalarFieldEnum]
+
+
+  export const CommentScalarFieldEnum: {
+    id: 'id',
+    body: 'body',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    versionId: 'versionId',
+    timecode: 'timecode',
+    assetId: 'assetId',
+    authorId: 'authorId'
+  };
+
+  export type CommentScalarFieldEnum = (typeof CommentScalarFieldEnum)[keyof typeof CommentScalarFieldEnum]
+
+
+  export const CommentAttachmentScalarFieldEnum: {
+    id: 'id',
+    createdAt: 'createdAt',
+    commentId: 'commentId',
+    url: 'url',
+    publicId: 'publicId',
+    width: 'width',
+    height: 'height'
+  };
+
+  export type CommentAttachmentScalarFieldEnum = (typeof CommentAttachmentScalarFieldEnum)[keyof typeof CommentAttachmentScalarFieldEnum]
 
 
   export const TaskScalarFieldEnum: {
@@ -46796,6 +49536,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
    * Reference to a field of type 'TaskKind'
    */
   export type EnumTaskKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskKind'>
@@ -46834,20 +49588,6 @@ export namespace Prisma {
    * Reference to a field of type 'TaskPriority[]'
    */
   export type ListEnumTaskPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskPriority[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float'
-   */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float[]'
-   */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -46948,6 +49688,7 @@ export namespace Prisma {
     createdTasks?: TaskListRelationFilter
     notifications?: NotificationListRelationFilter
     sentNotifications?: NotificationListRelationFilter
+    comment?: CommentListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -46971,6 +49712,7 @@ export namespace Prisma {
     createdTasks?: TaskOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
     sentNotifications?: NotificationOrderByRelationAggregateInput
+    comment?: CommentOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -46997,6 +49739,7 @@ export namespace Prisma {
     createdTasks?: TaskListRelationFilter
     notifications?: NotificationListRelationFilter
     sentNotifications?: NotificationListRelationFilter
+    comment?: CommentListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -47308,6 +50051,7 @@ export namespace Prisma {
     members?: MembershipListRelationFilter
     projects?: ProjectListRelationFilter
     invites?: InviteListRelationFilter
+    jobposition?: JobPositionListRelationFilter
   }
 
   export type OrganizationOrderByWithRelationInput = {
@@ -47319,6 +50063,7 @@ export namespace Prisma {
     members?: MembershipOrderByRelationAggregateInput
     projects?: ProjectOrderByRelationAggregateInput
     invites?: InviteOrderByRelationAggregateInput
+    jobposition?: JobPositionOrderByRelationAggregateInput
   }
 
   export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -47333,6 +50078,7 @@ export namespace Prisma {
     members?: MembershipListRelationFilter
     projects?: ProjectListRelationFilter
     invites?: InviteListRelationFilter
+    jobposition?: JobPositionListRelationFilter
   }, "id">
 
   export type OrganizationOrderByWithAggregationInput = {
@@ -47628,6 +50374,10 @@ export namespace Prisma {
     NOT?: JobPositionWhereInput | JobPositionWhereInput[]
     id?: StringFilter<"JobPosition"> | string
     name?: StringFilter<"JobPosition"> | string
+    department?: StringNullableFilter<"JobPosition"> | string | null
+    isDefault?: BoolFilter<"JobPosition"> | boolean
+    organizationId?: StringNullableFilter<"JobPosition"> | string | null
+    organization?: XOR<OrganizationNullableScalarRelationFilter, OrganizationWhereInput> | null
     members?: UserJobPositionListRelationFilter
     userproject?: UserProjectListRelationFilter
   }
@@ -47635,23 +50385,35 @@ export namespace Prisma {
   export type JobPositionOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
+    department?: SortOrderInput | SortOrder
+    isDefault?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
+    organization?: OrganizationOrderByWithRelationInput
     members?: UserJobPositionOrderByRelationAggregateInput
     userproject?: UserProjectOrderByRelationAggregateInput
   }
 
   export type JobPositionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    organizationId_name?: JobPositionOrganizationIdNameCompoundUniqueInput
     AND?: JobPositionWhereInput | JobPositionWhereInput[]
     OR?: JobPositionWhereInput[]
     NOT?: JobPositionWhereInput | JobPositionWhereInput[]
     name?: StringFilter<"JobPosition"> | string
+    department?: StringNullableFilter<"JobPosition"> | string | null
+    isDefault?: BoolFilter<"JobPosition"> | boolean
+    organizationId?: StringNullableFilter<"JobPosition"> | string | null
+    organization?: XOR<OrganizationNullableScalarRelationFilter, OrganizationWhereInput> | null
     members?: UserJobPositionListRelationFilter
     userproject?: UserProjectListRelationFilter
-  }, "id">
+  }, "id" | "organizationId_name">
 
   export type JobPositionOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
+    department?: SortOrderInput | SortOrder
+    isDefault?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
     _count?: JobPositionCountOrderByAggregateInput
     _max?: JobPositionMaxOrderByAggregateInput
     _min?: JobPositionMinOrderByAggregateInput
@@ -47663,6 +50425,9 @@ export namespace Prisma {
     NOT?: JobPositionScalarWhereWithAggregatesInput | JobPositionScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"JobPosition"> | string
     name?: StringWithAggregatesFilter<"JobPosition"> | string
+    department?: StringNullableWithAggregatesFilter<"JobPosition"> | string | null
+    isDefault?: BoolWithAggregatesFilter<"JobPosition"> | boolean
+    organizationId?: StringNullableWithAggregatesFilter<"JobPosition"> | string | null
   }
 
   export type UserJobPositionWhereInput = {
@@ -47734,6 +50499,7 @@ export namespace Prisma {
     sound?: XOR<SoundNullableScalarRelationFilter, SoundWhereInput> | null
     storyboard?: XOR<StoryboardNullableScalarRelationFilter, StoryboardWhereInput> | null
     designCategory?: XOR<DesignCategoryNullableScalarRelationFilter, DesignCategoryWhereInput> | null
+    comment?: CommentListRelationFilter
     tasks?: TaskListRelationFilter
   }
 
@@ -47759,6 +50525,7 @@ export namespace Prisma {
     sound?: SoundOrderByWithRelationInput
     storyboard?: StoryboardOrderByWithRelationInput
     designCategory?: DesignCategoryOrderByWithRelationInput
+    comment?: CommentOrderByRelationAggregateInput
     tasks?: TaskOrderByRelationAggregateInput
   }
 
@@ -47787,6 +50554,7 @@ export namespace Prisma {
     sound?: XOR<SoundNullableScalarRelationFilter, SoundWhereInput> | null
     storyboard?: XOR<StoryboardNullableScalarRelationFilter, StoryboardWhereInput> | null
     designCategory?: XOR<DesignCategoryNullableScalarRelationFilter, DesignCategoryWhereInput> | null
+    comment?: CommentListRelationFilter
     tasks?: TaskListRelationFilter
   }, "id">
 
@@ -47822,6 +50590,151 @@ export namespace Prisma {
     endDate?: DateTimeNullableWithAggregatesFilter<"Asset"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Asset"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Asset"> | Date | string
+  }
+
+  export type CommentWhereInput = {
+    AND?: CommentWhereInput | CommentWhereInput[]
+    OR?: CommentWhereInput[]
+    NOT?: CommentWhereInput | CommentWhereInput[]
+    id?: StringFilter<"Comment"> | string
+    body?: StringFilter<"Comment"> | string
+    createdAt?: DateTimeFilter<"Comment"> | Date | string
+    updatedAt?: DateTimeFilter<"Comment"> | Date | string
+    versionId?: StringNullableFilter<"Comment"> | string | null
+    timecode?: FloatNullableFilter<"Comment"> | number | null
+    assetId?: StringFilter<"Comment"> | string
+    authorId?: StringNullableFilter<"Comment"> | string | null
+    asset?: XOR<AssetScalarRelationFilter, AssetWhereInput>
+    author?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    attachments?: CommentAttachmentListRelationFilter
+  }
+
+  export type CommentOrderByWithRelationInput = {
+    id?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    versionId?: SortOrderInput | SortOrder
+    timecode?: SortOrderInput | SortOrder
+    assetId?: SortOrder
+    authorId?: SortOrderInput | SortOrder
+    asset?: AssetOrderByWithRelationInput
+    author?: UserOrderByWithRelationInput
+    attachments?: CommentAttachmentOrderByRelationAggregateInput
+  }
+
+  export type CommentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CommentWhereInput | CommentWhereInput[]
+    OR?: CommentWhereInput[]
+    NOT?: CommentWhereInput | CommentWhereInput[]
+    body?: StringFilter<"Comment"> | string
+    createdAt?: DateTimeFilter<"Comment"> | Date | string
+    updatedAt?: DateTimeFilter<"Comment"> | Date | string
+    versionId?: StringNullableFilter<"Comment"> | string | null
+    timecode?: FloatNullableFilter<"Comment"> | number | null
+    assetId?: StringFilter<"Comment"> | string
+    authorId?: StringNullableFilter<"Comment"> | string | null
+    asset?: XOR<AssetScalarRelationFilter, AssetWhereInput>
+    author?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    attachments?: CommentAttachmentListRelationFilter
+  }, "id">
+
+  export type CommentOrderByWithAggregationInput = {
+    id?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    versionId?: SortOrderInput | SortOrder
+    timecode?: SortOrderInput | SortOrder
+    assetId?: SortOrder
+    authorId?: SortOrderInput | SortOrder
+    _count?: CommentCountOrderByAggregateInput
+    _avg?: CommentAvgOrderByAggregateInput
+    _max?: CommentMaxOrderByAggregateInput
+    _min?: CommentMinOrderByAggregateInput
+    _sum?: CommentSumOrderByAggregateInput
+  }
+
+  export type CommentScalarWhereWithAggregatesInput = {
+    AND?: CommentScalarWhereWithAggregatesInput | CommentScalarWhereWithAggregatesInput[]
+    OR?: CommentScalarWhereWithAggregatesInput[]
+    NOT?: CommentScalarWhereWithAggregatesInput | CommentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Comment"> | string
+    body?: StringWithAggregatesFilter<"Comment"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Comment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Comment"> | Date | string
+    versionId?: StringNullableWithAggregatesFilter<"Comment"> | string | null
+    timecode?: FloatNullableWithAggregatesFilter<"Comment"> | number | null
+    assetId?: StringWithAggregatesFilter<"Comment"> | string
+    authorId?: StringNullableWithAggregatesFilter<"Comment"> | string | null
+  }
+
+  export type CommentAttachmentWhereInput = {
+    AND?: CommentAttachmentWhereInput | CommentAttachmentWhereInput[]
+    OR?: CommentAttachmentWhereInput[]
+    NOT?: CommentAttachmentWhereInput | CommentAttachmentWhereInput[]
+    id?: StringFilter<"CommentAttachment"> | string
+    createdAt?: DateTimeFilter<"CommentAttachment"> | Date | string
+    commentId?: StringFilter<"CommentAttachment"> | string
+    url?: StringFilter<"CommentAttachment"> | string
+    publicId?: StringFilter<"CommentAttachment"> | string
+    width?: IntNullableFilter<"CommentAttachment"> | number | null
+    height?: IntNullableFilter<"CommentAttachment"> | number | null
+    comment?: XOR<CommentScalarRelationFilter, CommentWhereInput>
+  }
+
+  export type CommentAttachmentOrderByWithRelationInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    commentId?: SortOrder
+    url?: SortOrder
+    publicId?: SortOrder
+    width?: SortOrderInput | SortOrder
+    height?: SortOrderInput | SortOrder
+    comment?: CommentOrderByWithRelationInput
+  }
+
+  export type CommentAttachmentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CommentAttachmentWhereInput | CommentAttachmentWhereInput[]
+    OR?: CommentAttachmentWhereInput[]
+    NOT?: CommentAttachmentWhereInput | CommentAttachmentWhereInput[]
+    createdAt?: DateTimeFilter<"CommentAttachment"> | Date | string
+    commentId?: StringFilter<"CommentAttachment"> | string
+    url?: StringFilter<"CommentAttachment"> | string
+    publicId?: StringFilter<"CommentAttachment"> | string
+    width?: IntNullableFilter<"CommentAttachment"> | number | null
+    height?: IntNullableFilter<"CommentAttachment"> | number | null
+    comment?: XOR<CommentScalarRelationFilter, CommentWhereInput>
+  }, "id">
+
+  export type CommentAttachmentOrderByWithAggregationInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    commentId?: SortOrder
+    url?: SortOrder
+    publicId?: SortOrder
+    width?: SortOrderInput | SortOrder
+    height?: SortOrderInput | SortOrder
+    _count?: CommentAttachmentCountOrderByAggregateInput
+    _avg?: CommentAttachmentAvgOrderByAggregateInput
+    _max?: CommentAttachmentMaxOrderByAggregateInput
+    _min?: CommentAttachmentMinOrderByAggregateInput
+    _sum?: CommentAttachmentSumOrderByAggregateInput
+  }
+
+  export type CommentAttachmentScalarWhereWithAggregatesInput = {
+    AND?: CommentAttachmentScalarWhereWithAggregatesInput | CommentAttachmentScalarWhereWithAggregatesInput[]
+    OR?: CommentAttachmentScalarWhereWithAggregatesInput[]
+    NOT?: CommentAttachmentScalarWhereWithAggregatesInput | CommentAttachmentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommentAttachment"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"CommentAttachment"> | Date | string
+    commentId?: StringWithAggregatesFilter<"CommentAttachment"> | string
+    url?: StringWithAggregatesFilter<"CommentAttachment"> | string
+    publicId?: StringWithAggregatesFilter<"CommentAttachment"> | string
+    width?: IntNullableWithAggregatesFilter<"CommentAttachment"> | number | null
+    height?: IntNullableWithAggregatesFilter<"CommentAttachment"> | number | null
   }
 
   export type TaskWhereInput = {
@@ -49055,19 +51968,19 @@ export namespace Prisma {
 
   export type SoundFolderWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    projectId?: string
     AND?: SoundFolderWhereInput | SoundFolderWhereInput[]
     OR?: SoundFolderWhereInput[]
     NOT?: SoundFolderWhereInput | SoundFolderWhereInput[]
     name?: StringFilter<"SoundFolder"> | string
     createdAt?: DateTimeFilter<"SoundFolder"> | Date | string
     updatedAt?: DateTimeFilter<"SoundFolder"> | Date | string
+    projectId?: StringNullableFilter<"SoundFolder"> | string | null
     parentFolderId?: StringNullableFilter<"SoundFolder"> | string | null
     project?: XOR<ProjectNullableScalarRelationFilter, ProjectWhereInput> | null
     parentFolder?: XOR<SoundFolderNullableScalarRelationFilter, SoundFolderWhereInput> | null
     subFolders?: SoundFolderListRelationFilter
     sounds?: SoundListRelationFilter
-  }, "id" | "projectId">
+  }, "id">
 
   export type SoundFolderOrderByWithAggregationInput = {
     id?: SortOrder
@@ -49476,6 +52389,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -49499,6 +52413,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUpdateInput = {
@@ -49522,6 +52437,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -49545,6 +52461,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -49873,6 +52790,7 @@ export namespace Prisma {
     members?: MembershipCreateNestedManyWithoutOrganizationInput
     projects?: ProjectCreateNestedManyWithoutOrganizationInput
     invites?: InviteCreateNestedManyWithoutOrganizationInput
+    jobposition?: JobPositionCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateInput = {
@@ -49884,6 +52802,7 @@ export namespace Prisma {
     members?: MembershipUncheckedCreateNestedManyWithoutOrganizationInput
     projects?: ProjectUncheckedCreateNestedManyWithoutOrganizationInput
     invites?: InviteUncheckedCreateNestedManyWithoutOrganizationInput
+    jobposition?: JobPositionUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUpdateInput = {
@@ -49895,6 +52814,7 @@ export namespace Prisma {
     members?: MembershipUpdateManyWithoutOrganizationNestedInput
     projects?: ProjectUpdateManyWithoutOrganizationNestedInput
     invites?: InviteUpdateManyWithoutOrganizationNestedInput
+    jobposition?: JobPositionUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateInput = {
@@ -49906,6 +52826,7 @@ export namespace Prisma {
     members?: MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
     invites?: InviteUncheckedUpdateManyWithoutOrganizationNestedInput
+    jobposition?: JobPositionUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateManyInput = {
@@ -50194,6 +53115,9 @@ export namespace Prisma {
   export type JobPositionCreateInput = {
     id?: string
     name: string
+    department?: string | null
+    isDefault?: boolean
+    organization?: OrganizationCreateNestedOneWithoutJobpositionInput
     members?: UserJobPositionCreateNestedManyWithoutJobPositionInput
     userproject?: UserProjectCreateNestedManyWithoutJobPositionInput
   }
@@ -50201,6 +53125,9 @@ export namespace Prisma {
   export type JobPositionUncheckedCreateInput = {
     id?: string
     name: string
+    department?: string | null
+    isDefault?: boolean
+    organizationId?: string | null
     members?: UserJobPositionUncheckedCreateNestedManyWithoutJobPositionInput
     userproject?: UserProjectUncheckedCreateNestedManyWithoutJobPositionInput
   }
@@ -50208,6 +53135,9 @@ export namespace Prisma {
   export type JobPositionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    organization?: OrganizationUpdateOneWithoutJobpositionNestedInput
     members?: UserJobPositionUpdateManyWithoutJobPositionNestedInput
     userproject?: UserProjectUpdateManyWithoutJobPositionNestedInput
   }
@@ -50215,6 +53145,9 @@ export namespace Prisma {
   export type JobPositionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     members?: UserJobPositionUncheckedUpdateManyWithoutJobPositionNestedInput
     userproject?: UserProjectUncheckedUpdateManyWithoutJobPositionNestedInput
   }
@@ -50222,16 +53155,24 @@ export namespace Prisma {
   export type JobPositionCreateManyInput = {
     id?: string
     name: string
+    department?: string | null
+    isDefault?: boolean
+    organizationId?: string | null
   }
 
   export type JobPositionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type JobPositionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type UserJobPositionCreateInput = {
@@ -50287,6 +53228,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -50309,6 +53251,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -50331,6 +53274,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -50353,6 +53297,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -50393,6 +53338,154 @@ export namespace Prisma {
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommentCreateInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    asset: AssetCreateNestedOneWithoutCommentInput
+    author?: UserCreateNestedOneWithoutCommentInput
+    attachments?: CommentAttachmentCreateNestedManyWithoutCommentInput
+  }
+
+  export type CommentUncheckedCreateInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    assetId: string
+    authorId?: string | null
+    attachments?: CommentAttachmentUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type CommentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    asset?: AssetUpdateOneRequiredWithoutCommentNestedInput
+    author?: UserUpdateOneWithoutCommentNestedInput
+    attachments?: CommentAttachmentUpdateManyWithoutCommentNestedInput
+  }
+
+  export type CommentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    assetId?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: CommentAttachmentUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type CommentCreateManyInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    assetId: string
+    authorId?: string | null
+  }
+
+  export type CommentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type CommentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    assetId?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type CommentAttachmentCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    url: string
+    publicId: string
+    width?: number | null
+    height?: number | null
+    comment: CommentCreateNestedOneWithoutAttachmentsInput
+  }
+
+  export type CommentAttachmentUncheckedCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    commentId: string
+    url: string
+    publicId: string
+    width?: number | null
+    height?: number | null
+  }
+
+  export type CommentAttachmentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    url?: StringFieldUpdateOperationsInput | string
+    publicId?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    comment?: CommentUpdateOneRequiredWithoutAttachmentsNestedInput
+  }
+
+  export type CommentAttachmentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    publicId?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type CommentAttachmentCreateManyInput = {
+    id?: string
+    createdAt?: Date | string
+    commentId: string
+    url: string
+    publicId: string
+    width?: number | null
+    height?: number | null
+  }
+
+  export type CommentAttachmentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    url?: StringFieldUpdateOperationsInput | string
+    publicId?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type CommentAttachmentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    publicId?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type TaskCreateInput = {
@@ -52179,6 +55272,12 @@ export namespace Prisma {
     none?: NotificationWhereInput
   }
 
+  export type CommentListRelationFilter = {
+    every?: CommentWhereInput
+    some?: CommentWhereInput
+    none?: CommentWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -52217,6 +55316,10 @@ export namespace Prisma {
   }
 
   export type NotificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CommentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -52555,11 +55658,21 @@ export namespace Prisma {
     none?: InviteWhereInput
   }
 
+  export type JobPositionListRelationFilter = {
+    every?: JobPositionWhereInput
+    some?: JobPositionWhereInput
+    none?: JobPositionWhereInput
+  }
+
   export type ProjectOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type InviteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type JobPositionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -52801,19 +55914,38 @@ export namespace Prisma {
     _max?: NestedEnumProjectRoleFilter<$PrismaModel>
   }
 
+  export type OrganizationNullableScalarRelationFilter = {
+    is?: OrganizationWhereInput | null
+    isNot?: OrganizationWhereInput | null
+  }
+
+  export type JobPositionOrganizationIdNameCompoundUniqueInput = {
+    organizationId: string
+    name: string
+  }
+
   export type JobPositionCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    department?: SortOrder
+    isDefault?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type JobPositionMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    department?: SortOrder
+    isDefault?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type JobPositionMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    department?: SortOrder
+    isDefault?: SortOrder
+    organizationId?: SortOrder
   }
 
   export type JobPositionScalarRelationFilter = {
@@ -52938,6 +56070,134 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAssetTypeFilter<$PrismaModel>
     _max?: NestedEnumAssetTypeFilter<$PrismaModel>
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type AssetScalarRelationFilter = {
+    is?: AssetWhereInput
+    isNot?: AssetWhereInput
+  }
+
+  export type CommentAttachmentListRelationFilter = {
+    every?: CommentAttachmentWhereInput
+    some?: CommentAttachmentWhereInput
+    none?: CommentAttachmentWhereInput
+  }
+
+  export type CommentAttachmentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CommentCountOrderByAggregateInput = {
+    id?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    versionId?: SortOrder
+    timecode?: SortOrder
+    assetId?: SortOrder
+    authorId?: SortOrder
+  }
+
+  export type CommentAvgOrderByAggregateInput = {
+    timecode?: SortOrder
+  }
+
+  export type CommentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    versionId?: SortOrder
+    timecode?: SortOrder
+    assetId?: SortOrder
+    authorId?: SortOrder
+  }
+
+  export type CommentMinOrderByAggregateInput = {
+    id?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    versionId?: SortOrder
+    timecode?: SortOrder
+    assetId?: SortOrder
+    authorId?: SortOrder
+  }
+
+  export type CommentSumOrderByAggregateInput = {
+    timecode?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type CommentScalarRelationFilter = {
+    is?: CommentWhereInput
+    isNot?: CommentWhereInput
+  }
+
+  export type CommentAttachmentCountOrderByAggregateInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    commentId?: SortOrder
+    url?: SortOrder
+    publicId?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type CommentAttachmentAvgOrderByAggregateInput = {
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type CommentAttachmentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    commentId?: SortOrder
+    url?: SortOrder
+    publicId?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type CommentAttachmentMinOrderByAggregateInput = {
+    id?: SortOrder
+    createdAt?: SortOrder
+    commentId?: SortOrder
+    url?: SortOrder
+    publicId?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type CommentAttachmentSumOrderByAggregateInput = {
+    width?: SortOrder
+    height?: SortOrder
   }
 
   export type EnumTaskKindFilter<$PrismaModel = never> = {
@@ -54286,6 +57546,13 @@ export namespace Prisma {
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
+  export type CommentCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<CommentCreateWithoutAuthorInput, CommentUncheckedCreateWithoutAuthorInput> | CommentCreateWithoutAuthorInput[] | CommentUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutAuthorInput | CommentCreateOrConnectWithoutAuthorInput[]
+    createMany?: CommentCreateManyAuthorInputEnvelope
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+  }
+
   export type AccountUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -54368,6 +57635,13 @@ export namespace Prisma {
     connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
     createMany?: NotificationCreateManyActorInputEnvelope
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type CommentUncheckedCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<CommentCreateWithoutAuthorInput, CommentUncheckedCreateWithoutAuthorInput> | CommentCreateWithoutAuthorInput[] | CommentUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutAuthorInput | CommentCreateOrConnectWithoutAuthorInput[]
+    createMany?: CommentCreateManyAuthorInputEnvelope
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -54554,6 +57828,20 @@ export namespace Prisma {
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
+  export type CommentUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<CommentCreateWithoutAuthorInput, CommentUncheckedCreateWithoutAuthorInput> | CommentCreateWithoutAuthorInput[] | CommentUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutAuthorInput | CommentCreateOrConnectWithoutAuthorInput[]
+    upsert?: CommentUpsertWithWhereUniqueWithoutAuthorInput | CommentUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: CommentCreateManyAuthorInputEnvelope
+    set?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    disconnect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    delete?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    update?: CommentUpdateWithWhereUniqueWithoutAuthorInput | CommentUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: CommentUpdateManyWithWhereWithoutAuthorInput | CommentUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  }
+
   export type AccountUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<AccountCreateWithoutUserInput, AccountUncheckedCreateWithoutUserInput> | AccountCreateWithoutUserInput[] | AccountUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
@@ -54722,6 +58010,20 @@ export namespace Prisma {
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
+  export type CommentUncheckedUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<CommentCreateWithoutAuthorInput, CommentUncheckedCreateWithoutAuthorInput> | CommentCreateWithoutAuthorInput[] | CommentUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutAuthorInput | CommentCreateOrConnectWithoutAuthorInput[]
+    upsert?: CommentUpsertWithWhereUniqueWithoutAuthorInput | CommentUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: CommentCreateManyAuthorInputEnvelope
+    set?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    disconnect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    delete?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    update?: CommentUpdateWithWhereUniqueWithoutAuthorInput | CommentUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: CommentUpdateManyWithWhereWithoutAuthorInput | CommentUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutAccountsInput = {
     create?: XOR<UserCreateWithoutAccountsInput, UserUncheckedCreateWithoutAccountsInput>
     connectOrCreate?: UserCreateOrConnectWithoutAccountsInput
@@ -54805,6 +58107,13 @@ export namespace Prisma {
     connect?: InviteWhereUniqueInput | InviteWhereUniqueInput[]
   }
 
+  export type JobPositionCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<JobPositionCreateWithoutOrganizationInput, JobPositionUncheckedCreateWithoutOrganizationInput> | JobPositionCreateWithoutOrganizationInput[] | JobPositionUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: JobPositionCreateOrConnectWithoutOrganizationInput | JobPositionCreateOrConnectWithoutOrganizationInput[]
+    createMany?: JobPositionCreateManyOrganizationInputEnvelope
+    connect?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+  }
+
   export type MembershipUncheckedCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<MembershipCreateWithoutOrganizationInput, MembershipUncheckedCreateWithoutOrganizationInput> | MembershipCreateWithoutOrganizationInput[] | MembershipUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: MembershipCreateOrConnectWithoutOrganizationInput | MembershipCreateOrConnectWithoutOrganizationInput[]
@@ -54824,6 +58133,13 @@ export namespace Prisma {
     connectOrCreate?: InviteCreateOrConnectWithoutOrganizationInput | InviteCreateOrConnectWithoutOrganizationInput[]
     createMany?: InviteCreateManyOrganizationInputEnvelope
     connect?: InviteWhereUniqueInput | InviteWhereUniqueInput[]
+  }
+
+  export type JobPositionUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<JobPositionCreateWithoutOrganizationInput, JobPositionUncheckedCreateWithoutOrganizationInput> | JobPositionCreateWithoutOrganizationInput[] | JobPositionUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: JobPositionCreateOrConnectWithoutOrganizationInput | JobPositionCreateOrConnectWithoutOrganizationInput[]
+    createMany?: JobPositionCreateManyOrganizationInputEnvelope
+    connect?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
   }
 
   export type MembershipUpdateManyWithoutOrganizationNestedInput = {
@@ -54868,6 +58184,20 @@ export namespace Prisma {
     deleteMany?: InviteScalarWhereInput | InviteScalarWhereInput[]
   }
 
+  export type JobPositionUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<JobPositionCreateWithoutOrganizationInput, JobPositionUncheckedCreateWithoutOrganizationInput> | JobPositionCreateWithoutOrganizationInput[] | JobPositionUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: JobPositionCreateOrConnectWithoutOrganizationInput | JobPositionCreateOrConnectWithoutOrganizationInput[]
+    upsert?: JobPositionUpsertWithWhereUniqueWithoutOrganizationInput | JobPositionUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: JobPositionCreateManyOrganizationInputEnvelope
+    set?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+    disconnect?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+    delete?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+    connect?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+    update?: JobPositionUpdateWithWhereUniqueWithoutOrganizationInput | JobPositionUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: JobPositionUpdateManyWithWhereWithoutOrganizationInput | JobPositionUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: JobPositionScalarWhereInput | JobPositionScalarWhereInput[]
+  }
+
   export type MembershipUncheckedUpdateManyWithoutOrganizationNestedInput = {
     create?: XOR<MembershipCreateWithoutOrganizationInput, MembershipUncheckedCreateWithoutOrganizationInput> | MembershipCreateWithoutOrganizationInput[] | MembershipUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: MembershipCreateOrConnectWithoutOrganizationInput | MembershipCreateOrConnectWithoutOrganizationInput[]
@@ -54908,6 +58238,20 @@ export namespace Prisma {
     update?: InviteUpdateWithWhereUniqueWithoutOrganizationInput | InviteUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: InviteUpdateManyWithWhereWithoutOrganizationInput | InviteUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: InviteScalarWhereInput | InviteScalarWhereInput[]
+  }
+
+  export type JobPositionUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<JobPositionCreateWithoutOrganizationInput, JobPositionUncheckedCreateWithoutOrganizationInput> | JobPositionCreateWithoutOrganizationInput[] | JobPositionUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: JobPositionCreateOrConnectWithoutOrganizationInput | JobPositionCreateOrConnectWithoutOrganizationInput[]
+    upsert?: JobPositionUpsertWithWhereUniqueWithoutOrganizationInput | JobPositionUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: JobPositionCreateManyOrganizationInputEnvelope
+    set?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+    disconnect?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+    delete?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+    connect?: JobPositionWhereUniqueInput | JobPositionWhereUniqueInput[]
+    update?: JobPositionUpdateWithWhereUniqueWithoutOrganizationInput | JobPositionUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: JobPositionUpdateManyWithWhereWithoutOrganizationInput | JobPositionUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: JobPositionScalarWhereInput | JobPositionScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutMembershipInput = {
@@ -55312,6 +58656,12 @@ export namespace Prisma {
     update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutMembersInput, ProjectUpdateWithoutMembersInput>, ProjectUncheckedUpdateWithoutMembersInput>
   }
 
+  export type OrganizationCreateNestedOneWithoutJobpositionInput = {
+    create?: XOR<OrganizationCreateWithoutJobpositionInput, OrganizationUncheckedCreateWithoutJobpositionInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutJobpositionInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
   export type UserJobPositionCreateNestedManyWithoutJobPositionInput = {
     create?: XOR<UserJobPositionCreateWithoutJobPositionInput, UserJobPositionUncheckedCreateWithoutJobPositionInput> | UserJobPositionCreateWithoutJobPositionInput[] | UserJobPositionUncheckedCreateWithoutJobPositionInput[]
     connectOrCreate?: UserJobPositionCreateOrConnectWithoutJobPositionInput | UserJobPositionCreateOrConnectWithoutJobPositionInput[]
@@ -55338,6 +58688,16 @@ export namespace Prisma {
     connectOrCreate?: UserProjectCreateOrConnectWithoutJobPositionInput | UserProjectCreateOrConnectWithoutJobPositionInput[]
     createMany?: UserProjectCreateManyJobPositionInputEnvelope
     connect?: UserProjectWhereUniqueInput | UserProjectWhereUniqueInput[]
+  }
+
+  export type OrganizationUpdateOneWithoutJobpositionNestedInput = {
+    create?: XOR<OrganizationCreateWithoutJobpositionInput, OrganizationUncheckedCreateWithoutJobpositionInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutJobpositionInput
+    upsert?: OrganizationUpsertWithoutJobpositionInput
+    disconnect?: OrganizationWhereInput | boolean
+    delete?: OrganizationWhereInput | boolean
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutJobpositionInput, OrganizationUpdateWithoutJobpositionInput>, OrganizationUncheckedUpdateWithoutJobpositionInput>
   }
 
   export type UserJobPositionUpdateManyWithoutJobPositionNestedInput = {
@@ -55484,6 +58844,13 @@ export namespace Prisma {
     connect?: DesignCategoryWhereUniqueInput
   }
 
+  export type CommentCreateNestedManyWithoutAssetInput = {
+    create?: XOR<CommentCreateWithoutAssetInput, CommentUncheckedCreateWithoutAssetInput> | CommentCreateWithoutAssetInput[] | CommentUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutAssetInput | CommentCreateOrConnectWithoutAssetInput[]
+    createMany?: CommentCreateManyAssetInputEnvelope
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+  }
+
   export type TaskCreateNestedManyWithoutAssetInput = {
     create?: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput> | TaskCreateWithoutAssetInput[] | TaskUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutAssetInput | TaskCreateOrConnectWithoutAssetInput[]
@@ -55531,6 +58898,13 @@ export namespace Prisma {
     create?: XOR<DesignCategoryCreateWithoutAssetInput, DesignCategoryUncheckedCreateWithoutAssetInput>
     connectOrCreate?: DesignCategoryCreateOrConnectWithoutAssetInput
     connect?: DesignCategoryWhereUniqueInput
+  }
+
+  export type CommentUncheckedCreateNestedManyWithoutAssetInput = {
+    create?: XOR<CommentCreateWithoutAssetInput, CommentUncheckedCreateWithoutAssetInput> | CommentCreateWithoutAssetInput[] | CommentUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutAssetInput | CommentCreateOrConnectWithoutAssetInput[]
+    createMany?: CommentCreateManyAssetInputEnvelope
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
   }
 
   export type TaskUncheckedCreateNestedManyWithoutAssetInput = {
@@ -55640,6 +59014,20 @@ export namespace Prisma {
     update?: XOR<XOR<DesignCategoryUpdateToOneWithWhereWithoutAssetInput, DesignCategoryUpdateWithoutAssetInput>, DesignCategoryUncheckedUpdateWithoutAssetInput>
   }
 
+  export type CommentUpdateManyWithoutAssetNestedInput = {
+    create?: XOR<CommentCreateWithoutAssetInput, CommentUncheckedCreateWithoutAssetInput> | CommentCreateWithoutAssetInput[] | CommentUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutAssetInput | CommentCreateOrConnectWithoutAssetInput[]
+    upsert?: CommentUpsertWithWhereUniqueWithoutAssetInput | CommentUpsertWithWhereUniqueWithoutAssetInput[]
+    createMany?: CommentCreateManyAssetInputEnvelope
+    set?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    disconnect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    delete?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    update?: CommentUpdateWithWhereUniqueWithoutAssetInput | CommentUpdateWithWhereUniqueWithoutAssetInput[]
+    updateMany?: CommentUpdateManyWithWhereWithoutAssetInput | CommentUpdateManyWithWhereWithoutAssetInput[]
+    deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  }
+
   export type TaskUpdateManyWithoutAssetNestedInput = {
     create?: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput> | TaskCreateWithoutAssetInput[] | TaskUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutAssetInput | TaskCreateOrConnectWithoutAssetInput[]
@@ -55724,6 +59112,20 @@ export namespace Prisma {
     update?: XOR<XOR<DesignCategoryUpdateToOneWithWhereWithoutAssetInput, DesignCategoryUpdateWithoutAssetInput>, DesignCategoryUncheckedUpdateWithoutAssetInput>
   }
 
+  export type CommentUncheckedUpdateManyWithoutAssetNestedInput = {
+    create?: XOR<CommentCreateWithoutAssetInput, CommentUncheckedCreateWithoutAssetInput> | CommentCreateWithoutAssetInput[] | CommentUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutAssetInput | CommentCreateOrConnectWithoutAssetInput[]
+    upsert?: CommentUpsertWithWhereUniqueWithoutAssetInput | CommentUpsertWithWhereUniqueWithoutAssetInput[]
+    createMany?: CommentCreateManyAssetInputEnvelope
+    set?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    disconnect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    delete?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    update?: CommentUpdateWithWhereUniqueWithoutAssetInput | CommentUpdateWithWhereUniqueWithoutAssetInput[]
+    updateMany?: CommentUpdateManyWithWhereWithoutAssetInput | CommentUpdateManyWithWhereWithoutAssetInput[]
+    deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  }
+
   export type TaskUncheckedUpdateManyWithoutAssetNestedInput = {
     create?: XOR<TaskCreateWithoutAssetInput, TaskUncheckedCreateWithoutAssetInput> | TaskCreateWithoutAssetInput[] | TaskUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutAssetInput | TaskCreateOrConnectWithoutAssetInput[]
@@ -55736,6 +59138,100 @@ export namespace Prisma {
     update?: TaskUpdateWithWhereUniqueWithoutAssetInput | TaskUpdateWithWhereUniqueWithoutAssetInput[]
     updateMany?: TaskUpdateManyWithWhereWithoutAssetInput | TaskUpdateManyWithWhereWithoutAssetInput[]
     deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type AssetCreateNestedOneWithoutCommentInput = {
+    create?: XOR<AssetCreateWithoutCommentInput, AssetUncheckedCreateWithoutCommentInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutCommentInput
+    connect?: AssetWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCommentInput = {
+    create?: XOR<UserCreateWithoutCommentInput, UserUncheckedCreateWithoutCommentInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommentInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CommentAttachmentCreateNestedManyWithoutCommentInput = {
+    create?: XOR<CommentAttachmentCreateWithoutCommentInput, CommentAttachmentUncheckedCreateWithoutCommentInput> | CommentAttachmentCreateWithoutCommentInput[] | CommentAttachmentUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: CommentAttachmentCreateOrConnectWithoutCommentInput | CommentAttachmentCreateOrConnectWithoutCommentInput[]
+    createMany?: CommentAttachmentCreateManyCommentInputEnvelope
+    connect?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+  }
+
+  export type CommentAttachmentUncheckedCreateNestedManyWithoutCommentInput = {
+    create?: XOR<CommentAttachmentCreateWithoutCommentInput, CommentAttachmentUncheckedCreateWithoutCommentInput> | CommentAttachmentCreateWithoutCommentInput[] | CommentAttachmentUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: CommentAttachmentCreateOrConnectWithoutCommentInput | CommentAttachmentCreateOrConnectWithoutCommentInput[]
+    createMany?: CommentAttachmentCreateManyCommentInputEnvelope
+    connect?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type AssetUpdateOneRequiredWithoutCommentNestedInput = {
+    create?: XOR<AssetCreateWithoutCommentInput, AssetUncheckedCreateWithoutCommentInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutCommentInput
+    upsert?: AssetUpsertWithoutCommentInput
+    connect?: AssetWhereUniqueInput
+    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutCommentInput, AssetUpdateWithoutCommentInput>, AssetUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type UserUpdateOneWithoutCommentNestedInput = {
+    create?: XOR<UserCreateWithoutCommentInput, UserUncheckedCreateWithoutCommentInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommentInput
+    upsert?: UserUpsertWithoutCommentInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCommentInput, UserUpdateWithoutCommentInput>, UserUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type CommentAttachmentUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<CommentAttachmentCreateWithoutCommentInput, CommentAttachmentUncheckedCreateWithoutCommentInput> | CommentAttachmentCreateWithoutCommentInput[] | CommentAttachmentUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: CommentAttachmentCreateOrConnectWithoutCommentInput | CommentAttachmentCreateOrConnectWithoutCommentInput[]
+    upsert?: CommentAttachmentUpsertWithWhereUniqueWithoutCommentInput | CommentAttachmentUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: CommentAttachmentCreateManyCommentInputEnvelope
+    set?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+    disconnect?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+    delete?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+    connect?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+    update?: CommentAttachmentUpdateWithWhereUniqueWithoutCommentInput | CommentAttachmentUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: CommentAttachmentUpdateManyWithWhereWithoutCommentInput | CommentAttachmentUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: CommentAttachmentScalarWhereInput | CommentAttachmentScalarWhereInput[]
+  }
+
+  export type CommentAttachmentUncheckedUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<CommentAttachmentCreateWithoutCommentInput, CommentAttachmentUncheckedCreateWithoutCommentInput> | CommentAttachmentCreateWithoutCommentInput[] | CommentAttachmentUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: CommentAttachmentCreateOrConnectWithoutCommentInput | CommentAttachmentCreateOrConnectWithoutCommentInput[]
+    upsert?: CommentAttachmentUpsertWithWhereUniqueWithoutCommentInput | CommentAttachmentUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: CommentAttachmentCreateManyCommentInputEnvelope
+    set?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+    disconnect?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+    delete?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+    connect?: CommentAttachmentWhereUniqueInput | CommentAttachmentWhereUniqueInput[]
+    update?: CommentAttachmentUpdateWithWhereUniqueWithoutCommentInput | CommentAttachmentUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: CommentAttachmentUpdateManyWithWhereWithoutCommentInput | CommentAttachmentUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: CommentAttachmentScalarWhereInput | CommentAttachmentScalarWhereInput[]
+  }
+
+  export type CommentCreateNestedOneWithoutAttachmentsInput = {
+    create?: XOR<CommentCreateWithoutAttachmentsInput, CommentUncheckedCreateWithoutAttachmentsInput>
+    connectOrCreate?: CommentCreateOrConnectWithoutAttachmentsInput
+    connect?: CommentWhereUniqueInput
+  }
+
+  export type CommentUpdateOneRequiredWithoutAttachmentsNestedInput = {
+    create?: XOR<CommentCreateWithoutAttachmentsInput, CommentUncheckedCreateWithoutAttachmentsInput>
+    connectOrCreate?: CommentCreateOrConnectWithoutAttachmentsInput
+    upsert?: CommentUpsertWithoutAttachmentsInput
+    connect?: CommentWhereUniqueInput
+    update?: XOR<XOR<CommentUpdateToOneWithWhereWithoutAttachmentsInput, CommentUpdateWithoutAttachmentsInput>, CommentUncheckedUpdateWithoutAttachmentsInput>
   }
 
   export type ProjectCreateNestedOneWithoutTasksInput = {
@@ -57358,6 +60854,22 @@ export namespace Prisma {
     _max?: NestedEnumAssetTypeFilter<$PrismaModel>
   }
 
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumTaskKindFilter<$PrismaModel = never> = {
     equals?: $Enums.TaskKind | EnumTaskKindFieldRefInput<$PrismaModel>
     in?: $Enums.TaskKind[] | ListEnumTaskKindFieldRefInput<$PrismaModel>
@@ -57715,6 +61227,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -57736,6 +61249,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -57767,6 +61281,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -57788,6 +61303,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -57986,6 +61502,38 @@ export namespace Prisma {
 
   export type NotificationCreateManyActorInputEnvelope = {
     data: NotificationCreateManyActorInput | NotificationCreateManyActorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommentCreateWithoutAuthorInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    asset: AssetCreateNestedOneWithoutCommentInput
+    attachments?: CommentAttachmentCreateNestedManyWithoutCommentInput
+  }
+
+  export type CommentUncheckedCreateWithoutAuthorInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    assetId: string
+    attachments?: CommentAttachmentUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type CommentCreateOrConnectWithoutAuthorInput = {
+    where: CommentWhereUniqueInput
+    create: XOR<CommentCreateWithoutAuthorInput, CommentUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type CommentCreateManyAuthorInputEnvelope = {
+    data: CommentCreateManyAuthorInput | CommentCreateManyAuthorInput[]
     skipDuplicates?: boolean
   }
 
@@ -58313,6 +61861,36 @@ export namespace Prisma {
     data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutActorInput>
   }
 
+  export type CommentUpsertWithWhereUniqueWithoutAuthorInput = {
+    where: CommentWhereUniqueInput
+    update: XOR<CommentUpdateWithoutAuthorInput, CommentUncheckedUpdateWithoutAuthorInput>
+    create: XOR<CommentCreateWithoutAuthorInput, CommentUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type CommentUpdateWithWhereUniqueWithoutAuthorInput = {
+    where: CommentWhereUniqueInput
+    data: XOR<CommentUpdateWithoutAuthorInput, CommentUncheckedUpdateWithoutAuthorInput>
+  }
+
+  export type CommentUpdateManyWithWhereWithoutAuthorInput = {
+    where: CommentScalarWhereInput
+    data: XOR<CommentUpdateManyMutationInput, CommentUncheckedUpdateManyWithoutAuthorInput>
+  }
+
+  export type CommentScalarWhereInput = {
+    AND?: CommentScalarWhereInput | CommentScalarWhereInput[]
+    OR?: CommentScalarWhereInput[]
+    NOT?: CommentScalarWhereInput | CommentScalarWhereInput[]
+    id?: StringFilter<"Comment"> | string
+    body?: StringFilter<"Comment"> | string
+    createdAt?: DateTimeFilter<"Comment"> | Date | string
+    updatedAt?: DateTimeFilter<"Comment"> | Date | string
+    versionId?: StringNullableFilter<"Comment"> | string | null
+    timecode?: FloatNullableFilter<"Comment"> | number | null
+    assetId?: StringFilter<"Comment"> | string
+    authorId?: StringNullableFilter<"Comment"> | string | null
+  }
+
   export type UserCreateWithoutAccountsInput = {
     id?: string
     name?: string | null
@@ -58333,6 +61911,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -58355,6 +61934,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -58393,6 +61973,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -58415,6 +61996,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateWithoutSessionsInput = {
@@ -58437,6 +62019,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -58459,6 +62042,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -58497,6 +62081,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -58519,6 +62104,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateWithoutAuthenticatorInput = {
@@ -58541,6 +62127,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutAuthenticatorInput = {
@@ -58563,6 +62150,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutAuthenticatorInput = {
@@ -58601,6 +62189,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuthenticatorInput = {
@@ -58623,6 +62212,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type MembershipCreateWithoutOrganizationInput = {
@@ -58715,6 +62305,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type JobPositionCreateWithoutOrganizationInput = {
+    id?: string
+    name: string
+    department?: string | null
+    isDefault?: boolean
+    members?: UserJobPositionCreateNestedManyWithoutJobPositionInput
+    userproject?: UserProjectCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    name: string
+    department?: string | null
+    isDefault?: boolean
+    members?: UserJobPositionUncheckedCreateNestedManyWithoutJobPositionInput
+    userproject?: UserProjectUncheckedCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionCreateOrConnectWithoutOrganizationInput = {
+    where: JobPositionWhereUniqueInput
+    create: XOR<JobPositionCreateWithoutOrganizationInput, JobPositionUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type JobPositionCreateManyOrganizationInputEnvelope = {
+    data: JobPositionCreateManyOrganizationInput | JobPositionCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MembershipUpsertWithWhereUniqueWithoutOrganizationInput = {
     where: MembershipWhereUniqueInput
     update: XOR<MembershipUpdateWithoutOrganizationInput, MembershipUncheckedUpdateWithoutOrganizationInput>
@@ -58788,6 +62406,33 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Invite"> | Date | string
   }
 
+  export type JobPositionUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: JobPositionWhereUniqueInput
+    update: XOR<JobPositionUpdateWithoutOrganizationInput, JobPositionUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<JobPositionCreateWithoutOrganizationInput, JobPositionUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type JobPositionUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: JobPositionWhereUniqueInput
+    data: XOR<JobPositionUpdateWithoutOrganizationInput, JobPositionUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type JobPositionUpdateManyWithWhereWithoutOrganizationInput = {
+    where: JobPositionScalarWhereInput
+    data: XOR<JobPositionUpdateManyMutationInput, JobPositionUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type JobPositionScalarWhereInput = {
+    AND?: JobPositionScalarWhereInput | JobPositionScalarWhereInput[]
+    OR?: JobPositionScalarWhereInput[]
+    NOT?: JobPositionScalarWhereInput | JobPositionScalarWhereInput[]
+    id?: StringFilter<"JobPosition"> | string
+    name?: StringFilter<"JobPosition"> | string
+    department?: StringNullableFilter<"JobPosition"> | string | null
+    isDefault?: BoolFilter<"JobPosition"> | boolean
+    organizationId?: StringNullableFilter<"JobPosition"> | string | null
+  }
+
   export type UserCreateWithoutMembershipInput = {
     id?: string
     name?: string | null
@@ -58808,6 +62453,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMembershipInput = {
@@ -58830,6 +62476,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMembershipInput = {
@@ -58845,6 +62492,7 @@ export namespace Prisma {
     createdAt?: Date | string
     projects?: ProjectCreateNestedManyWithoutOrganizationInput
     invites?: InviteCreateNestedManyWithoutOrganizationInput
+    jobposition?: JobPositionCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutMembersInput = {
@@ -58855,6 +62503,7 @@ export namespace Prisma {
     createdAt?: Date | string
     projects?: ProjectUncheckedCreateNestedManyWithoutOrganizationInput
     invites?: InviteUncheckedCreateNestedManyWithoutOrganizationInput
+    jobposition?: JobPositionUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutMembersInput = {
@@ -58893,6 +62542,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMembershipInput = {
@@ -58915,6 +62565,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type OrganizationUpsertWithoutMembersInput = {
@@ -58936,6 +62587,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projects?: ProjectUpdateManyWithoutOrganizationNestedInput
     invites?: InviteUpdateManyWithoutOrganizationNestedInput
+    jobposition?: JobPositionUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutMembersInput = {
@@ -58946,6 +62598,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projects?: ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
     invites?: InviteUncheckedUpdateManyWithoutOrganizationNestedInput
+    jobposition?: JobPositionUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutInvitesInput = {
@@ -58956,6 +62609,7 @@ export namespace Prisma {
     createdAt?: Date | string
     members?: MembershipCreateNestedManyWithoutOrganizationInput
     projects?: ProjectCreateNestedManyWithoutOrganizationInput
+    jobposition?: JobPositionCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutInvitesInput = {
@@ -58966,6 +62620,7 @@ export namespace Prisma {
     createdAt?: Date | string
     members?: MembershipUncheckedCreateNestedManyWithoutOrganizationInput
     projects?: ProjectUncheckedCreateNestedManyWithoutOrganizationInput
+    jobposition?: JobPositionUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutInvitesInput = {
@@ -58992,6 +62647,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: MembershipUpdateManyWithoutOrganizationNestedInput
     projects?: ProjectUpdateManyWithoutOrganizationNestedInput
+    jobposition?: JobPositionUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutInvitesInput = {
@@ -59002,6 +62658,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     projects?: ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+    jobposition?: JobPositionUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutProjectsInput = {
@@ -59012,6 +62669,7 @@ export namespace Prisma {
     createdAt?: Date | string
     members?: MembershipCreateNestedManyWithoutOrganizationInput
     invites?: InviteCreateNestedManyWithoutOrganizationInput
+    jobposition?: JobPositionCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutProjectsInput = {
@@ -59022,6 +62680,7 @@ export namespace Prisma {
     createdAt?: Date | string
     members?: MembershipUncheckedCreateNestedManyWithoutOrganizationInput
     invites?: InviteUncheckedCreateNestedManyWithoutOrganizationInput
+    jobposition?: JobPositionUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutProjectsInput = {
@@ -59071,6 +62730,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -59092,6 +62752,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -59278,6 +62939,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: MembershipUpdateManyWithoutOrganizationNestedInput
     invites?: InviteUpdateManyWithoutOrganizationNestedInput
+    jobposition?: JobPositionUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutProjectsInput = {
@@ -59288,6 +62950,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     members?: MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     invites?: InviteUncheckedUpdateManyWithoutOrganizationNestedInput
+    jobposition?: JobPositionUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserProjectUpsertWithWhereUniqueWithoutProjectInput = {
@@ -59444,12 +63107,18 @@ export namespace Prisma {
   export type JobPositionCreateWithoutUserprojectInput = {
     id?: string
     name: string
+    department?: string | null
+    isDefault?: boolean
+    organization?: OrganizationCreateNestedOneWithoutJobpositionInput
     members?: UserJobPositionCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateWithoutUserprojectInput = {
     id?: string
     name: string
+    department?: string | null
+    isDefault?: boolean
+    organizationId?: string | null
     members?: UserJobPositionUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
@@ -59478,6 +63147,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutProjectMembersInput = {
@@ -59500,6 +63170,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutProjectMembersInput = {
@@ -59560,12 +63231,18 @@ export namespace Prisma {
   export type JobPositionUpdateWithoutUserprojectInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    organization?: OrganizationUpdateOneWithoutJobpositionNestedInput
     members?: UserJobPositionUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateWithoutUserprojectInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     members?: UserJobPositionUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
@@ -59600,6 +63277,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutProjectMembersInput = {
@@ -59622,6 +63300,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type ProjectUpsertWithoutMembersInput = {
@@ -59669,6 +63348,33 @@ export namespace Prisma {
     tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
   }
 
+  export type OrganizationCreateWithoutJobpositionInput = {
+    id?: string
+    name: string
+    logoUrl?: string | null
+    timezone?: string
+    createdAt?: Date | string
+    members?: MembershipCreateNestedManyWithoutOrganizationInput
+    projects?: ProjectCreateNestedManyWithoutOrganizationInput
+    invites?: InviteCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutJobpositionInput = {
+    id?: string
+    name: string
+    logoUrl?: string | null
+    timezone?: string
+    createdAt?: Date | string
+    members?: MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutOrganizationInput
+    invites?: InviteUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutJobpositionInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutJobpositionInput, OrganizationUncheckedCreateWithoutJobpositionInput>
+  }
+
   export type UserJobPositionCreateWithoutJobPositionInput = {
     user: UserCreateNestedOneWithoutUserJobPositionInput
   }
@@ -59709,6 +63415,39 @@ export namespace Prisma {
   export type UserProjectCreateManyJobPositionInputEnvelope = {
     data: UserProjectCreateManyJobPositionInput | UserProjectCreateManyJobPositionInput[]
     skipDuplicates?: boolean
+  }
+
+  export type OrganizationUpsertWithoutJobpositionInput = {
+    update: XOR<OrganizationUpdateWithoutJobpositionInput, OrganizationUncheckedUpdateWithoutJobpositionInput>
+    create: XOR<OrganizationCreateWithoutJobpositionInput, OrganizationUncheckedCreateWithoutJobpositionInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutJobpositionInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutJobpositionInput, OrganizationUncheckedUpdateWithoutJobpositionInput>
+  }
+
+  export type OrganizationUpdateWithoutJobpositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    members?: MembershipUpdateManyWithoutOrganizationNestedInput
+    projects?: ProjectUpdateManyWithoutOrganizationNestedInput
+    invites?: InviteUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutJobpositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    members?: MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+    invites?: InviteUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserJobPositionUpsertWithWhereUniqueWithoutJobPositionInput = {
@@ -59763,6 +63502,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutUserJobPositionInput = {
@@ -59785,6 +63525,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutUserJobPositionInput = {
@@ -59795,12 +63536,18 @@ export namespace Prisma {
   export type JobPositionCreateWithoutMembersInput = {
     id?: string
     name: string
+    department?: string | null
+    isDefault?: boolean
+    organization?: OrganizationCreateNestedOneWithoutJobpositionInput
     userproject?: UserProjectCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateWithoutMembersInput = {
     id?: string
     name: string
+    department?: string | null
+    isDefault?: boolean
+    organizationId?: string | null
     userproject?: UserProjectUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
@@ -59840,6 +63587,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUserJobPositionInput = {
@@ -59862,6 +63610,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type JobPositionUpsertWithoutMembersInput = {
@@ -59878,12 +63627,18 @@ export namespace Prisma {
   export type JobPositionUpdateWithoutMembersInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    organization?: OrganizationUpdateOneWithoutJobpositionNestedInput
     userproject?: UserProjectUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateWithoutMembersInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
     userproject?: UserProjectUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
@@ -59946,6 +63701,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutCreatedAssetsInput = {
@@ -59968,6 +63724,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutCreatedAssetsInput = {
@@ -59995,6 +63752,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutAssignedAssetsInput = {
@@ -60017,6 +63775,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutAssignedAssetsInput = {
@@ -60205,6 +63964,38 @@ export namespace Prisma {
     create: XOR<DesignCategoryCreateWithoutAssetInput, DesignCategoryUncheckedCreateWithoutAssetInput>
   }
 
+  export type CommentCreateWithoutAssetInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    author?: UserCreateNestedOneWithoutCommentInput
+    attachments?: CommentAttachmentCreateNestedManyWithoutCommentInput
+  }
+
+  export type CommentUncheckedCreateWithoutAssetInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    authorId?: string | null
+    attachments?: CommentAttachmentUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type CommentCreateOrConnectWithoutAssetInput = {
+    where: CommentWhereUniqueInput
+    create: XOR<CommentCreateWithoutAssetInput, CommentUncheckedCreateWithoutAssetInput>
+  }
+
+  export type CommentCreateManyAssetInputEnvelope = {
+    data: CommentCreateManyAssetInput | CommentCreateManyAssetInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TaskCreateWithoutAssetInput = {
     id?: string
     title: string
@@ -60339,6 +64130,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedAssetsInput = {
@@ -60361,6 +64153,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutAssignedAssetsInput = {
@@ -60394,6 +64187,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssignedAssetsInput = {
@@ -60416,6 +64210,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type ScriptUpsertWithoutAssetInput = {
@@ -60641,6 +64436,22 @@ export namespace Prisma {
     designs?: DesignSubClassUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
+  export type CommentUpsertWithWhereUniqueWithoutAssetInput = {
+    where: CommentWhereUniqueInput
+    update: XOR<CommentUpdateWithoutAssetInput, CommentUncheckedUpdateWithoutAssetInput>
+    create: XOR<CommentCreateWithoutAssetInput, CommentUncheckedCreateWithoutAssetInput>
+  }
+
+  export type CommentUpdateWithWhereUniqueWithoutAssetInput = {
+    where: CommentWhereUniqueInput
+    data: XOR<CommentUpdateWithoutAssetInput, CommentUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type CommentUpdateManyWithWhereWithoutAssetInput = {
+    where: CommentScalarWhereInput
+    data: XOR<CommentUpdateManyMutationInput, CommentUncheckedUpdateManyWithoutAssetInput>
+  }
+
   export type TaskUpsertWithWhereUniqueWithoutAssetInput = {
     where: TaskWhereUniqueInput
     update: XOR<TaskUpdateWithoutAssetInput, TaskUncheckedUpdateWithoutAssetInput>
@@ -60655,6 +64466,335 @@ export namespace Prisma {
   export type TaskUpdateManyWithWhereWithoutAssetInput = {
     where: TaskScalarWhereInput
     data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutAssetInput>
+  }
+
+  export type AssetCreateWithoutCommentInput = {
+    id?: string
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutAssetInput
+    createdBy: UserCreateNestedOneWithoutCreatedAssetsInput
+    assignedTo?: UserCreateNestedOneWithoutAssignedAssetsInput
+    script?: ScriptCreateNestedOneWithoutAssetInput
+    animation?: AnimationCreateNestedOneWithoutAssetInput
+    footage?: FootageCreateNestedOneWithoutAssetInput
+    edited?: EditedCreateNestedOneWithoutAssetInput
+    sound?: SoundCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    tasks?: TaskCreateNestedManyWithoutAssetInput
+  }
+
+  export type AssetUncheckedCreateWithoutCommentInput = {
+    id?: string
+    projectId: string
+    createdById: string
+    assignedToId?: string | null
+    type: $Enums.AssetType
+    title?: string | null
+    status?: string | null
+    startDate?: Date | string | null
+    endDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    script?: ScriptUncheckedCreateNestedOneWithoutAssetInput
+    animation?: AnimationUncheckedCreateNestedOneWithoutAssetInput
+    footage?: FootageUncheckedCreateNestedOneWithoutAssetInput
+    edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
+    sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
+    storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
+    designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
+  }
+
+  export type AssetCreateOrConnectWithoutCommentInput = {
+    where: AssetWhereUniqueInput
+    create: XOR<AssetCreateWithoutCommentInput, AssetUncheckedCreateWithoutCommentInput>
+  }
+
+  export type UserCreateWithoutCommentInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorCreateNestedManyWithoutUserInput
+    membership?: MembershipCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionCreateNestedManyWithoutUserInput
+    createdAssets?: AssetCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+  }
+
+  export type UserUncheckedCreateWithoutCommentInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    Authenticator?: AuthenticatorUncheckedCreateNestedManyWithoutUserInput
+    membership?: MembershipUncheckedCreateNestedManyWithoutUserInput
+    projectMembers?: UserProjectUncheckedCreateNestedManyWithoutUserInput
+    userJobPosition?: UserJobPositionUncheckedCreateNestedManyWithoutUserInput
+    createdAssets?: AssetUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedAssets?: AssetUncheckedCreateNestedManyWithoutAssignedToInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+  }
+
+  export type UserCreateOrConnectWithoutCommentInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCommentInput, UserUncheckedCreateWithoutCommentInput>
+  }
+
+  export type CommentAttachmentCreateWithoutCommentInput = {
+    id?: string
+    createdAt?: Date | string
+    url: string
+    publicId: string
+    width?: number | null
+    height?: number | null
+  }
+
+  export type CommentAttachmentUncheckedCreateWithoutCommentInput = {
+    id?: string
+    createdAt?: Date | string
+    url: string
+    publicId: string
+    width?: number | null
+    height?: number | null
+  }
+
+  export type CommentAttachmentCreateOrConnectWithoutCommentInput = {
+    where: CommentAttachmentWhereUniqueInput
+    create: XOR<CommentAttachmentCreateWithoutCommentInput, CommentAttachmentUncheckedCreateWithoutCommentInput>
+  }
+
+  export type CommentAttachmentCreateManyCommentInputEnvelope = {
+    data: CommentAttachmentCreateManyCommentInput | CommentAttachmentCreateManyCommentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AssetUpsertWithoutCommentInput = {
+    update: XOR<AssetUpdateWithoutCommentInput, AssetUncheckedUpdateWithoutCommentInput>
+    create: XOR<AssetCreateWithoutCommentInput, AssetUncheckedCreateWithoutCommentInput>
+    where?: AssetWhereInput
+  }
+
+  export type AssetUpdateToOneWithWhereWithoutCommentInput = {
+    where?: AssetWhereInput
+    data: XOR<AssetUpdateWithoutCommentInput, AssetUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type AssetUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutAssetNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedAssetsNestedInput
+    assignedTo?: UserUpdateOneWithoutAssignedAssetsNestedInput
+    script?: ScriptUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUpdateOneWithoutAssetNestedInput
+    footage?: FootageUpdateOneWithoutAssetNestedInput
+    edited?: EditedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUpdateManyWithoutAssetNestedInput
+  }
+
+  export type AssetUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    script?: ScriptUncheckedUpdateOneWithoutAssetNestedInput
+    animation?: AnimationUncheckedUpdateOneWithoutAssetNestedInput
+    footage?: FootageUncheckedUpdateOneWithoutAssetNestedInput
+    edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
+    sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
+    storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
+    designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
+  }
+
+  export type UserUpsertWithoutCommentInput = {
+    update: XOR<UserUpdateWithoutCommentInput, UserUncheckedUpdateWithoutCommentInput>
+    create: XOR<UserCreateWithoutCommentInput, UserUncheckedCreateWithoutCommentInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCommentInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCommentInput, UserUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type UserUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUpdateManyWithoutUserNestedInput
+    membership?: MembershipUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    Authenticator?: AuthenticatorUncheckedUpdateManyWithoutUserNestedInput
+    membership?: MembershipUncheckedUpdateManyWithoutUserNestedInput
+    projectMembers?: UserProjectUncheckedUpdateManyWithoutUserNestedInput
+    userJobPosition?: UserJobPositionUncheckedUpdateManyWithoutUserNestedInput
+    createdAssets?: AssetUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedAssets?: AssetUncheckedUpdateManyWithoutAssignedToNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+  }
+
+  export type CommentAttachmentUpsertWithWhereUniqueWithoutCommentInput = {
+    where: CommentAttachmentWhereUniqueInput
+    update: XOR<CommentAttachmentUpdateWithoutCommentInput, CommentAttachmentUncheckedUpdateWithoutCommentInput>
+    create: XOR<CommentAttachmentCreateWithoutCommentInput, CommentAttachmentUncheckedCreateWithoutCommentInput>
+  }
+
+  export type CommentAttachmentUpdateWithWhereUniqueWithoutCommentInput = {
+    where: CommentAttachmentWhereUniqueInput
+    data: XOR<CommentAttachmentUpdateWithoutCommentInput, CommentAttachmentUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type CommentAttachmentUpdateManyWithWhereWithoutCommentInput = {
+    where: CommentAttachmentScalarWhereInput
+    data: XOR<CommentAttachmentUpdateManyMutationInput, CommentAttachmentUncheckedUpdateManyWithoutCommentInput>
+  }
+
+  export type CommentAttachmentScalarWhereInput = {
+    AND?: CommentAttachmentScalarWhereInput | CommentAttachmentScalarWhereInput[]
+    OR?: CommentAttachmentScalarWhereInput[]
+    NOT?: CommentAttachmentScalarWhereInput | CommentAttachmentScalarWhereInput[]
+    id?: StringFilter<"CommentAttachment"> | string
+    createdAt?: DateTimeFilter<"CommentAttachment"> | Date | string
+    commentId?: StringFilter<"CommentAttachment"> | string
+    url?: StringFilter<"CommentAttachment"> | string
+    publicId?: StringFilter<"CommentAttachment"> | string
+    width?: IntNullableFilter<"CommentAttachment"> | number | null
+    height?: IntNullableFilter<"CommentAttachment"> | number | null
+  }
+
+  export type CommentCreateWithoutAttachmentsInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    asset: AssetCreateNestedOneWithoutCommentInput
+    author?: UserCreateNestedOneWithoutCommentInput
+  }
+
+  export type CommentUncheckedCreateWithoutAttachmentsInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    assetId: string
+    authorId?: string | null
+  }
+
+  export type CommentCreateOrConnectWithoutAttachmentsInput = {
+    where: CommentWhereUniqueInput
+    create: XOR<CommentCreateWithoutAttachmentsInput, CommentUncheckedCreateWithoutAttachmentsInput>
+  }
+
+  export type CommentUpsertWithoutAttachmentsInput = {
+    update: XOR<CommentUpdateWithoutAttachmentsInput, CommentUncheckedUpdateWithoutAttachmentsInput>
+    create: XOR<CommentCreateWithoutAttachmentsInput, CommentUncheckedCreateWithoutAttachmentsInput>
+    where?: CommentWhereInput
+  }
+
+  export type CommentUpdateToOneWithWhereWithoutAttachmentsInput = {
+    where?: CommentWhereInput
+    data: XOR<CommentUpdateWithoutAttachmentsInput, CommentUncheckedUpdateWithoutAttachmentsInput>
+  }
+
+  export type CommentUpdateWithoutAttachmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    asset?: AssetUpdateOneRequiredWithoutCommentNestedInput
+    author?: UserUpdateOneWithoutCommentNestedInput
+  }
+
+  export type CommentUncheckedUpdateWithoutAttachmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    assetId?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProjectCreateWithoutTasksInput = {
@@ -60715,6 +64855,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutTasksInput = {
@@ -60736,6 +64877,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutTasksInput = {
@@ -60874,6 +65016,7 @@ export namespace Prisma {
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutAssignedTasksInput = {
@@ -60896,6 +65039,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutAssignedTasksInput = {
@@ -60923,6 +65067,7 @@ export namespace Prisma {
     assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutCreatedTasksInput = {
@@ -60945,6 +65090,7 @@ export namespace Prisma {
     assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutCreatedTasksInput = {
@@ -61067,6 +65213,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutTasksInput = {
@@ -61088,6 +65235,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type TaskUpsertWithoutChildrenInput = {
@@ -61196,6 +65344,7 @@ export namespace Prisma {
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssignedTasksInput = {
@@ -61218,6 +65367,7 @@ export namespace Prisma {
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutCreatedTasksInput = {
@@ -61251,6 +65401,7 @@ export namespace Prisma {
     assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedTasksInput = {
@@ -61273,6 +65424,7 @@ export namespace Prisma {
     assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type TaskDependencyUpsertWithWhereUniqueWithoutSuccessorInput = {
@@ -61560,6 +65712,7 @@ export namespace Prisma {
     assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     sentNotifications?: NotificationCreateNestedManyWithoutActorInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -61582,6 +65735,7 @@ export namespace Prisma {
     assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     sentNotifications?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -61609,6 +65763,7 @@ export namespace Prisma {
     assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
     createdTasks?: TaskCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    comment?: CommentCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutSentNotificationsInput = {
@@ -61631,6 +65786,7 @@ export namespace Prisma {
     assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
     createdTasks?: TaskUncheckedCreateNestedManyWithoutCreatedByInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutSentNotificationsInput = {
@@ -61669,6 +65825,7 @@ export namespace Prisma {
     assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     sentNotifications?: NotificationUpdateManyWithoutActorNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -61691,6 +65848,7 @@ export namespace Prisma {
     assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     sentNotifications?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutSentNotificationsInput = {
@@ -61724,6 +65882,7 @@ export namespace Prisma {
     assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
     createdTasks?: TaskUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    comment?: CommentUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSentNotificationsInput = {
@@ -61746,6 +65905,7 @@ export namespace Prisma {
     assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
     createdTasks?: TaskUncheckedUpdateManyWithoutCreatedByNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type AssetCreateWithoutScriptInput = {
@@ -61766,6 +65926,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -61787,6 +65948,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -61878,6 +66040,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -61899,6 +66062,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -62118,6 +66282,7 @@ export namespace Prisma {
     edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -62139,6 +66304,7 @@ export namespace Prisma {
     edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -62202,6 +66368,7 @@ export namespace Prisma {
     edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -62223,6 +66390,7 @@ export namespace Prisma {
     edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -62584,6 +66752,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -62605,6 +66774,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -62695,6 +66865,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -62716,6 +66887,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -62990,6 +67162,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -63011,6 +67184,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -63101,6 +67275,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -63122,6 +67297,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -63396,6 +67572,7 @@ export namespace Prisma {
     sound?: SoundCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -63417,6 +67594,7 @@ export namespace Prisma {
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -63507,6 +67685,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -63528,6 +67707,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -63881,6 +68061,7 @@ export namespace Prisma {
     edited?: EditedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -63902,6 +68083,7 @@ export namespace Prisma {
     edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     storyboard?: StoryboardUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -63996,6 +68178,7 @@ export namespace Prisma {
     edited?: EditedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -64017,6 +68200,7 @@ export namespace Prisma {
     edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -64152,6 +68336,7 @@ export namespace Prisma {
     edited?: EditedCreateNestedOneWithoutAssetInput
     sound?: SoundCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryCreateNestedOneWithoutAssetInput
+    comment?: CommentCreateNestedManyWithoutAssetInput
     tasks?: TaskCreateNestedManyWithoutAssetInput
   }
 
@@ -64173,6 +68358,7 @@ export namespace Prisma {
     edited?: EditedUncheckedCreateNestedOneWithoutAssetInput
     sound?: SoundUncheckedCreateNestedOneWithoutAssetInput
     designCategory?: DesignCategoryUncheckedCreateNestedOneWithoutAssetInput
+    comment?: CommentUncheckedCreateNestedManyWithoutAssetInput
     tasks?: TaskUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -64281,6 +68467,7 @@ export namespace Prisma {
     edited?: EditedUpdateOneWithoutAssetNestedInput
     sound?: SoundUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -64302,6 +68489,7 @@ export namespace Prisma {
     edited?: EditedUncheckedUpdateOneWithoutAssetNestedInput
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -64723,6 +68911,16 @@ export namespace Prisma {
     userId: string
   }
 
+  export type CommentCreateManyAuthorInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    assetId: string
+  }
+
   export type AccountUpdateWithoutUserInput = {
     type?: StringFieldUpdateOperationsInput | string
     provider?: StringFieldUpdateOperationsInput | string
@@ -64888,6 +69086,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -64909,6 +69108,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -64943,6 +69143,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -64964,6 +69165,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -65196,6 +69398,38 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type CommentUpdateWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    asset?: AssetUpdateOneRequiredWithoutCommentNestedInput
+    attachments?: CommentAttachmentUpdateManyWithoutCommentNestedInput
+  }
+
+  export type CommentUncheckedUpdateWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    assetId?: StringFieldUpdateOperationsInput | string
+    attachments?: CommentAttachmentUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type CommentUncheckedUpdateManyWithoutAuthorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    assetId?: StringFieldUpdateOperationsInput | string
+  }
+
   export type MembershipCreateManyOrganizationInput = {
     id?: string
     role?: $Enums.Role
@@ -65217,6 +69451,13 @@ export namespace Prisma {
     email: string
     role: $Enums.Role
     createdAt?: Date | string
+  }
+
+  export type JobPositionCreateManyOrganizationInput = {
+    id?: string
+    name: string
+    department?: string | null
+    isDefault?: boolean
   }
 
   export type MembershipUpdateWithoutOrganizationInput = {
@@ -65300,6 +69541,31 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    members?: UserJobPositionUpdateManyWithoutJobPositionNestedInput
+    userproject?: UserProjectUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type JobPositionUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    members?: UserJobPositionUncheckedUpdateManyWithoutJobPositionNestedInput
+    userproject?: UserProjectUncheckedUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type JobPositionUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    department?: NullableStringFieldUpdateOperationsInput | string | null
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type UserProjectCreateManyProjectInput = {
@@ -65405,6 +69671,7 @@ export namespace Prisma {
     sound?: SoundUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUpdateOneWithoutAssetNestedInput
+    comment?: CommentUpdateManyWithoutAssetNestedInput
     tasks?: TaskUpdateManyWithoutAssetNestedInput
   }
 
@@ -65426,6 +69693,7 @@ export namespace Prisma {
     sound?: SoundUncheckedUpdateOneWithoutAssetNestedInput
     storyboard?: StoryboardUncheckedUpdateOneWithoutAssetNestedInput
     designCategory?: DesignCategoryUncheckedUpdateOneWithoutAssetNestedInput
+    comment?: CommentUncheckedUpdateManyWithoutAssetNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -65634,6 +69902,16 @@ export namespace Prisma {
     joinedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CommentCreateManyAssetInput = {
+    id?: string
+    body: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    versionId?: string | null
+    timecode?: number | null
+    authorId?: string | null
+  }
+
   export type TaskCreateManyAssetInput = {
     id?: string
     title: string
@@ -65653,6 +69931,38 @@ export namespace Prisma {
     createdById: string
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type CommentUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    author?: UserUpdateOneWithoutCommentNestedInput
+    attachments?: CommentAttachmentUpdateManyWithoutCommentNestedInput
+  }
+
+  export type CommentUncheckedUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: CommentAttachmentUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type CommentUncheckedUpdateManyWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    versionId?: NullableStringFieldUpdateOperationsInput | string | null
+    timecode?: NullableFloatFieldUpdateOperationsInput | number | null
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TaskUpdateWithoutAssetInput = {
@@ -65722,6 +70032,42 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommentAttachmentCreateManyCommentInput = {
+    id?: string
+    createdAt?: Date | string
+    url: string
+    publicId: string
+    width?: number | null
+    height?: number | null
+  }
+
+  export type CommentAttachmentUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    url?: StringFieldUpdateOperationsInput | string
+    publicId?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type CommentAttachmentUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    url?: StringFieldUpdateOperationsInput | string
+    publicId?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type CommentAttachmentUncheckedUpdateManyWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    url?: StringFieldUpdateOperationsInput | string
+    publicId?: StringFieldUpdateOperationsInput | string
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type TaskCreateManyParentInput = {

@@ -30,6 +30,7 @@ const page = (props: Props) => {
     const user = useCurrentUser();
 
     const path = usePathname();
+    const orgPath = path.split("/")[3];
     const projectPath = path.split("/")[5];
     const pathType = path.split("/")[4];
     const boardPath = path.split("/")[7];
@@ -118,6 +119,8 @@ const page = (props: Props) => {
             // onSelect={(title) => setStoryboardName(title)} 
             storyboards={storyboard} 
             handleCreateNewStoryboard={handleCreateNewStoryboard} 
+            onStoryboardImported={(created) => setStoryboard((prev) => [created, ...prev])}
+            orgPath={orgPath}
             projectPath={projectPath}
             pathType={pathType}
             boardPath={boardPath}

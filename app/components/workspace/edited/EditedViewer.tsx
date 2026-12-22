@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Paperclip, ChevronDown, Plus } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ChevronDown, Plus } from "lucide-react";
 import { EditedVersion, User } from "@/app/generated/prisma";
 import VideoUploader from "../../drag/VideoUploader";
 import { createNewEditedVersion } from "@/action/video";
@@ -9,25 +9,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import MuxPlayer from "@mux/mux-player-react";
-
-interface Comment {
-  id: string;
-  author: string;
-  avatar?: string;
-  text: string;
-}
+import CommentPanel from "../shared/CommentPanel";
 
 interface Props {
   versions: EditedVersion[];
-  comments: Comment[];
-  moviePath: string; // animationId
+  moviePath: string; // editedId
+  assetId: string | null | undefined; // Edited.assetId (null = แถวเก่าที่ยังไม่มี Asset จะคอมเมนต์ไม่ได้)
   user: User;
   editedTitle: string; // เพิ่ม prop สำหรับชื่อของ animation
   loading?: boolean; // เพิ่ม prop สำหรับสถานะการโหลด
 }
 
 
-const EditedViewer = ({ versions: initialVersions, comments, moviePath, editedTitle, loading }: Props) => {
+const EditedViewer = ({ versions: initialVersions, moviePath, assetId, editedTitle, loading }: Props) => {
   const [versions, setVersions] = useState<EditedVersion[]>(initialVersions ?? []);
   const [selectedVersionId, setSelectedVersionId] = useState(initialVersions[0]?.id ?? "");
   const [versionDropdownOpen, setVersionDropdownOpen] = useState(false);
@@ -36,15 +30,10 @@ const EditedViewer = ({ versions: initialVersions, comments, moviePath, editedTi
   const [step, setStep] = useState<"idle" | "form" | "upload">("idle");
   const [versionLabel, setVersionLabel] = useState("");
   const [labelError, setLabelError] = useState("");
-  const [commentText, setCommentText] = useState("");
-  const [attachment, setAttachment] = useState<File | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const selectedVersion = versions.find((v) => v.id === selectedVersionId && v.editedId === moviePath) ?? null;
 
   const version = versions.filter((v) => v.editedId === moviePath);
-
-  console.log("version:", version);
 
   // --- Add Version handlers ---
   const handleOpenForm = () => {
@@ -94,12 +83,6 @@ const EditedViewer = ({ versions: initialVersions, comments, moviePath, editedTi
     }
 
     setStep("idle");
-  };
-
-  const handleSend = () => {
-    if (!commentText.trim()) return;
-    setCommentText("");
-    setAttachment(null);
   };
 
   useEffect(() => {
@@ -199,60 +182,7 @@ const EditedViewer = ({ versions: initialVersions, comments, moviePath, editedTi
           )}
         </div>
 
-        {/* Comment Input */}
-        <div className="flex flex-col gap-2 p-4 border-b border-[#3a3a3a]">
-          <input
-            type="text"
-            value={commentText}
-            onChange={(e) => setCommentText(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSend()}
-            placeholder="Comment"
-            className="w-full bg-white text-black text-sm px-3 py-2 rounded-md outline-none"
-          />
-          <div className="flex items-center justify-between">
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-200"
-            >
-              <Paperclip size={13} />
-              <span>{attachment ? attachment.name : "attach_file"}</span>
-            </button>
-            <button
-              onClick={handleSend}
-              className="text-sm text-white bg-[#555] hover:bg-[#666] px-3 py-1 rounded-md"
-            >
-              Send
-            </button>
-          </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            className="hidden"
-            onChange={(e) => setAttachment(e.target.files?.[0] ?? null)}
-          />
-        </div>
-
-        {/* Comments List */}
-        <div className="flex flex-col gap-3 p-4 overflow-auto flex-1">
-          {comments.length === 0 && (
-            <p className="text-xs text-gray-500 text-center mt-4">No comments yet</p>
-          )}
-          {comments.map((c) => (
-            <div key={c.id} className="flex flex-col gap-1 bg-[#333] rounded-lg p-3">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-[#555] flex items-center justify-center text-xs font-semibold overflow-hidden">
-                  {c.avatar ? (
-                    <img src={c.avatar} alt={c.author} className="w-full h-full object-cover" />
-                  ) : (
-                    c.author[0]?.toUpperCase()
-                  )}
-                </div>
-                <span className="text-sm font-medium">{c.author}</span>
-              </div>
-              <p className="text-sm text-gray-300 ml-8">{c.text}</p>
-            </div>
-          ))}
-        </div>
+        <CommentPanel assetId={assetId} versionId={selectedVersion?.id ?? null} />
       </div>
 
       {/* Step 1: Form กรอก label */}

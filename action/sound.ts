@@ -45,12 +45,10 @@ export const createNewSoundFolder = async ({
   name,
   projectId,
   parentFolderId: folderId,
-  ownerId,
 }: {
   name: string;
   projectId: string;
   parentFolderId?: string;
-  ownerId: string;
 }) => {
   try {
     // กันสร้าง folder ผิดตำแหน่ง: เช็คว่า parent folder มีจริงและอยู่ project เดียวกัน
@@ -62,11 +60,12 @@ export const createNewSoundFolder = async ({
     }
 
     const soundFolder = await db.soundFolder.create({
-      data: { name, projectId, parentFolderId: folderId ?? null, ownerId },
+      data: { name, projectId, parentFolderId: folderId ?? null },
     });
 
     return { soundFolder, success: "Folder created." };
-  } catch {
+  } catch (err) {
+    console.error("createNewSoundFolder error:", err); // ดูใน terminal ที่รัน next dev
     return { error: "Failed to create sound folder." };
   }
 };
@@ -195,7 +194,7 @@ export const getSoundByParent = async (
     
     const sounds = await db.sound.findMany({
       where: {
-        projectId,
+        asset: { projectId }, // projectId ของ sound ย้ายไปอยู่ที่ Asset แล้ว
         folderId: parentFolderId ?? null,
       },
       orderBy: { createdAt: "desc" },
