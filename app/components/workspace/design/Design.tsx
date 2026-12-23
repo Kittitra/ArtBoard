@@ -4,7 +4,7 @@ import Menu from '@/app/components/Menu'
 import Note from '@/app/components/drag/Note';
 import Tools from '@/app/components/Tools'
 import Konva from 'konva';
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Layer, Rect, Stage } from 'react-konva'
 import Link from '@/app/components/drag/Link';
 import { LinkItem, NoteItem, BoardItem, ArrowItem, HeaderTextItem, ColorCardItem, DocumentItem, SketchItem, VideoItem, CommentItem, AudioItem, GroupItem, DrawItem, ImageItem } from '@/lib/type';
@@ -34,23 +34,11 @@ import DrawEditor from '../../drag/DrawEditor';
 import ImageElement from '../../drag/ImageElement';
 import ImageUploader from '../../drag/ImageUploader';
 import ImageViewer from '../../drag/ImageViewer';
-
-interface CanvasState {
-    notes: NoteItem[]
-    links: LinkItem[]
-    board: BoardItem[]
-    arrows: ArrowItem[]
-    headerTexts: HeaderTextItem[]
-    colorCards: ColorCardItem[]
-    documents: DocumentItem[]
-    sketches: SketchItem[]
-    videos: VideoItem[]
-    comments: CommentItem[]
-    audios: AudioItem[]
-    groups: GroupItem[]
-    draws: DrawItem[]
-    images: ImageItem[]
-}
+import {
+    CLIPBOARD_TYPE, CONTENT_KEYS, ITEM_KEYS,
+    cloneForPaste, collectForCopy, contentKey, getCenter, parseClipboard, stripEditing, toContent,
+    type CanvasContent, type ContentKey,
+} from '@/lib/design-content';
 
 const PADDING = 8;
 
@@ -64,32 +52,47 @@ interface Props {
     versions:  Version[]
     updateVersionData: (data: Version[], parentId?: string | null) => void
     parentBoardId?: string
+    getFullContent: () => any                              // content ทั้ง version (ใช้ตอน copy board ให้ได้ของข้างในด้วย)
+    addNestedContent: (content: CanvasContent) => void     // เพิ่มของที่อยู่ใน board ที่เพิ่ง paste
 }
 
-const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
+const AUTOSAVE_DELAY = 3000;
+const HISTORY_DELAY = 400;
+const PASTE_OFFSET = 20;
+
+const isTypingTarget = (el: Element | null) =>
+    !!el && (!!el.closest("input, textarea, select") || (el as HTMLElement).isContentEditable);
+
+// หน้าต่างอื่น (เช่น dialog ของ sidebar) เปิดอยู่ไหม
+const isDialogOpen = () => !!document.querySelector('[role="dialog"], [role="menu"]');
+
+// component นี้ถูก mount ใหม่ทุกครั้งที่เปลี่ยน version หรือ board (ดู key ใน DesignWorkSpace)
+// จึงอ่าน content ครั้งเดียวตอน mount ได้เลย
+const Design = ({ versions, updateVersionData, parentBoardId, getFullContent, addNestedContent }: Props) => {
+    const [initialContent] = useState<CanvasContent>(() => toContent(versions[0]?.content));
 
     const containerRef = useRef<HTMLDivElement>(null);
     const stageRef = useRef<Konva.Stage | null>(null);
     const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
     // const [editingTarget, setEditingTarget] = useState<EditingTarget>(null);
-    const [notes, setNotes] = useState<NoteItem[]>([]);
-    const [links, setLinks] = useState<LinkItem[]>([]);
-    const [board, setBoard] = useState<BoardItem[]>([]);
-    const [arrows, setArrows] = useState<ArrowItem[]>([]);
-    const [headerTexts, setHeaderTexts] = useState<HeaderTextItem[]>([]);
+    const [notes, setNotes] = useState<NoteItem[]>(initialContent.notes);
+    const [links, setLinks] = useState<LinkItem[]>(initialContent.links);
+    const [board, setBoard] = useState<BoardItem[]>(initialContent.board);
+    const [arrows, setArrows] = useState<ArrowItem[]>(initialContent.arrows);
+    const [headerTexts, setHeaderTexts] = useState<HeaderTextItem[]>(initialContent.headerTexts);
     const [draggingArrow, setDraggingArrow] = useState<ArrowItem | null>(null);
     const [draggingArrowId, setDraggingArrowId] = useState<string | null>(null);
-    const [colorCards, setColorCards] = useState<ColorCardItem[]>([]);
+    const [colorCards, setColorCards] = useState<ColorCardItem[]>(initialContent.colorCards);
     const [colorPickerPos, setColorPickerPos] = useState<{ x: number; y: number } | null>(null);
-    const [documents, setDocuments] = useState<DocumentItem[]>([]);
+    const [documents, setDocuments] = useState<DocumentItem[]>(initialContent.documents);
     const [openDocId, setOpenDocId] = useState<string | null>(null);
-    const [sketches, setSketches] = useState<SketchItem[]>([]);
-    const [videos, setVideos] = useState<VideoItem[]>([]);
-    const [comments, setComments] = useState<CommentItem[]>([]);
-    const [audios, setAudios] = useState<AudioItem[]>([]);
-    const [groups, setGroups] = useState<GroupItem[]>([]);
-    const [draws, setDraws] = useState<DrawItem[]>([]);
-    const [images, setImages] = useState<ImageItem[]>([]);
+    const [sketches, setSketches] = useState<SketchItem[]>(initialContent.sketches);
+    const [videos, setVideos] = useState<VideoItem[]>(initialContent.videos);
+    const [comments, setComments] = useState<CommentItem[]>(initialContent.comments);
+    const [audios, setAudios] = useState<AudioItem[]>(initialContent.audios);
+    const [groups, setGroups] = useState<GroupItem[]>(initialContent.groups);
+    const [draws, setDraws] = useState<DrawItem[]>(initialContent.draws);
+    const [images, setImages] = useState<ImageItem[]>(initialContent.images);
     const [viewImageId, setViewImageId] = useState<string | null>(null);
 
     const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
@@ -119,104 +122,74 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
 
     const audioPlayer = useAudioPlayer();
 
-    // console.log("version", versions);
-
-    // ทุกครั้งที่ history state เปลี่ยน sync เข้า local
-   const isUndoRedo = useRef(false);
-
-    const initialState: CanvasState = {
-        notes: versions[0]?.content?.notes || [],
-        links: versions[0]?.content?.links || [],
-        board: versions[0]?.content?.board || [],
-        arrows: versions[0]?.content?.arrows || [],
-        headerTexts: versions[0]?.content?.headerTexts || [],
-        colorCards: versions[0]?.content?.colorCards || [],
-        documents: versions[0]?.content?.documents || [],
-        sketches: versions[0]?.content?.sketches || [],
-        videos: versions[0]?.content?.videos || [],
-        comments: versions[0]?.content?.comments || [],
-        audios: versions[0]?.content?.audios || [],
-        groups: versions[0]?.content?.groups || [],
-        draws: versions[0]?.content?.draws || [],
-        images: versions[0]?.content?.images || [],
+    const setters: Record<ContentKey, React.Dispatch<React.SetStateAction<any[]>>> = {
+        notes: setNotes, links: setLinks, board: setBoard, arrows: setArrows,
+        headerTexts: setHeaderTexts, colorCards: setColorCards, documents: setDocuments,
+        sketches: setSketches, videos: setVideos, comments: setComments, audios: setAudios,
+        groups: setGroups, draws: setDraws, images: setImages,
     };
 
-    const { state, push, undo, redo, canUndo, canRedo, canUndoRef, canRedoRef } = useHistory<CanvasState>(initialState);
-
-    useEffect(() => {
-        if (versions.length > 0) {
-            const loadedState = {
-                notes: versions[0].content?.notes || [],
-                links: versions[0].content?.links || [],
-                board: versions[0].content?.board || [],
-                arrows: versions[0].content?.arrows || [],
-                headerTexts: versions[0].content?.headerTexts || [],
-                colorCards: versions[0].content?.colorCards || [],
-                documents: versions[0].content?.documents || [],
-                sketches: versions[0].content?.sketches || [],
-                videos: versions[0].content?.videos || [],
-                comments: versions[0].content?.comments || [],
-                audios: versions[0].content?.audios || [],
-                groups: versions[0].content?.groups || [],
-                draws: versions[0].content?.draws || [],
-                images: versions[0].content?.images || [],
-            };
-
-            setNotes(loadedState.notes);
-            setLinks(loadedState.links);
-            setBoard(loadedState.board);
-            setArrows(loadedState.arrows);
-            setHeaderTexts(loadedState.headerTexts);
-            setColorCards(loadedState.colorCards);
-            setDocuments(loadedState.documents);
-            setSketches(loadedState.sketches);
-            setGroups(loadedState.groups);
-            setVideos(loadedState.videos);
-            setComments(loadedState.comments);
-            setAudios(loadedState.audios);
-            setDraws(loadedState.draws);
-            setImages(loadedState.images);
-            syncedRef.current = JSON.stringify(loadedState);
-            loadedRef.current = false;
-            push(loadedState); // ← สำคัญ
-        }
-    }, [versions[0]?.id]);
-
-    useEffect(() => {
-        if (!isUndoRedo.current) return;
-        // deep clone กัน reference ปัญหา
-        setNotes([...state.notes]);
-        setLinks([...state.links]);
-        setBoard([...state.board]);
-        setArrows([...state.arrows]);
-        setHeaderTexts([...state.headerTexts]);
-        setColorCards([...state.colorCards]);
-        setDocuments([...state.documents]);
-        setSketches([...state.sketches]);
-        setVideos([...state.videos]);
-        setComments([...state.comments]);
-        setAudios([...state.audios]);
-        setGroups([...state.groups]);
-        setDraws([...state.draws]);
-        setImages([...state.images]);
-        isUndoRedo.current = false;
-    }, [state]);
-
-    const handleUndo = useCallback(() => {
-        if (!canUndoRef.current) return;  // ← อ่านจาก hook ref โดยตรง
-        isUndoRedo.current = true;
-        undo();
-    }, [undo]);
-
-    const handleRedo = useCallback(() => {
-        if (!canRedoRef.current) return;  // ← อ่านจาก hook ref โดยตรง
-        isUndoRedo.current = true;
-        redo();
-    }, [redo]);
-
-    const pushHistory = (snapshot: CanvasState) => {
-        push(snapshot);
+    const content: CanvasContent = {
+        notes, links, board, arrows, headerTexts, colorCards, documents,
+        sketches, videos, comments, audios, groups, draws, images,
     };
+    const contentRef = useRef(content);   // content ล่าสุด สำหรับ timer และ event ที่อยู่นอก render
+    contentRef.current = content;
+
+    const applyContent = (next: CanvasContent) => {
+        CONTENT_KEYS.forEach((key) => setters[key](next[key]));
+    };
+
+    // แก้ element ทุกชนิดด้วยฟังก์ชันเดียว ชนิดที่ไม่มีอะไรเปลี่ยนจะคง array เดิมไว้
+    const updateItems = (fn: (item: any) => any) => {
+        ITEM_KEYS.forEach((key) => setters[key]((prev) => {
+            const next = prev.map(fn);
+            return next.some((item, i) => item !== prev[i]) ? next : prev;
+        }));
+    };
+
+    // ---- ประวัติ undo/redo ----
+    // บันทึกเองจาก content ที่เปลี่ยนจริง จึงครอบคลุมทุกการแก้ไข ไม่ต้องสั่งบันทึกทีละจุด
+    const history = useHistory<CanvasContent>(stripEditing(initialContent));
+
+    const isEditingText =
+        notes.some((i) => i.isEditing) || links.some((i) => i.isEditing) || headerTexts.some((i) => i.isEditing) ||
+        board.some((i) => i.isEditingTitle) || groups.some((i) => i.isEditingTitle) || colorCards.some((i) => i.isEditingCaption);
+
+    const isPanelOpen = !!(
+        openDocId || openSketchId || openVideoId || openCommentId || openAudioId ||
+        openDrawId || openImageId || viewImageId
+    );
+
+    const recordHistory = () => {
+        const next = stripEditing(contentRef.current);
+        if (contentKey(next) !== contentKey(history.current())) history.push(next);
+    };
+
+    const restoreHistory = (move: () => CanvasContent | null) => {
+        if (isPanelOpen) return;
+        recordHistory(); // เก็บสิ่งที่เพิ่งแก้ก่อน ไม่งั้นจะย้อนข้ามขั้น
+        const target = move();
+        if (!target) return;
+        applyContent(target);
+        clearSelection();
+    };
+
+    const handleUndo = () => restoreHistory(history.undo);
+    const handleRedo = () => restoreHistory(history.redo);
+
+    useEffect(() => {
+        // ระหว่างพิมพ์หรือเปิดหน้าต่างอยู่ ให้รอจนเสร็จแล้วค่อยนับเป็นหนึ่งขั้น
+        if (isEditingText || isPanelOpen) return;
+
+        let timeout: ReturnType<typeof setTimeout>;
+        const tick = () => {
+            if (Konva.isDragging()) timeout = setTimeout(tick, HISTORY_DELAY);
+            else recordHistory();
+        };
+        timeout = setTimeout(tick, HISTORY_DELAY);
+        return () => clearTimeout(timeout);
+    }, [notes, links, board, arrows, headerTexts, colorCards, documents, sketches, videos, audios, comments, groups, draws, images, isEditingText, isPanelOpen]);
 
     useEffect(() => {
         const updateDimensions = () => {
@@ -324,19 +297,25 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
     };
 
     const stopEditLink = async (id: string, url: string) => {
-        // 1. ส่ง url (จาก text) ไป server
-        const res = await fetch("/api/link-preview", {
-            method: "POST",
-            body: JSON.stringify({ url }),
-        });
-        const data = await res.json();
+        let preview: { image?: string | null; title?: string | null } = {};
 
-        console.log("Fetched preview image:", data.image);
+        if (url.trim()) {
+            try {
+                const res = await fetch("/api/link-preview", {
+                    method: "POST",
+                    body: JSON.stringify({ url }),
+                });
+                if (res.ok) preview = await res.json();
+            } catch (error) {
+                console.error("Failed to load link preview:", error);
+            }
+        }
 
+        // ปิดโหมดแก้ไขเสมอ ถึงจะโหลด preview ไม่ได้
         updateLink(id, {
             isEditing: false,
-            previewImage: data.image ?? null, 
-            title: data.title ?? undefined,
+            previewImage: preview.image ?? null,
+            title: preview.title ?? undefined,
         });
     };
 
@@ -381,58 +360,72 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
         };
     };
 
-    const buildContent = () => ({
-        notes, links, board, arrows, headerTexts, colorCards, documents,
-        sketches, videos, comments, audios, groups, draws, images,
-    });
+    // ---- บันทึก ----
+    const syncedRef = useRef(JSON.stringify(stripEditing(initialContent)));  // content ที่ส่งให้ parent แล้ว
 
-    const syncedRef = useRef<string | null>(null);   // content ที่ parent มีแล้ว (โหลดมา/บันทึกแล้ว)
-    const loadedRef = useRef(false);                 // state โหลดเสร็จและตรงกับที่โหลดมาแล้วหรือยัง
-    const latestContentRef = useRef<any>(null);      // content ล่าสุดที่ commit แล้ว
-    const latestPropsRef = useRef({ versions, updateVersionData, parentBoardId });
-    latestPropsRef.current = { versions, updateVersionData, parentBoardId };
+    // ส่ง content ให้ parent (parent เป็นคนบันทึกลง server และลองใหม่เมื่อไม่สำเร็จ)
+    const commitContent = () => {
+        const next = stripEditing(contentRef.current);
+        const json = JSON.stringify(next);
+        if (!versions[0]?.id || json === syncedRef.current) return;
 
+        syncedRef.current = json;
+        updateVersionData([{ ...versions[0], content: next }], parentBoardId ?? null);
+    };
+    const commitRef = useRef(commitContent);
+    commitRef.current = commitContent;
 
-    
-        const handleSaveVersion = (versionId: string) => {
-            const content = buildContent();
-            const updated = versions.map((v) =>
-                v.id === versionId ? { ...v, content } : v
-            );
-            syncedRef.current = JSON.stringify(content);
-            updateVersionData(updated, parentBoardId ?? null);
+    useEffect(() => {
+        let timeout: ReturnType<typeof setTimeout>;
+        const tick = () => {
+            if (Konva.isDragging()) timeout = setTimeout(tick, 500);
+            else commitRef.current();
         };
-    
+        timeout = setTimeout(tick, AUTOSAVE_DELAY);
+        return () => clearTimeout(timeout);
+    }, [notes, links, board, arrows, headerTexts, colorCards, documents, sketches, videos, audios, comments, groups, draws, images]);
+
+    // เปลี่ยน board, สลับแท็บ หรือปิดหน้า: บันทึกทันที ไม่รอ autosave
+    useEffect(() => {
+        const commit = () => commitRef.current();
+        const commitWhenHidden = () => {
+            if (document.visibilityState === "hidden") commit();
+        };
+        window.addEventListener("beforeunload", commit);
+        document.addEventListener("visibilitychange", commitWhenHidden);
+        return () => {
+            window.removeEventListener("beforeunload", commit);
+            document.removeEventListener("visibilitychange", commitWhenHidden);
+            commit();
+        };
+    }, []);
+
       const createNote = (noteData: Omit<NoteItem, 'id'>) => {
         const newNote = { ...noteData, id: crypto.randomUUID() };
-        const newNotes = [...notes, newNote];
-        setNotes(newNotes);
-        pushHistory({ notes: newNotes, links, board, arrows, headerTexts, colorCards, documents, sketches, videos, comments, audios, groups, draws, images });  // ← ส่งครบ
+        setNotes((prev) => [...prev, newNote]);
+        clearSelection();
         setSelectedNoteId(newNote.id);
       };
 
       const createLink = (linkData: Omit<LinkItem, 'id'>) => {
         const newLink = { ...linkData, id: crypto.randomUUID() };
-        const newLinks = [...links, newLink];
-        setLinks(newLinks);
-        pushHistory({ notes, links: newLinks, board, arrows, headerTexts, colorCards, documents, sketches, videos, comments, audios, groups, draws, images });  // ← ส่งครบ
+        setLinks((prev) => [...prev, newLink]);
+        clearSelection();
         setSelectedLinkId(newLink.id);
       };
     
       const createBoard = (boardData: Omit<BoardItem, 'id'>) => {
         const newBoard = { ...boardData, id: crypto.randomUUID() };
-        const newBoards = [...board, newBoard];
-        setBoard(newBoards);
-        pushHistory({ notes, links, board: newBoards, arrows, headerTexts, colorCards, documents, sketches, videos, comments, audios, groups, draws, images });  // ← ส่งครบ
+        setBoard((prev) => [...prev, newBoard]);
+        clearSelection();
         setSelectedBoardId(newBoard.id);
       };
 
 
       const createHeaderText = (textData: Omit<HeaderTextItem, 'id'>) => {
         const newHeaderText = { ...textData, id: crypto.randomUUID() };
-        const newHeaderTexts = [...headerTexts, newHeaderText];
-        setHeaderTexts(newHeaderTexts);
-        pushHistory({ notes, links, board, arrows, headerTexts: newHeaderTexts, colorCards, documents, sketches, videos, comments, audios, groups, draws, images });  // ← ส่งครบ
+        setHeaderTexts((prev) => [...prev, newHeaderText]);
+        clearSelection();
         setSelectedHeaderTextId(newHeaderText.id);
       };
 
@@ -448,7 +441,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
             parentBoardId,
         };
         setColorCards((prev) => [...prev, newCard]);
-        pushHistory({ notes, links, board, arrows, headerTexts, colorCards: [...colorCards, newCard], documents, sketches, videos, comments, audios, groups, draws, images });
     };
 
     const createDocument = (x: number, y: number) => {
@@ -606,11 +598,14 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
       if (!data) return;
     
       const payload = JSON.parse(data);
+
+      // แปลงจากตำแหน่งบนจอเป็นตำแหน่งบน canvas (ให้ถูกต้องหลังเลื่อน/ซูม)
+      const sp = stage.getAbsoluteTransform().copy().invert().point(pos);
     
       if (payload.type === "note") {
             createNote({
-            x: pos.x,
-            y: pos.y,
+            x: sp.x,
+            y: sp.y,
             width: 200,
             height: 120,
             text: "",
@@ -619,8 +614,8 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
             });
         }else if (payload.type === "link") {
             createLink({
-            x: pos.x,
-            y: pos.y,
+            x: sp.x,
+            y: sp.y,
             width: 200,
             height: 120,
             text: "",
@@ -630,8 +625,8 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
             });
         }else if(payload.type === "board") {
             createBoard({
-            x: pos.x,
-            y: pos.y,
+            x: sp.x,
+            y: sp.y,
             width: 65,
             height: 65,
             text: "",
@@ -642,26 +637,22 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
 
             });
         }else if (payload.type === "arrow") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const stagePos = transform.point(pos);
             const newArrow: ArrowItem = {
                 id: crypto.randomUUID(),
                 fromId: null,
                 toId: null,
-                fromX: stagePos.x,
-                fromY: stagePos.y,
-                toX: stagePos.x + 150,
-                toY: stagePos.y,
+                fromX: sp.x,
+                fromY: sp.y,
+                toX: sp.x + 150,
+                toY: sp.y,
                 unconnected: true,
                 parentBoardId: parentBoardId,
             };
-            const newArrows = [...arrows, newArrow];
-            setArrows(newArrows);
-            pushHistory({ notes, links, board, arrows: newArrows, headerTexts, colorCards, documents, sketches, videos, comments, audios, groups, draws, images });  // ← เพิ่ม
+            setArrows((prev) => [...prev, newArrow]);
         }else if (payload.type === "header") {
             createHeaderText({
-                x: pos.x,
-                y: pos.y,
+                x: sp.x,
+                y: sp.y,
                 width: 250,
                 height: 75,
                 text: "",
@@ -669,40 +660,22 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                 parentBoardId: parentBoardId,
             })
         }else if (payload.type === "colorcard") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createColorCard(sp.x, sp.y);
         }else if (payload.type === "document") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createDocument(sp.x, sp.y);
         }else if (payload.type === "sketch") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createSketch(sp.x, sp.y);
         }else if (payload.type === "video") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createVideo(sp.x, sp.y);
         }else if (payload.type === "comment") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createComment(sp.x, sp.y);
         }else if (payload.type === "audio") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createAudio(sp.x, sp.y);
         }else if (payload.type === "group") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createGroup(sp.x, sp.y);
         }else if (payload.type === "draw") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createDraw(sp.x, sp.y);
         }else if (payload.type === "image") {
-            const transform = stage.getAbsoluteTransform().copy().invert();
-            const sp = transform.point(pos);
             createImage(sp.x, sp.y);
         }
     };
@@ -715,7 +688,14 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
         setColorCards(prev => prev.map(c => c.isEditingCaption ? { ...c, isEditingCaption: false } : c));
     };
 
-    const clearSelection = () => {
+    const selectedSingleIds = [
+        selectedNoteId, selectedLinkId, selectedBoardId, selectedArrowId, selectedHeaderTextId,
+        selectedCardId, selectedDocId, selectedSketchId, selectedVideoId, selectedCommentId,
+        selectedAudioId, selectedGroupId, selectedDrawId, selectedImageId,
+    ].filter((id): id is string => !!id);
+
+    // ล้างการเลือกแบบคลิกทีละชิ้น (ไม่รวมกรอบลากเลือก)
+    const clearSingleSelection = () => {
         setSelectedNoteId(null);
         setSelectedLinkId(null);
         setSelectedBoardId(null);
@@ -729,7 +709,12 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
         setSelectedAudioId(null);
         setSelectedGroupId(null); 
         setSelectedDrawId(null);
-        setSelectedImageId(null);  
+        setSelectedImageId(null);
+    };
+
+    const clearSelection = () => {
+        clearSingleSelection();
+        setSelectedIds([]);
     };
 
     const selectNote = (id: string) => {
@@ -820,127 +805,23 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
     const handleStageClick = (e: any) => {
         const clickedOnEmpty = e.target === e.target.getStage();
         if (clickedOnEmpty) {
-            clearSelection();
+            clearSingleSelection(); // กรอบลากเลือกถูกล้างใน handleMouseDown แล้ว
             clearEditingState();
         }
     };
 
     const deleteSelected = () => {
-        const newNotes = selectedNoteId ? notes.filter((n) => n.id !== selectedNoteId) : notes;
-        const newLinks = selectedLinkId ? links.filter((l) => l.id !== selectedLinkId) : links;
-        const newBoard = selectedBoardId ? board.filter((b) => b.id !== selectedBoardId) : board;
-        const newArrows = selectedArrowId ? arrows.filter((a) => a.id !== selectedArrowId) : arrows;
-        const newHeaderTexts = selectedHeaderTextId ? headerTexts.filter((t) => t.id !== selectedHeaderTextId) : headerTexts;
-        const newColorCards = selectedCardId ? colorCards.filter((c) => c.id !== selectedCardId) : colorCards;
-        const newDocuments = selectedDocId ? documents.filter((d) => d.id !== selectedDocId) : documents;
-        const newSketches = selectedSketchId ? sketches.filter((s) => s.id !== selectedSketchId) : sketches;
-        const newVideos = selectedVideoId ? videos.filter((v) => v.id !== selectedVideoId) : videos;
-        const newComments = selectedCommentId ? comments.filter((c) => c.id !== selectedCommentId) : comments;
-        const newAudios = selectedAudioId ? audios.filter((a) => a.id !== selectedAudioId) : audios;
-        const newGroups = selectedGroupId ? groups.filter((g) => g.id !== selectedGroupId) : groups;
-        const newDraws = selectedDrawId ? draws.filter((d) => d.id !== selectedDrawId) : draws;
-        const newImages = selectedImageId ? images.filter((i) => i.id !== selectedImageId) : images;
-        
-        setNotes(newNotes);
-        setLinks(newLinks);
-        setBoard(newBoard);
-        setArrows(newArrows);
-        setHeaderTexts(newHeaderTexts);
-        setColorCards(newColorCards);
-        setDocuments(newDocuments);
-        setSketches(newSketches);
-        setVideos(newVideos);
-        setComments(newComments);
-        setAudios(newAudios);
-        setGroups(newGroups);
-        setDraws(newDraws);
-        setImages(newImages);
-        setSelectedNoteId(null);
-        setSelectedLinkId(null);
-        setSelectedBoardId(null);
-        setSelectedArrowId(null);
-        setSelectedHeaderTextId(null);
-        setSelectedCardId(null);
-        setSelectedDocId(null);
-        setColorPickerTargetId(null);
-        setSelectedSketchId(null);
-        setSelectedVideoId(null);
-        setSelectedCommentId(null);
-        setSelectedAudioId(null);
-        setSelectedGroupId(null);
-        setSelectedDrawId(null);
-        setSelectedImageId(null);
+        const ids = new Set([...selectedIds, ...selectedSingleIds]);
+        if (ids.size === 0) return;
 
-        pushHistory({ notes: newNotes, links: newLinks, board: newBoard, arrows, headerTexts: newHeaderTexts, colorCards: newColorCards, documents: newDocuments, sketches: newSketches, videos: newVideos, comments: newComments, audios: newAudios, groups: newGroups, draws: newDraws, images: newImages });  // ← ส่งครบ
+        CONTENT_KEYS.forEach((key) => setters[key]((prev) =>
+            prev.some((item) => ids.has(item.id)) ? prev.filter((item) => !ids.has(item.id)) : prev
+        ));
+        setColorPickerTargetId(null);
+        setColorPickerPos(null);
+        clearSelection();
     };
 
-    const handleUndoRef = useRef(handleUndo);
-    const handleRedoRef = useRef(handleRedo);
-    handleUndoRef.current = handleUndo;  // ← อัปเดตทุก render ทันที
-    handleRedoRef.current = handleRedo;  // ← อัปเดตทุก render ทันที
-
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            const isEditing = notes.some((n) => n.isEditing) || links.some((l) => l.isEditing) || headerTexts.some((t) => t.isEditing);
-
-            if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === "z") {
-                e.preventDefault();
-                handleUndoRef.current();
-                return;
-            }
-            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "z") {
-                e.preventDefault();
-                handleRedoRef.current();
-                return;
-            }
-            if (e.key === "Delete" && !isEditing) {
-                deleteSelected();
-            }
-        };
-
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    // ← ลด dependency ให้เหลือแค่ที่จำเป็น
-    }, [selectedNoteId, selectedLinkId, selectedBoardId, selectedArrowId, selectedHeaderTextId, selectedCardId, selectedDocId, selectedSketchId, selectedVideoId, selectedAudioId, selectedImageId, notes, links, headerTexts, colorCards, documents, sketches, videos, audios, groups, draws, images]);  // ← ครบ
-    
-
-    useEffect(() => {
-        if (!versions[0]?.id) return;
-
-        const content = buildContent();
-        const json = JSON.stringify(content);
-
-        // ยังไม่ตรงกับที่โหลดมา = state ยังโหลดไม่เสร็จ ห้ามบันทึกค่าเริ่มต้นทับ
-        if (!loadedRef.current) {
-            if (json !== syncedRef.current) return;
-            loadedRef.current = true;
-        }
-
-        latestContentRef.current = content;
-
-        const timeout = setTimeout(() => {
-            if (json !== syncedRef.current) handleSaveVersion(versions[0].id);
-        }, 3000);
-
-        return () => clearTimeout(timeout);
-    }, [notes, links, board, arrows, headerTexts, colorCards, documents, sketches, videos, audios, comments, groups, draws, images]);
-
-    // ตอน unmount (เช่น กดเข้า board) ถ้ามีของที่ยังไม่ได้บันทึก ให้บันทึกทันที
-    useEffect(() => {
-        return () => {
-            const { versions, updateVersionData, parentBoardId } = latestPropsRef.current;
-            const id = versions[0]?.id;
-            const content = latestContentRef.current;
-            if (!id || !loadedRef.current || !content) return;
-            if (JSON.stringify(content) === syncedRef.current) return;
-
-            updateVersionData(
-                versions.map((v) => (v.id === id ? { ...v, content } : v)),
-                parentBoardId ?? null
-            );
-        };
-    }, []);
-    
     const allItems = [...notes, ...links, ...board, ...headerTexts, ...colorCards, ...documents, ...sketches, ...videos, ...comments, ...audios, ...groups, ...draws, ...images];
 
     // แก้ onConnectHead ให้ track การลาก
@@ -976,18 +857,134 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
         );
     };
 
-    const deleteArrow = (id: string) => {
-        setArrows((prev) => prev.filter((a) => a.id !== id));
+    // ---- copy / cut / paste ----
+    // ใช้ clipboard ของระบบ จึงวางข้าม board, ข้าม version และข้ามแท็บได้
+    const pasteRef = useRef<{ pointer: string; count: number; fromOriginal: boolean } | null>(null);
+
+    const getPointer = () => {
+        const pos = stageRef.current?.getPointerPosition();
+        return pos && pos.x >= 0 && pos.y >= 0 && pos.x <= dimensions.width && pos.y <= dimensions.height ? pos : null;
     };
 
-    const [, forceUpdate] = useState(0);
+    const pointerKey = () => {
+        const pos = getPointer();
+        return pos ? `${pos.x},${pos.y}` : "none";
+    };
 
-    const triggerUpdate = () => forceUpdate((n) => n + 1);
+    // ปลายลูกศรที่ติดกับ element คำนวณสดตอนวาด ต้องคำนวณก่อน copy ไม่งั้นได้ตำแหน่งเก่า
+    const withCurrentPoints = (arrow: ArrowItem): ArrowItem => {
+        const from = allItems.find((i) => i.id === arrow.fromId);
+        const to = allItems.find((i) => i.id === arrow.toId);
+        const start = from ? getEdgePoint(from,
+            to ? to.x + to.width / 2 : arrow.toX, to ? to.y + to.height / 2 : arrow.toY) : { x: arrow.fromX, y: arrow.fromY };
+        const end = to ? getEdgePoint(to,
+            from ? from.x + from.width / 2 : arrow.fromX, from ? from.y + from.height / 2 : arrow.fromY) : { x: arrow.toX, y: arrow.toY };
+        return { ...arrow, fromX: start.x, fromY: start.y, toX: end.x, toY: end.y };
+    };
 
-    const handleNoteDragEnd = (id: string, x: number, y: number) => {
-        const newNotes = notes.map((n) => n.id === id ? { ...n, x, y } : n);
-        setNotes(newNotes);
-        pushHistory({ notes: newNotes, links, board, arrows, headerTexts, colorCards, documents, sketches, videos, comments, audios, groups, draws, images });  // ← ครบ
+    const handleCopy = (e: ClipboardEvent, isCut: boolean) => {
+        const ids = new Set([...selectedIds, ...selectedSingleIds]);
+        if (ids.size === 0 || !e.clipboardData) return;
+
+        // เลือก group = เอาของที่อยู่ในกรอบไปด้วย เหมือนตอนลาก
+        groups.filter((g) => ids.has(g.id)).forEach((g) =>
+            getItemsInsideGroup(g, allItems).forEach((i) => ids.add(i.id))
+        );
+
+        const payload = collectForCopy({
+            current: { ...content, arrows: arrows.map(withCurrentPoints) },
+            full: toContent(getFullContent()),
+            ids,
+        });
+        e.preventDefault();
+        e.clipboardData.setData(CLIPBOARD_TYPE, JSON.stringify(payload));
+        e.clipboardData.setData("text/plain", [...payload.items.notes, ...payload.items.headerTexts, ...payload.items.links]
+            .map((i) => i.text).filter(Boolean).join("\n"));
+
+        pasteRef.current = { pointer: pointerKey(), count: isCut ? -1 : 0, fromOriginal: true };
+        if (isCut) deleteSelected();
+    };
+
+    const handlePaste = (e: ClipboardEvent) => {
+        const payload = parseClipboard(e.clipboardData?.getData(CLIPBOARD_TYPE) ?? "");
+        const stage = stageRef.current;
+        if (!payload || !stage) return;
+        e.preventDefault();
+
+        // เมาส์ยังอยู่ที่เดิม: วางเหลื่อมจากอันก่อนหน้า, ขยับแล้วหรืออยู่ board อื่น: วางที่เมาส์ (หรือกลางจอ)
+        const pointer = pointerKey();
+        const last = pasteRef.current;
+        const paste = last?.pointer === pointer
+            ? { ...last, count: last.count + 1 }
+            : { pointer, count: 0, fromOriginal: false };
+        pasteRef.current = paste;
+
+        let dx = paste.count * PASTE_OFFSET;
+        let dy = dx;
+        if (!paste.fromOriginal) {
+            const screen = getPointer() ?? { x: dimensions.width / 2, y: dimensions.height / 2 };
+            const target = stage.getAbsoluteTransform().copy().invert().point(screen);
+            const center = getCenter(payload.items);
+            dx += target.x - center.x;
+            dy += target.y - center.y;
+        }
+
+        const { items, nested, ids } = cloneForPaste(payload, { dx, dy, parentBoardId });
+        CONTENT_KEYS.forEach((key) => {
+            if (items[key].length > 0) setters[key]((prev) => [...prev, ...items[key]]);
+        });
+        if (CONTENT_KEYS.some((key) => nested[key].length > 0)) addNestedContent(nested);
+
+        clearSingleSelection();
+        setSelectedIds(ids);
+    };
+
+    // listener ผูกครั้งเดียว แต่เรียกฟังก์ชันของ render ล่าสุดเสมอ จึงไม่ติดข้อมูลเก่า
+    const actionsRef = useRef({ handleUndo, handleRedo, deleteSelected, handleCopy, handlePaste, isEditingText, isPanelOpen });
+    actionsRef.current = { handleUndo, handleRedo, deleteSelected, handleCopy, handlePaste, isEditingText, isPanelOpen };
+
+    useEffect(() => {
+        // กำลังพิมพ์หรือเปิดหน้าต่างอื่นอยู่ ปล่อยให้ browser จัดการตามปกติ
+        const isBusy = () =>
+            isTypingTarget(document.activeElement) || actionsRef.current.isPanelOpen || isDialogOpen();
+        const hasTextSelection = () => !!window.getSelection()?.toString();
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (isBusy()) return;
+            const actions = actionsRef.current;
+
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+                e.preventDefault();
+                if (e.shiftKey) actions.handleRedo();
+                else actions.handleUndo();
+            } else if (e.key === "Delete" && !actions.isEditingText) {
+                actions.deleteSelected();
+            }
+        };
+        const onCopy = (e: ClipboardEvent) => {
+            if (!isBusy() && !hasTextSelection()) actionsRef.current.handleCopy(e, false);
+        };
+        const onCut = (e: ClipboardEvent) => {
+            if (!isBusy() && !hasTextSelection()) actionsRef.current.handleCopy(e, true);
+        };
+        const onPaste = (e: ClipboardEvent) => {
+            if (!isBusy()) actionsRef.current.handlePaste(e);
+        };
+
+        window.addEventListener("keydown", onKeyDown);
+        document.addEventListener("copy", onCopy);
+        document.addEventListener("cut", onCut);
+        document.addEventListener("paste", onPaste);
+        return () => {
+            window.removeEventListener("keydown", onKeyDown);
+            document.removeEventListener("copy", onCopy);
+            document.removeEventListener("cut", onCut);
+            document.removeEventListener("paste", onPaste);
+        };
+    }, []);
+
+    const deleteArrow = (id: string) => {
+        setArrows((prev) => prev.filter((a) => a.id !== id));
     };
 
     const [stagePos, setStagePos] = useState({
@@ -1125,303 +1122,38 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
         setIsPanning(false)
     };
 
-    const [dragStartPos, setDragStartPos] = useState<{ x: number; y: number } | null>(null);
-    const [dragStartItems, setDragStartItems] = useState<typeof allItems>([]);  
+    // ชิ้นที่ต้องขยับไปพร้อมกัน จำไว้ตั้งแต่เริ่มลาก (ลาก group ผ่านชิ้นอื่นจึงไม่ดูดชิ้นนั้นติดมา)
+    const dragRef = useRef<{ id: string; x: number; y: number; starts: Map<string, { x: number; y: number }> } | null>(null);
 
     const handleGroupDragStart = (draggedId: string, startX: number, startY: number) => {
-        if (!selectedIds.includes(draggedId)) return;
-        // เก็บตำแหน่งเริ่มต้นของทุก element ที่ถูกเลือก
-        setDragStartPos({ x: startX, y: startY });
-        setDragStartItems(allItems.filter((i) => selectedIds.includes(i.id)));
+        recordHistory(); // ปิดขั้นก่อนหน้า ให้การลากแต่ละครั้งเป็นคนละขั้น
+        const ids = new Set(selectedIds.includes(draggedId) ? selectedIds : [draggedId]);
+        groups.filter((g) => ids.has(g.id)).forEach((g) =>
+            getItemsInsideGroup(g, allItems).forEach((i) => ids.add(i.id))
+        );
+        dragRef.current = {
+            id: draggedId, x: startX, y: startY,
+            starts: new Map(allItems.filter((i) => ids.has(i.id)).map((i) => [i.id, { x: i.x, y: i.y }])),
+        };
     };
 
     const handleGroupDragMove = (draggedId: string, currentX: number, currentY: number) => {
-        if (!selectedIds.includes(draggedId) || !dragStartPos) return;
+        const drag = dragRef.current;
+        if (drag?.id !== draggedId || drag.starts.size < 2) return; // ชิ้นเดียว element อัปเดตตัวเองแล้ว
 
-        const dx = currentX - dragStartPos.x;
-        const dy = currentY - dragStartPos.y;
-
-        const newNotes = notes.map((n) => {
-            if (!selectedIds.includes(n.id)) return n;
-            // ← เปลี่ยน: รวม draggedId ด้วย ไม่ exclude ออก
-            if (n.id === draggedId) return { ...n, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === n.id);
-            if (!original) return n;
-            return { ...n, x: original.x + dx, y: original.y + dy };
+        const dx = currentX - drag.x;
+        const dy = currentY - drag.y;
+        updateItems((item) => {
+            if (item.id === draggedId) return { ...item, x: currentX, y: currentY };
+            const start = drag.starts.get(item.id);
+            return start ? { ...item, x: start.x + dx, y: start.y + dy } : item;
         });
-
-        const newLinks = links.map((l) => {
-            if (!selectedIds.includes(l.id)) return l;
-            if (l.id === draggedId) return { ...l, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === l.id);
-            if (!original) return l;
-            return { ...l, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newBoard = board.map((b) => {
-            if (!selectedIds.includes(b.id)) return b;
-            if (b.id === draggedId) return { ...b, x: currentX, y: currentY };  // ← เพิ่ม
-            const original = dragStartItems.find((i) => i.id === b.id);
-            if (!original) return b;
-            return { ...b, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newHeaderTexts = headerTexts.map((t) => {
-            if (!selectedIds.includes(t.id)) return t;
-            if (t.id === draggedId) return { ...t, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === t.id);
-            if (!original) return t;
-            return { ...t, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newColorCards = colorCards.map((c) => {
-            if (!selectedIds.includes(c.id)) return c;
-            if (c.id === draggedId) return { ...c, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === c.id);
-            if (!original) return c;
-            return { ...c, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newDocuments = documents.map((d) => {
-            if (!selectedIds.includes(d.id)) return d;
-            if (d.id === draggedId) return { ...d, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === d.id);
-            if (!original) return d;
-            return { ...d, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newSketches = sketches.map((s) => {
-            if (!selectedIds.includes(s.id)) return s;
-            if (s.id === draggedId) return { ...s, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === s.id);
-            if (!original) return s;
-            return { ...s, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newVideos = videos.map((v) => {
-            if (!selectedIds.includes(v.id)) return v;
-            if (v.id === draggedId) return { ...v, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === v.id);
-            if (!original) return v;
-            return { ...v, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newComments = comments.map((c) => {
-            if (!selectedIds.includes(c.id)) return c;
-            if (c.id === draggedId) return { ...c, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === c.id);
-            if (!original) return c;
-            return { ...c, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newAudios = audios.map((a) => {
-            if (!selectedIds.includes(a.id)) return a;
-            if (a.id === draggedId) return { ...a, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === a.id);
-            if (!original) return a;
-            return { ...a, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newGroups = groups.map((g) => {
-            if (!selectedIds.includes(g.id)) return g;
-            if (g.id === draggedId) return { ...g, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === g.id);
-            if (!original) return g;
-            return { ...g, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newDraws = draws.map((d) => {
-            if (!selectedIds.includes(d.id)) return d;
-            if (d.id === draggedId) return { ...d, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === d.id);
-            if (!original) return d;
-            return { ...d, x: original.x + dx, y: original.y + dy };
-        });
-
-        const newImages = images.map((i) => {
-            if (!selectedIds.includes(i.id)) return i;
-            if (i.id === draggedId) return { ...i, x: currentX, y: currentY };
-            const original = dragStartItems.find((item) => item.id === i.id);
-            if (!original) return i;
-            return { ...i, x: original.x + dx, y: original.y + dy };
-        });
-
-        setNotes(newNotes);
-        setLinks(newLinks);
-        setBoard(newBoard);
-        setHeaderTexts(newHeaderTexts);
-        setColorCards(newColorCards);
-        setDocuments(newDocuments);
-        setVideos(newVideos);
-        setSketches(newSketches);
-        setComments(newComments);
-        setAudios(newAudios);
-        setGroups(newGroups);
-        setDraws(newDraws);
-        setImages(newImages);
-        triggerUpdate();
     };
 
     const handleGroupDragEnd = (draggedId: string, currentX: number, currentY: number) => {
-        if (!selectedIds.includes(draggedId) || !dragStartPos) {
-            // ไม่ได้อยู่ใน group ให้ push history ปกติ
-            handleNoteDragEnd(draggedId, currentX, currentY);
-            return;
-        }
-
-        const dx = currentX - dragStartPos.x;
-        const dy = currentY - dragStartPos.y;
-
-        const newNotes = notes.map((n) => {
-            if (!selectedIds.includes(n.id)) return n;
-            if (n.id === draggedId) return { ...n, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === n.id);
-            return original ? { ...n, x: original.x + dx, y: original.y + dy } : n;
-        });
-
-        const newLinks = links.map((l) => {
-            if (!selectedIds.includes(l.id)) return l;
-            const original = dragStartItems.find((i) => i.id === l.id);
-            return original ? { ...l, x: original.x + dx, y: original.y + dy } : l;
-        });
-
-        const newBoard = board.map((b) => {
-            if (!selectedIds.includes(b.id)) return b;
-            const original = dragStartItems.find((i) => i.id === b.id);
-            return original ? { ...b, x: original.x + dx, y: original.y + dy } : b;
-        });
-
-        const newHeaderTexts = headerTexts.map((t) => {
-            if (!selectedIds.includes(t.id)) return t;
-            if (t.id === draggedId) return { ...t, x: currentX, y: currentY };
-            const original = dragStartItems.find((i) => i.id === t.id);
-            return original ? { ...t, x: original.x + dx, y: original.y + dy } : t;
-        });
-
-        const newColorCards = colorCards.map((c) => {
-            if (!selectedIds.includes(c.id)) return c;
-            const original = dragStartItems.find((i) => i.id === c.id);
-            return original ? { ...c, x: original.x + dx, y: original.y + dy } : c;
-        });
-
-        const newDocuments = documents.map((d) => {
-            if (!selectedIds.includes(d.id)) return d;
-            const original = dragStartItems.find((i) => i.id === d.id);
-            return original ? { ...d, x: original.x + dx, y: original.y + dy } : d;
-        });
-
-        const newSketches = sketches.map((s) => {
-            if (!selectedIds.includes(s.id)) return s;
-            const original = dragStartItems.find((i) => i.id === s.id);
-            return original ? { ...s, x: original.x + dx, y: original.y + dy } : s;
-        });
-
-        const newVideos = videos.map((v) => {
-            if (!selectedIds.includes(v.id)) return v;
-            const original = dragStartItems.find((i) => i.id === v.id);
-            return original ? { ...v, x: original.x + dx, y: original.y + dy } : v;
-        });
-
-        const newComments = comments.map((c) => {
-            if (!selectedIds.includes(c.id)) return c;
-            const original = dragStartItems.find((i) => i.id === c.id);
-            return original ? { ...c, x: original.x + dx, y: original.y + dy } : c;
-        });
-
-        const newAudios = audios.map((a) => {
-            if (!selectedIds.includes(a.id)) return a;
-            const original = dragStartItems.find((i) => i.id === a.id);
-            return original ? { ...a, x: original.x + dx, y: original.y + dy } : a;
-        });
-
-        const newGroups = groups.map((g) => {
-            if (!selectedIds.includes(g.id)) return g;
-            const original = dragStartItems.find((i) => i.id === g.id);
-            return original ? { ...g, x: original.x + dx, y: original.y + dy } : g;
-        });
-
-        const newDraws = draws.map((d) => {
-            if (!selectedIds.includes(d.id)) return d;
-            const original = dragStartItems.find((i) => i.id === d.id);
-            return original ? { ...d, x: original.x + dx, y: original.y + dy } : d;
-        });
-
-        const newImages = images.map((i) => {
-            if (!selectedIds.includes(i.id)) return i;
-            const original = dragStartItems.find((item) => item.id === i.id);
-            return original ? { ...i, x: original.x + dx, y: original.y + dy } : i;
-        });
-
-        setNotes(newNotes);
-        setLinks(newLinks);
-        setBoard(newBoard);
-        setHeaderTexts(newHeaderTexts);
-        setVideos(newVideos);
-        setColorCards(newColorCards);
-        setDocuments(newDocuments);
-        setSketches(newSketches);
-        setComments(newComments);
-        setAudios(newAudios);
-        setGroups(newGroups);
-        setDraws(newDraws);
-        setImages(newImages);
-        setDragStartPos(null);
-        setDragStartItems([]);
-        pushHistory({ notes: newNotes, links: newLinks, board: newBoard, arrows, headerTexts: newHeaderTexts, colorCards: newColorCards, documents: newDocuments, sketches: newSketches, videos: newVideos, comments: newComments, audios: newAudios, groups: newGroups, draws: newDraws, images: newImages });  // ← เพิ่ม arrows และ headerTexts
-    };
-
-    const handleGroupItemDragMove = (groupId: string, dx: number, dy: number) => {
-        const group = groups.find((g) => g.id === groupId);
-        if (!group) return;
-
-        const insideIds = getItemsInsideGroup(group, allItems).map((i) => i.id);
-        if (insideIds.length === 0) return;
-
-        setNotes((prev) => prev.map((n) =>
-            insideIds.includes(n.id) ? { ...n, x: n.x + dx, y: n.y + dy } : n
-        ));
-        setLinks((prev) => prev.map((l) =>
-            insideIds.includes(l.id) ? { ...l, x: l.x + dx, y: l.y + dy } : l
-        ));
-        setBoard((prev) => prev.map((b) =>
-            insideIds.includes(b.id) ? { ...b, x: b.x + dx, y: b.y + dy } : b
-        ));
-        setHeaderTexts((prev) => prev.map((t) =>
-            insideIds.includes(t.id) ? { ...t, x: t.x + dx, y: t.y + dy } : t
-        ));
-        setColorCards((prev) => prev.map((c) =>
-            insideIds.includes(c.id) ? { ...c, x: c.x + dx, y: c.y + dy } : c
-        ));
-        setDocuments((prev) => prev.map((d) =>
-            insideIds.includes(d.id) ? { ...d, x: d.x + dx, y: d.y + dy } : d
-        ));
-        setSketches((prev) => prev.map((s) =>
-            insideIds.includes(s.id) ? { ...s, x: s.x + dx, y: s.y + dy } : s
-        ));
-        setVideos((prev) => prev.map((v) =>
-            insideIds.includes(v.id) ? { ...v, x: v.x + dx, y: v.y + dy } : v
-        ));
-        setAudios((prev) => prev.map((a) =>
-            insideIds.includes(a.id) ? { ...a, x: a.x + dx, y: a.y + dy } : a
-        ));
-        setComments((prev) => prev.map((c) =>
-            insideIds.includes(c.id) ? { ...c, x: c.x + dx, y: c.y + dy } : c
-        ));
-        setGroups((prev) => prev.map((g) =>
-            insideIds.includes(g.id) ? { ...g, x: g.x + dx, y: g.y + dy } : g
-        ));
-        setDraws((prev) => prev.map((d) =>
-            insideIds.includes(d.id) ? { ...d, x: d.x + dx, y: d.y + dy } : d
-        ));
-        triggerUpdate();
-    };
-
-    const handleGroupItemDragEnd = (groupId: string, dx: number, dy: number) => {
-        handleGroupItemDragMove(groupId, dx, dy);
-        pushHistory({
-            notes, links, board, arrows, headerTexts,
-            colorCards, documents, sketches, videos, comments, audios, groups, draws, images,
-        });
+        updateItems((item) => (item.id === draggedId ? { ...item, x: currentX, y: currentY } : item));
+        handleGroupDragMove(draggedId, currentX, currentY);
+        dragRef.current = null;
     };
 
     const handleImageUploaded = (url: string, publicId: string, naturalW: number, naturalH: number) => {
@@ -1468,6 +1200,10 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                     onClick={handleStageClick}
                     onTap={handleStageClick}
                     draggable={!selectionStart}
+                    onDragEnd={(e) => {
+                        // ลากตัว canvas เอง (ปุ่มกลาง/ทัช) ต้องจำตำแหน่งใหม่ ไม่งั้นซูมแล้วกระโดด
+                        if (e.target === stageRef.current) setStagePos(e.target.position());
+                    }}
                     onContextMenu={(e) => e.evt.preventDefault()}
                     onWheel={handleWheel}
 
@@ -1495,7 +1231,7 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                 listening={false}
                             />
                         )}
-                        {versions.map((version) => (
+                        {versions.slice(0, 1).map((version) => (
                             <React.Fragment key={version.id}>
                                     <GroupElement
                                         groups={groups}
@@ -1506,20 +1242,16 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                         updateGroup={updateGroup}
                                         selectGroup={selectGroup}
                                         setSelectedGroupId={setSelectedGroupId}
-                                        onDragMove={triggerUpdate}
                                         onDragStart={handleGroupDragStart}
                                         onDragMove_group={handleGroupDragMove}
                                         onDragEnd={handleGroupDragEnd}
                                         onSelect={clearSelection}
-                                        onGroupDragMove={handleGroupItemDragMove}
-                                        onGroupDragEnd={handleGroupItemDragEnd}
                                     />
                                 <Note 
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
                                     selectedIds={selectedIds}
-                                    onDragMove={triggerUpdate}  
                                     parentBoardId={parentBoardId} 
                                     updateNote={updateNote} 
                                     notes={notes} 
@@ -1531,7 +1263,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
                                     selectedIds={selectedIds}
-                                    onDragMove={triggerUpdate}  
                                     parentBoardId={parentBoardId} 
                                     updateLink={updateLink} 
                                     links={links} selectedLinkId={selectedLinkId} setSelectedLinkId={setSelectedLinkId} onSelect={clearSelection}/>
@@ -1540,7 +1271,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
                                     selectedIds={selectedIds}
-                                    onDragMove={triggerUpdate} 
                                     parentBoardId={parentBoardId} 
                                     updateBoard={updateBoard} 
                                     board={board} 
@@ -1556,7 +1286,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
                                     selectedIds={selectedIds}
-                                    onDragMove={triggerUpdate}
                                     parentBoardId={parentBoardId}
                                     updateText={updateHeaderText}
                                     texts={headerTexts}
@@ -1572,7 +1301,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     updateCard={updateCard}
                                     selectCard={selectCard}
                                     setSelectedCardId={setSelectedCardId}
-                                    onDragMove={triggerUpdate}
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
@@ -1587,7 +1315,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     updateDoc={updateDoc}
                                     selectDoc={selectDoc}
                                     setSelectedDocId={setSelectedDocId}
-                                    onDragMove={triggerUpdate}
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
@@ -1601,7 +1328,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     updateSketch={updateSketch}
                                     selectSketch={selectSketch}
                                     setSelectedSketchId={setSelectedSketchId}
-                                    onDragMove={triggerUpdate}
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
@@ -1615,7 +1341,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     updateVideo={updateVideo}
                                     selectVideo={selectVideo}
                                     setSelectedVideoId={setSelectedVideoId}
-                                    onDragMove={triggerUpdate}
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
@@ -1630,7 +1355,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     updateComment={updateComment}
                                     selectComment={selectComment}
                                     setSelectedCommentId={setSelectedCommentId}
-                                    onDragMove={triggerUpdate}
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
@@ -1645,7 +1369,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     updateAudio={updateAudio}
                                     selectAudio={selectAudio}
                                     setSelectedAudioId={setSelectedAudioId}
-                                    onDragMove={triggerUpdate}
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
@@ -1661,7 +1384,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     updateDraw={updateDraw}
                                     selectDraw={selectDraw}
                                     setSelectedDrawId={setSelectedDrawId}
-                                    onDragMove={triggerUpdate}
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
@@ -1676,7 +1398,6 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                                     updateImage={updateImage}
                                     selectImage={selectImage}
                                     setSelectedImageId={setSelectedImageId}
-                                    onDragMove={triggerUpdate}
                                     onDragStart={handleGroupDragStart}
                                     onDragMove_group={handleGroupDragMove}
                                     onDragEnd={handleGroupDragEnd}
@@ -1976,8 +1697,8 @@ const Design = ({ versions, updateVersionData, parentBoardId }: Props) => {
                     versionContent={versionContent}
                     undo={handleUndo}   // ← เปลี่ยน
                     redo={handleRedo}   // ← เปลี่ยน
-                    canUndo={canUndo}
-                    canRedo={canRedo}
+                    canUndo={history.canUndo}
+                    canRedo={history.canRedo}
                     // onSave={() => handleSaveVersion(versions[0]?.id)} // ← ส่ง handler ไป
                 />
             </div>

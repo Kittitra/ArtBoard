@@ -9,8 +9,12 @@ import { usePathname } from 'next/navigation';
 import { createDesignCategory, createDesignSubClass, createDesignVersion, updateDesignVersionContent } from '@/action/design';
 import { getDesignCategoryByProjectId, getDesignVersionByVersionId } from '@/lib/api/Design';
 import { Version } from '@/lib/type';
+import { CONTENT_KEYS, toContent, type CanvasContent } from '@/lib/design-content';
 import { DesignCategory, DesignSubClass } from '@/app/generated/prisma';
 import Link from 'next/link';
+
+// การบันทึกที่ยังไม่เสร็จของแต่ละ version ใช้รอก่อนโหลดใหม่ ไม่ให้ได้ข้อมูลเก่ากลับมา
+const pendingSaves = new Map<string, Promise<unknown>>();
 
 type Crumb = { id: string | null; name: string };
 
@@ -104,6 +108,8 @@ const DesignWorkSpace = () => {
   const [designCategoriesSubClass, setDesignCategoriesSubClass] = useState<DesignSubClass[]>([]);
   const [selected, setSelected] = useState("");
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [loadCount, setLoadCount] = useState(0); // เพิ่มค่าเพื่อโหลดใหม่
 
   const user = useCurrentUser();
   const path = usePathname();
@@ -121,9 +127,11 @@ const DesignWorkSpace = () => {
   const parentIdRef = useRef<string | null>(null);
 
   parentIdRef.current = currentParentId;
-  if (version[0] && latestVersionRef.current?.id !== version[0].id) {
-    latestVersionRef.current = version[0];
-  }
+
+  const savedContentRef = useRef<any>(null);   // content ล่าสุดที่ server บันทึกแล้ว
+  const savingRef = useRef(false);
+  const retryRef = useRef<{ timer?: ReturnType<typeof setTimeout>; attempts: number }>({ attempts: 0 });
+  const mountedRef = useRef(true);
 
   const boards = useMemo(
     () => flattenBoards(version[0]?.content),
@@ -246,8 +254,18 @@ const DesignWorkSpace = () => {
         .then((data) => {
           const newVersion = data?.designVersion;
 
+          // เพิ่มเข้ารายการใน sidebar เท่านั้น canvas ยังอยู่ที่ version เดิมจนกว่าจะกดเลือก
           if (newVersion) {
-            setVersion((prev) => [newVersion, ...prev]);
+            setDesignCategories((prev) =>
+              prev.map((category: any) => ({
+                ...category,
+                designs: category.designs?.map((sub: any) =>
+                  sub.id === subCategoryId
+                    ? { ...sub, versions: [newVersion, ...(sub.versions || [])] }
+                    : sub
+                ),
+              }))
+            );
           }
 
           setError(data?.error);
@@ -263,15 +281,68 @@ const DesignWorkSpace = () => {
     });
   };
 
-  const updateVersionData = (payload: any, parentIdArg?: string | null) => {
-    const current = latestVersionRef.current;
+  const isDirty = () =>
+    !!latestVersionRef.current && latestVersionRef.current.content !== savedContentRef.current;
 
-    if (!current) {
-      setError("Data is required to update version content");
+  // บันทึกทีละครั้ง ถ้าไม่สำเร็จจะลองใหม่เอง และถ้ามีของแก้เพิ่มระหว่างบันทึกจะบันทึกต่อให้
+  const saveLatest = async () => {
+    const target = latestVersionRef.current;
+    if (!target || savingRef.current || !isDirty()) return;
+
+    clearTimeout(retryRef.current.timer);
+    savingRef.current = true;
+
+    const request = updateDesignVersionContent(target.id, target.content).catch(() => ({
+      error: "Failed to update design version content.",
+      success: undefined,
+      retry: true,
+    }));
+    pendingSaves.set(target.id, request);
+    const result = await request;
+    if (pendingSaves.get(target.id) === request) pendingSaves.delete(target.id);
+    savingRef.current = false;
+
+    if (result.success) {
+      savedContentRef.current = target.content;
+      retryRef.current.attempts = 0;
+      setError("");
+      setSuccess(result.success);
+      handleAleart();
+      if (isDirty()) saveLatest();
       return;
     }
 
-    if (!user?.id) return;
+    const attempts = ++retryRef.current.attempts;
+    const willRetry = result.retry && (mountedRef.current || attempts < 5);
+    setSuccess("");
+    setError(willRetry ? `${result.error} Retrying...` : result.error);
+    handleAleart();
+    if (willRetry) {
+      retryRef.current.timer = setTimeout(saveLatest, Math.min(30000, 3000 * 2 ** (attempts - 1)));
+    }
+  };
+
+  // อัปเดต content ในหน่วยความจำทันที แล้วบันทึกตามหลัง
+  const setLatestContent = (content: any) => {
+    const current = latestVersionRef.current;
+    if (!current) return;
+    const updated = { ...current, content };
+    latestVersionRef.current = updated;
+    setVersion([updated]);
+    saveLatest();
+  };
+
+  // ของที่อยู่ใน board ที่เพิ่ง paste (Design รู้จักแค่ element ใน board ที่เปิดอยู่)
+  const addNestedContent = (nested: CanvasContent) => {
+    const full = toContent(latestVersionRef.current?.content);
+    setLatestContent(
+      Object.fromEntries(CONTENT_KEYS.map((key) => [key, [...full[key], ...nested[key]]]))
+    );
+  };
+
+  const updateVersionData = (payload: any, parentIdArg?: string | null) => {
+    const current = latestVersionRef.current;
+    if (!current) return;
 
     // Design ส่ง parent ของตัวเองมาให้ (ตอน unmount ref ของ page อาจชี้ board ใหม่ไปแล้ว)
     const parentId = parentIdArg !== undefined ? parentIdArg : parentIdRef.current;
@@ -289,32 +360,7 @@ const DesignWorkSpace = () => {
     );
     if (unchanged) return;
 
-    setError("");
-    setSuccess("");
-
-    const merged = mergeContentForParent(current.content, editedContent, parentId);
-    const updatedVersion = { ...current, content: merged };
-
-    // อัปเดตทันที (ไม่รอ server) เพื่อให้ board ที่เพิ่งสร้างเห็นใน breadcrumb และตอนเข้า/ออก board
-    latestVersionRef.current = updatedVersion;
-    setVersion((prev) => prev.map((v, i) => (i === 0 ? updatedVersion : v)));
-
-    // คงรูปแบบเดิมที่ action เคยได้รับ (Version[]) แต่ content เป็นตัว merge แล้ว
-    const toSave = list.map((v) => (v?.id === current.id ? updatedVersion : v));
-
-    startTransition(() => {
-      updateDesignVersionContent(current.id, toSave as any)
-        .then((data) => {
-          setError(data?.error);
-          setSuccess(data?.success);
-        })
-        .catch(() => {
-          setError("Failed to update design version content.");
-        })
-        .finally(() => {
-          handleAleart();
-        });
-    });
+    setLatestContent(mergeContentForParent(current.content, editedContent, parentId));
   };
 
   useEffect(() => {
@@ -334,17 +380,43 @@ const DesignWorkSpace = () => {
   useEffect(() => {
     if (!versionPath) return;
 
-    getDesignVersionByVersionId(versionPath)
-      .then((versionData) => {
-        latestVersionRef.current = versionData[0];
-        setVersion(versionData);
-      })
-      .catch((error) => {
-        console.error("Failed to fetch design version data:", error);
-      });
-  }, [versionPath]);
+    let cancelled = false;
+    setLoadError(false);
 
-  console.log("version: ", version)
+    const load = async () => {
+      try {
+        await pendingSaves.get(versionPath);
+        const data = await getDesignVersionByVersionId(versionPath);
+        if (cancelled) return;
+        if (!Array.isArray(data) || !data[0]) throw new Error("Version not found");
+
+        latestVersionRef.current = data[0];
+        savedContentRef.current = data[0].content;
+        setVersion([data[0]]);
+      } catch (error) {
+        console.error("Failed to fetch design version data:", error);
+        if (!cancelled) setLoadError(true);
+      }
+    };
+    load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [versionPath, loadCount]);
+
+  // เตือนก่อนปิดหน้าถ้ายังบันทึกไม่เสร็จ (Design ส่งของล่าสุดมาให้ก่อนแล้วใน beforeunload เดียวกัน)
+  useEffect(() => {
+    mountedRef.current = true;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (isDirty()) e.preventDefault();
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => {
+      mountedRef.current = false;
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, []);
 
   return (
     <div className='flex flex-row w-full h-screen relative overflow-x-hidden'>
@@ -352,7 +424,7 @@ const DesignWorkSpace = () => {
         version={version}
         data={designCategories}
         onSelect={(title) => setSelected(title)}
-        setVersion={setVersion}
+        setVersion={() => {}} // เลือก version = เปลี่ยน URL แล้วโหลดใหม่จาก server
         handleCreateNewCategory={handleCreateNewCategory}
         setNewCategoryName={setNewCategoryName}
         handleCreateNewSubClass={handleCreateNewSubClass}
@@ -365,7 +437,7 @@ const DesignWorkSpace = () => {
       <div className='flex-1 bg-custom flex flex-col h-full relative'>
         <nav
           aria-label="Breadcrumb"
-          className='w-full bg-white h-10 absolute z-30 mt-1 flex items-center gap-2 p-2 text-sm'
+          className='w-full bg-white h-10 absolute z-30 mt-0 flex items-center gap-2 p-2 text-sm'
         >
           {crumbs.map((item, i) => {
             const isLast = i === crumbs.length - 1;
@@ -388,12 +460,30 @@ const DesignWorkSpace = () => {
           })}
         </nav>
 
-          <Design
-            key={boardPath ?? "root"}
-            versions={visibleVersions}
-            updateVersionData={updateVersionData}
-            parentBoardId={boardPath}
-          />
+          {/* แสดง canvas หลังโหลดเสร็จเท่านั้น ไม่ให้กระดานเปล่าถูกบันทึกทับของจริง */}
+          {version[0]?.id === versionPath ? (
+            <Design
+              key={`${versionPath}:${boardPath ?? "root"}`}
+              versions={visibleVersions}
+              updateVersionData={updateVersionData}
+              parentBoardId={boardPath}
+              getFullContent={() => latestVersionRef.current?.content}
+              addNestedContent={addNestedContent}
+            />
+          ) : (
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 text-white">
+              {loadError ? (
+                <>
+                  <span>Failed to load this version.</span>
+                  <button className="underline cursor-pointer" onClick={() => setLoadCount((n) => n + 1)}>
+                    Try again
+                  </button>
+                </>
+              ) : (
+                <span>Loading...</span>
+              )}
+            </div>
+          )}
       </div>
 
       <div

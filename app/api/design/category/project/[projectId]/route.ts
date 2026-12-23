@@ -18,7 +18,8 @@ export async function GET(
             select: {
               id: true,
               name: true,
-              versions: true,
+              // sidebar ใช้แค่ชื่อ ไม่ต้องส่ง content ทั้งก้อน
+              versions: { select: { id: true, name: true, createdAt: true } },
             }
           }
         }

@@ -27,7 +27,7 @@ const Tools = ({ deleteSelected }: Props) => {
   };
 
   return (
-    <div className='flex flex-col justify-start items-center w-fit h-full bg-[#F2F2F2] border-[#dadada] border-r p-2 pt-5
+    <div className='flex flex-col justify-start items-center w-fit h-full bg-[#F2F2F2] border-[#dadada] border-r p-2 pt-15
     overflow-y-auto gap-6 scrollbar-hide'>
         <span className='tool-icons' draggable onDragStart={(e) => onDragStart(e, "board")} >
             <MdOutlineDashboard size={iconsSize}  />

@@ -20,9 +20,6 @@ type Props = {
     onDragMove_group?: (id: string, x: number, y: number) => void
     onDragEnd?: (id: string, x: number, y: number) => void
     onSelect?: () => void
-    // callback เมื่อ group ขยับ → ขยับ element ที่อยู่ข้างใน
-    onGroupDragMove?: (groupId: string, dx: number, dy: number) => void
-    onGroupDragEnd?: (groupId: string, dx: number, dy: number) => void
 }
 
 const TITLE_HEIGHT = 24;
@@ -44,7 +41,7 @@ const GroupElement = ({
     groups, selectedGroupId, selectedIds, parentBoardId,
     allItems, updateGroup, selectGroup, setSelectedGroupId,
     onDragMove, onDragStart, onDragMove_group, onDragEnd,
-    onSelect, onGroupDragMove, onGroupDragEnd,
+    onSelect,
 }: Props) => {
 
     return (
@@ -72,18 +69,12 @@ const GroupElement = ({
                             }}
                             onDragMove={(e) => {
                                 const { x, y } = e.target.position();
-                                const dx = x - group.x;
-                                const dy = y - group.y;
                                 updateGroup(group.id, { x, y });
-                                onGroupDragMove?.(group.id, dx, dy);
                                 onDragMove?.();
-                                if (isGroupSelected) onDragMove_group?.(group.id, x, y);
+                                onDragMove_group?.(group.id, x, y); // ขยับ element ที่อยู่ข้างในไปด้วย
                             }}
                             onDragEnd={(e) => {
                                 const { x, y } = e.target.position();
-                                const dx = x - group.x;
-                                const dy = y - group.y;
-                                onGroupDragEnd?.(group.id, dx, dy);
                                 onDragEnd?.(group.id, x, y);
                             }}
                         >

@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
     "fluent-ffmpeg",
     "@ffmpeg-installer/ffmpeg",
   ],
+  // ค่าเดิมคือ 1 MB ไม่พอสำหรับบันทึก design ที่มี sketch และอัปโหลดรูปใน storyboard
+  experimental: {
+    serverActions: { bodySizeLimit: "10mb" },
+  },
   // pdfjs-dist เรียก require("canvas") / require("path2d-polyfill") เฉพาะตอนรันใน Node
   // เราใช้ใน browser เท่านั้น จึงชี้ไปที่ไฟล์เปล่า ไม่ต้องติดตั้งสองตัวนี้
   turbopack: {

@@ -3,7 +3,7 @@
 import * as z from "zod"
 import { DesignCategorySchema, DesignSubCategorySchema, DesignVersionSchema } from "@/schemas";
 import db from "@/lib/db";
-import { version } from "os";
+import { auth } from "@/auth";
 
 export const createDesignCategory = async (values: z.infer<typeof DesignCategorySchema>) => {
   const validateFields = DesignCategorySchema.safeParse(values);
@@ -95,27 +95,66 @@ export const createDesignVersion = async (value: z.infer<typeof DesignVersionSch
     return {success: "Create Version Success", designVersion: {...newVersion, createdAt: new Date().toISOString()}};
 };
 
-export const updateDesignVersionContent = async (versionId: string, content: any) => {
+// ผู้ใช้ที่ login อยู่แก้ version นี้ได้ไหม (กติกาเดียวกับ action/comment.ts)
+const canEditVersion = async (versionId: string) => {
+    const session = await auth();
+    const userId = session?.user?.id;
+    if (!userId) return false;
 
-    if(!versionId || !content) {
-        return {error: "Version ID and content are required!"};
+    const version = await db.designSubClassVersion.findUnique({
+        where: { id: versionId },
+        select: {
+            DesignSubClass: {
+                select: {
+                    category: {
+                        select: {
+                            asset: {
+                                select: { projectId: true, project: { select: { organizationId: true } } },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    });
+    const asset = version?.DesignSubClass?.category?.asset;
+    if (!asset) return false;
+
+    const [projectMember, orgMember] = await Promise.all([
+        db.userProject.findUnique({
+            where: { userId_projectId: { userId, projectId: asset.projectId } },
+            select: { userId: true },
+        }),
+        db.membership.findUnique({
+            where: { userId_organizationId: { userId, organizationId: asset.project.organizationId } },
+            select: { role: true },
+        }),
+    ]);
+
+    return projectMember !== null || orgMember?.role === "OWNER" || orgMember?.role === "ADMIN";
+};
+
+// retry: true = ปัญหาชั่วคราว ให้หน้าจอลองบันทึกใหม่ได้
+export const updateDesignVersionContent = async (
+    versionId: string,
+    content: any
+): Promise<{ success?: string; error?: string; retry?: boolean }> => {
+    if (!versionId || !content || typeof content !== "object" || Array.isArray(content)) {
+        return { error: "Version ID and content are required!" };
     }
 
-    // console.log("content in updateDesignVersionContent: ", content[0]?.content);
+    try {
+        if (!(await canEditVersion(versionId))) {
+            return { error: "You don't have permission to edit this design." };
+        }
 
-    const contentData = content[0]?.content;
-
-    try{
         await db.designSubClassVersion.update({
-            where: {
-                id: versionId
-            },
-            data: {
-                content: contentData
-            }
-        })
-    }catch(error){
-        return {error: "Failed to update version content!"};
+            where: { id: versionId },
+            data: { content },
+        });
+    } catch (error) {
+        console.error("updateDesignVersionContent error:", error);
+        return { error: "Failed to update version content!", retry: true };
     }
 
     return {success: "Version content updated successfully!"};

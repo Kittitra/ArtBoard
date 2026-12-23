@@ -1,42 +1,41 @@
-// แทนที่ canUndoRef/canRedoRef ทั้งหมด
-// ให้ useHistory return ref ของ index และ history length แทน
-
 // hooks/useHistory.ts
 import { useState, useCallback, useRef } from "react";
+
+const MAX_HISTORY = 100;
 
 export function useHistory<T>(initialState: T) {
     const historyRef = useRef<T[]>([initialState]);
     const indexRef = useRef(0);
     const [, forceRender] = useState(0);
 
-    const state = historyRef.current[indexRef.current];
     const canUndo = indexRef.current > 0;
     const canRedo = indexRef.current < historyRef.current.length - 1;
 
+    const current = useCallback(() => historyRef.current[indexRef.current], []);
+
     const push = useCallback((newState: T) => {
-        historyRef.current = historyRef.current.slice(0, indexRef.current + 1);
-        historyRef.current.push(newState);
+        historyRef.current = [
+            ...historyRef.current.slice(0, indexRef.current + 1),
+            newState,
+        ].slice(-MAX_HISTORY);
         indexRef.current = historyRef.current.length - 1;
         forceRender((n) => n + 1);
     }, []);
 
-    const undo = useCallback(() => {
-        if (indexRef.current <= 0) return;
+    // คืน state ที่ย้อนไปถึง หรือ null ถ้าย้อนไม่ได้แล้ว
+    const undo = useCallback((): T | null => {
+        if (indexRef.current <= 0) return null;
         indexRef.current -= 1;
         forceRender((n) => n + 1);
+        return historyRef.current[indexRef.current];
     }, []);
 
-    const redo = useCallback(() => {
-        if (indexRef.current >= historyRef.current.length - 1) return;
+    const redo = useCallback((): T | null => {
+        if (indexRef.current >= historyRef.current.length - 1) return null;
         indexRef.current += 1;
         forceRender((n) => n + 1);
+        return historyRef.current[indexRef.current];
     }, []);
 
-    // expose ref สำหรับ keyboard handler
-    const canUndoRef = useRef(false);
-    const canRedoRef = useRef(false);
-    canUndoRef.current = canUndo;   // ← update ทุก render โดยไม่ต้องใช้ useEffect
-    canRedoRef.current = canRedo;
-
-    return { state, push, undo, redo, canUndo, canRedo, canUndoRef, canRedoRef };
+    return { current, push, undo, redo, canUndo, canRedo };
 }
